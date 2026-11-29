@@ -1,0 +1,34 @@
+{
+  "runDate": "2026-11-29T14:01:02.404Z",
+  "weekOf": "2026-11-30",
+  "sendDate": "2026-12-01",
+  "theme": "The Aged Lead Mindset",
+  "focusVertical": "topic-themed",
+  "calendarStatus": "Calendar: \"The Aged Lead Mindset\" for 2026-12-01. 5 issue(s) remain, through 2027-01-05.",
+  "calendarMatched": true,
+  "calendarRemaining": 5,
+  "subject": "Aged leads are a customer list, not a lead list",
+  "previewText": "Work them like past clients, let AI write the emails, and you only take the calls.",
+  "html": "2026-11-30.html",
+  "sent": false,
+  "priceGuard": {
+    "blocking": [],
+    "warnings": [
+      "$20"
+    ]
+  },
+  "featuredArticle": {
+    "title": "Aged Leads Aren't Leads. They're a Customer Database. Here's How to Let AI Work It.",
+    "slug": "aged-leads-customer-database-ai-assistant",
+    "spotlight": "If aged leads have ever felt like a letdown, this piece explains why: you were working a customer database like a hot-lead list. It walks through connecting a $20 Claude or ChatGPT assistant to a Google Sheet and your Gmail so every person gets a personal email, and you only pick up the phone for the ones who write back. No texting, no autodialer, and no volume race. The AI does the boring part and you take the calls."
+  },
+  "quickTips": [
+    "Read the first 10 AI drafts yourself",
+    "Steady, not big: 20 to 25 a day",
+    "Replies are the signal: have the AI rank them"
+  ],
+  "industryInsight": "Inbox providers now grade your sending behavior",
+  "errors": [
+    "Warning: $20"
+  ]
+}
