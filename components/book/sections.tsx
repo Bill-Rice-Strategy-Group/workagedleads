@@ -628,8 +628,9 @@ function Promises() {
         text={`[Name] said "later." Set up the later series, starting today: a reminder to send what they asked for today; the call I promised on [day] at [time]; a reminder to draft something useful on day 7, tied to what my note says matters to them; one more call on day 10 at a different time of day than the last one; and a reminder to draft a friendly last note on day 14. Put each on my calendar and list them back to me.`}
       />
       <P>
-        The reminders for day 7 and day 14 are for drafts. The assistant writes them when the day
-        comes; you read every one and send it yourself.
+        The day 7 and day 14 reminders are your cue to ask for the draft. The assistant
+        doesn&apos;t write or send anything on its own when a reminder comes up. You ask, you read
+        every draft, and you send it yourself.
       </P>
       <div className="my-5 rounded-xl border border-zinc-300 bg-zinc-50 p-4 text-zinc-800 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200">
         <p>

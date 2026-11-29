@@ -136,7 +136,8 @@ export const BOOK_SECTIONS: BookSection[] = [
     title: "The promises",
     appendixStep: "Step 6",
     chapter: "Chapter 7",
-    status: "coming",
+    status: "ready",
+    lastChecked: "2026-11",
     needsLegalReview: false,
     adds: "Connecting the assistant to your calendar, tool by tool, and the \"later\" series.",
   },
@@ -229,6 +230,11 @@ export interface BookChange {
 }
 
 export const BOOK_CHANGES: BookChange[] = [
+  {
+    date: "2026-11-29",
+    section: "promises",
+    text: "Added: getting promises from the after-call note onto your calendar, what each assistant can do with a calendar, and the later series.",
+  },
   {
     date: "2026-11-28",
     section: "start-here",
@@ -497,5 +503,57 @@ export interface CalendarConnection {
   checkedOn: string;
 }
 
-// Being verified 2026-11-29. The section stays `coming` until this is filled.
-export const CALENDAR_CONNECTIONS: CalendarConnection[] = [];
+// For a one-person business, the "admin" or "owner" these docs mention is the
+// reader. Say so on the page; it's the step most likely to stall them.
+export const CALENDAR_CONNECTIONS: CalendarConnection[] = [
+  {
+    assistant: "ChatGPT",
+    canDo:
+      "Can add events to an Outlook calendar once connected. For Google Calendar, OpenAI's help pages don't say it can create events, so check that it did, or add them yourself from its list.",
+    steps: [
+      "Open Settings, then Plugins, and choose your calendar app.",
+      "Choose Install plugin, then Connect, and sign in to your calendar account.",
+    ],
+    note:
+      "On ChatGPT Business, adding events is off until the workspace admin turns on write actions. If it's your own workspace, that admin is you. Keep the setting that asks before making changes.",
+    sourceUrl: "https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt",
+    checkedOn: "2026-11-29",
+  },
+  {
+    assistant: "Claude",
+    canDo:
+      "Can create, change and delete events in Google Calendar. For a Microsoft 365 (Outlook) calendar it can only read until the admin turns on write tools.",
+    steps: [
+      "The plan's owner turns the calendar connector on for the organization. On a small Team plan, the owner is probably you.",
+      "Then open Customize, then Connectors, find your calendar, choose Connect, and sign in.",
+    ],
+    note:
+      "Claude asks before it creates, changes or deletes an event. Leave it that way: don't switch the connector to approve actions automatically.",
+    sourceUrl: "https://support.claude.com/en/articles/10166901",
+    checkedOn: "2026-11-29",
+  },
+  {
+    assistant: "Google Gemini",
+    canDo:
+      "Can create and edit events in Google Calendar. Google's help page says the Gemini app comes with business editions but doesn't name Business Starter, so try it once before you rely on it.",
+    steps: [
+      "Sign in at gemini.google.com with your work Google account.",
+      "Ask it to add the event. If Calendar isn't connected yet, it offers to connect it.",
+    ],
+    note:
+      "It doesn't ask first; it adds the event and shows a notice with an Undo button. Read that notice every time. The admin setting is on by default; if it's missing, it's in the Google Admin console under Generative AI, then Gemini app.",
+    sourceUrl: "https://support.google.com/gemini/answer/15305236",
+    checkedOn: "2026-11-29",
+  },
+  {
+    assistant: "Microsoft Copilot Chat",
+    canDo:
+      "On Business Basic, without the paid Copilot add-on, Microsoft's own help pages disagree about whether it can add calendar events. Plan on adding them yourself from its list.",
+    steps: [],
+    note:
+      "Microsoft's Outlook FAQ says scheduling needs a paid Microsoft Copilot license. If you buy that add-on later, check this again.",
+    sourceUrl:
+      "https://support.microsoft.com/en-US/Outlook/frequently-asked-questions-about-copilot-in-outlook",
+    checkedOn: "2026-11-29",
+  },
+];
