@@ -156,7 +156,8 @@ export const BOOK_SECTIONS: BookSection[] = [
     title: "Referral moments",
     appendixStep: "Step 8",
     chapter: "Chapter 9",
-    status: "coming",
+    status: "ready",
+    lastChecked: "2026-11",
     needsLegalReview: false,
     adds: "The weekly request to copy, and a sample note a client can forward.",
   },
@@ -230,6 +231,11 @@ export interface BookChange {
 }
 
 export const BOOK_CHANGES: BookChange[] = [
+  {
+    date: "2026-11-29",
+    section: "referral-moments",
+    text: "Added: the weekly read for good moments, a note your clients can forward, and the monthly client-list call.",
+  },
   {
     date: "2026-11-29",
     section: "promises",

@@ -654,9 +654,124 @@ function Promises() {
   );
 }
 
+const FORWARD_NOTE_TEMPLATE = `Hi [friend's first name],
+
+[Client's first name] asked me to send you a note. I'm [your name], an independent insurance agent in [your town]. I helped [client's first name] with [what you helped with, in a few plain words].
+
+If you'd like to talk about doing the same, just reply here or call me at [your number], whenever it's convenient. No pressure, and no robots. It'll just be me.
+
+[Your first name]`;
+
+function ReferralMoments() {
+  return (
+    <>
+      <P>
+        <strong>Ask early and often, at the moments when people are pleased</strong> (Chapter 9).
+        Not just after a sale: after any good conversation. When someone thanks you, laughs, tells
+        you that you were the first agent who listened, or mentions someone they&apos;re worried
+        about. That happens far more often than a sale does. Don didn&apos;t buy anything. He still
+        gave Hank his neighbor.
+      </P>
+      <P>The ask is one sentence, in your own words. Hank&apos;s:</P>
+      <blockquote className="my-4 border-l-4 border-blue-400 pl-4 italic text-zinc-800 dark:text-zinc-200">
+        &ldquo;Is there anyone you know, family or friends, I might be able to help?&rdquo;
+      </blockquote>
+
+      <H3>The weekly read</H3>
+      <P>Once a week, let the assistant find the moments you missed:</P>
+      <CopyBlock
+        label="Ask for this, once a week"
+        text="Read this week's after-call notes. List every time someone thanked me, laughed, said I was the first agent who listened, or mentioned a relative or friend they're worried about."
+      />
+      <P>
+        Jess&apos;s version for Hank does a little more. Next to each name, it suggests one line he
+        could say. Add this to the request if you want it:
+      </P>
+      <CopyBlock
+        label="Optional, add to the weekly read"
+        text="Next to each name, suggest one line I could say to ask, in my words. Don't write a script."
+      />
+      <Check>
+        Then you decide whom to ask, and you ask in your own voice. A referral request that sounds
+        like a form letter is worse than none. The first Friday, Hank&apos;s list had nine names.
+        He hadn&apos;t noticed six of them.
+      </Check>
+
+      <H3>The note to forward</H3>
+      <P>
+        <strong>Make it easy for them.</strong> Don&apos;t ask for a phone number and then call a
+        stranger. Send your client a short, plain note they can forward: who you are, how you
+        helped, an easy way to reply. Then the friend hears about you from someone they trust, and
+        they reach out when they&apos;re ready. Here&apos;s the one Hank sent Susan to pass to her
+        sister (Chapter 9):
+      </P>
+      <div className="my-5 rounded-xl border border-zinc-300 bg-white p-5 leading-relaxed text-zinc-800 shadow-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200">
+        <p>
+          <em>Hi Phyllis,</em>
+        </p>
+        <p className="mt-3">
+          <em>
+            Susan asked me to send you a note. I&apos;m Hank Mercer, an independent insurance agent
+            in Bellridge. I helped Susan with some planning this winter so she could leave her kids
+            a little something.
+          </em>
+        </p>
+        <p className="mt-3">
+          <em>
+            If you&apos;d like to talk about doing the same, just reply here or call me at the
+            number below, whenever it&apos;s convenient. No pressure, and no robots. It&apos;ll just
+            be me.
+          </em>
+        </p>
+        <p className="mt-3">
+          <em>Hank</em>
+        </p>
+      </div>
+      <P>&ldquo;No robots&rdquo; was Hank&apos;s own addition. People like to know.</P>
+      <CopyBlock label="The note, to fill in" text={FORWARD_NOTE_TEMPLATE} />
+      <CopyBlock
+        label="Or ask for a personal one"
+        text="Draft a short, plain note that [client] could forward to [the person they mentioned]: who I am, how I helped, and an easy way to reply."
+      />
+      <Check>
+        Read it, fix it, and send it to your client, not to the friend. Your client decides whether
+        to pass it on.
+      </Check>
+      <P>
+        If you do call a referral yourself, make sure your client said it was okay, dial by hand,
+        and check the Do Not Call registry first.
+      </P>
+
+      <H3>The client-list call, once a month</H3>
+      <P>
+        Pull out your oldest clients and call a handful, with one sentence. No pitch. People like
+        being remembered:
+      </P>
+      <blockquote className="my-4 border-l-4 border-blue-400 pl-4 italic text-zinc-800 dark:text-zinc-200">
+        &ldquo;I was going through my client list and I saw your name. Wondering if there&apos;s
+        anything you need, or anyone I might be able to help. Family or friends?&rdquo;
+      </blockquote>
+      <P>The assistant can make the list. You make the calls.</P>
+      <CopyBlock
+        label="Ask for this, once a month"
+        text="From my list, pick the [five] clients I wrote a policy for longest ago and haven't talked to in the last six months. Leave out anyone marked do not contact. Give me their names, towns and what my notes say about them, so I can call."
+      />
+      <CopyBlock
+        label="Ask for this once, to set the habit"
+        text={`Put a reminder on my calendar for the first Friday of every month: "Client list calls: next five."`}
+      />
+      <NoTech>
+        write the note once and keep it in your email drafts to copy. For the client-list call,
+        start at the front of the card box and work back, a handful each month.
+      </NoTech>
+    </>
+  );
+}
+
 export const SECTION_CONTENT: Record<string, () => ReactNode> = {
   "start-here": StartHere,
   "promises": Promises,
+  "referral-moments": ReferralMoments,
   "never-list": NeverList,
   "build-the-list": BuildTheList,
   "house-rules": HouseRules,
