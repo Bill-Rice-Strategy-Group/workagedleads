@@ -4,6 +4,7 @@ import { CopyBlock } from "@/components/book/copy-block";
 import {
   ASSISTANT_INSTRUCTION_LOCATIONS,
   ASSISTANT_PLANS,
+  CALENDAR_CONNECTIONS,
   PERSONAL_PLAN_TRAINING_SETTINGS,
   LONG_LIST_TOPICS,
   NEVER_LIST,
@@ -537,8 +538,124 @@ function StartHere() {
   );
 }
 
+function Promises() {
+  return (
+    <>
+      <P>
+        <strong>The remembering is the machine&apos;s. The keeping is yours</strong> (Chapter 7).
+        Every promise you make on a call goes into a reminder before you hang up the phone.{" "}
+        <em>I&apos;ll call you Thursday at ten. I&apos;ll mail you the paper list. I&apos;ll check on
+        you after your appointment.</em>
+      </P>
+
+      <H3>From the after-call note to the calendar</H3>
+      <P>
+        Say each promise out loud in your <A href="#call-brief">after-call note</A>, with a day and
+        a time. Then:
+      </P>
+      <CopyBlock
+        label="Ask for this, after the note"
+        text={`Put every promise from this note on my calendar: one event for each, at the day and time I said, titled with the person's name and what I promised. If I didn't give a time, ask me instead of guessing. Then list what you added.`}
+      />
+      <Check>
+        That it did, and that the day and time match what you promised. A Thursday-at-ten call
+        that lands on Tuesday is a broken promise with your name on it.
+      </Check>
+
+      <H3>Connecting the assistant to your calendar</H3>
+      <P>
+        These steps come from each company&apos;s own help pages. Menus move, so if yours looks
+        different, follow the link to the current page.
+      </P>
+      <div className="space-y-4">
+        {CALENDAR_CONNECTIONS.map((c) => (
+          <div key={c.assistant} className="rounded-xl border border-zinc-200 p-5 dark:border-zinc-800">
+            <p className="font-semibold text-zinc-900 dark:text-white">{c.assistant}</p>
+            <p className="mt-1 text-sm text-zinc-700 dark:text-zinc-300">{c.canDo}</p>
+            {c.steps.length > 0 && (
+              <ol className="mt-2 list-decimal space-y-1 pl-6 text-zinc-700 dark:text-zinc-300">
+                {c.steps.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ol>
+            )}
+            {c.note && <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">{c.note}</p>}
+            <p className="mt-2 text-xs text-zinc-500">
+              Source:{" "}
+              <a href={c.sourceUrl} className="underline" rel="noopener" target="_blank">
+                {c.assistant} help page
+              </a>
+              , checked {checkedLabel(c.checkedOn)}
+            </p>
+          </div>
+        ))}
+      </div>
+      <P>
+        <span className="mt-4 block">
+          <strong>If yours can&apos;t reach your calendar,</strong> the request above still works:
+          it lists the promises, and you add them yourself. It takes a minute. Either way, they go
+          in before you dial the next call.
+        </span>
+      </P>
+
+      <H3>The &ldquo;later&rdquo; series</H3>
+      <P>
+        For someone you&apos;ve talked to who said <em>later</em>: <em>send me something,</em>{" "}
+        <em>I need to talk to my kids,</em> <em>call me after the holidays.</em> Give them the space
+        they asked for, and tie it to a next step. Then follow up, kindly, in a series. Mode A, no
+        texting (Chapter 7):
+      </P>
+      <ol className="mb-4 list-decimal space-y-1 pl-6 text-zinc-700 dark:text-zinc-300">
+        <li>
+          <strong>Day 1, send what they asked for,</strong> and set the time to go over it.
+        </li>
+        <li>
+          <strong>Day 3 or 4, the call you promised,</strong> at the time you promised. If they
+          don&apos;t pick up, a short message and a short email.
+        </li>
+        <li>
+          <strong>Day 7, something useful,</strong> tied to what they told you.
+        </li>
+        <li>
+          <strong>Day 10, one more call,</strong> at a different time of day.
+        </li>
+        <li>
+          <strong>Day 14, a friendly last note.</strong>
+        </li>
+      </ol>
+      <CopyBlock
+        label={`Ask for this, right after a "later" call`}
+        text={`[Name] said "later." Set up the later series, starting today: a reminder to send what they asked for today; the call I promised on [day] at [time]; a reminder to draft something useful on day 7, tied to what my note says matters to them; one more call on day 10 at a different time of day than the last one; and a reminder to draft a friendly last note on day 14. Put each on my calendar and list them back to me.`}
+      />
+      <P>
+        The reminders for day 7 and day 14 are for drafts. The assistant writes them when the day
+        comes; you read every one and send it yourself.
+      </P>
+      <div className="my-5 rounded-xl border border-zinc-300 bg-zinc-50 p-4 text-zinc-800 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200">
+        <p>
+          <strong>The moment someone replies, the series stops</strong> and a real conversation
+          starts. Delete the reminders you don&apos;t need.
+        </p>
+        <p className="mt-2">
+          <strong>The moment someone says stop, in any words, everything stops.</strong> Delete
+          their reminders and mark them <em>do not contact</em> in your list.
+        </p>
+        <p className="mt-2">
+          When the two weeks are up with no answer, they don&apos;t go in the trash. They go on the{" "}
+          <A href="#long-list">long list</A>.
+        </p>
+      </div>
+      <NoTech>
+        a box of index cards sorted by day, and you look at it every morning. Write the promise on
+        the card for the day it&apos;s due before you hang up.
+      </NoTech>
+    </>
+  );
+}
+
 export const SECTION_CONTENT: Record<string, () => ReactNode> = {
   "start-here": StartHere,
+  "promises": Promises,
   "never-list": NeverList,
   "build-the-list": BuildTheList,
   "house-rules": HouseRules,

@@ -479,3 +479,23 @@ export const PERSONAL_PLAN_TRAINING_SETTINGS: {
     sourceUrl: "https://privacy.claude.com/en/articles/12109829",
   },
 ];
+
+/**
+ * Promises section (Step 6): how each assistant reaches the reader's calendar.
+ *
+ * Filled only from the vendor's own help docs, read on `checkedOn`. Say
+ * plainly when an assistant can only read a calendar, or needs a paid add-on
+ * or an admin to switch it on. Leave an assistant out rather than guess.
+ */
+export interface CalendarConnection {
+  assistant: string;
+  /** One plain sentence: what it can do with your calendar. */
+  canDo: string;
+  steps: string[];
+  note?: string;
+  sourceUrl: string;
+  checkedOn: string;
+}
+
+// Being verified 2026-11-29. The section stays `coming` until this is filled.
+export const CALENDAR_CONNECTIONS: CalendarConnection[] = [];
