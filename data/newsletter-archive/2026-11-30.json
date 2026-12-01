@@ -10,7 +10,7 @@
   "subject": "Aged leads are a customer list, not a lead list",
   "previewText": "Work them like past clients, let AI write the emails, and you only take the calls.",
   "html": "2026-11-30.html",
-  "sent": false,
+  "sent": true,
   "priceGuard": {
     "blocking": [],
     "warnings": [
@@ -30,5 +30,8 @@
   "industryInsight": "Inbox providers now grade your sending behavior",
   "errors": [
     "Warning: $20"
-  ]
+  ],
+  "sentAt": "2026-12-01T13:00:22.500Z",
+  "broadcastId": "10bd65e0-11b8-4c85-a0a2-c01f4d7856da",
+  "sentBy": "cron"
 }
