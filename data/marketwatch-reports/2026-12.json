@@ -1,0 +1,553 @@
+{
+  "runDate": "2026-12-01T06:01:38.005Z",
+  "month": "2026-12",
+  "providersScanned": 14,
+  "providersWithChanges": 10,
+  "newBenchmarksGenerated": 0,
+  "staleProviders": [
+    "Aged Leads Depot (last verified: 2026-04-28)",
+    "Badass Insurance Leads (last verified: 2026-04-28)",
+    "Brokers Data (last verified: 2026-04-28)",
+    "DataToLeads (last verified: 2026-04-28)",
+    "iLeads (last verified: 2026-10-05)",
+    "Lead Heroes (last verified: 2026-04-28)",
+    "Lead Tycoons (last verified: 2026-05-20)",
+    "LeadPoint (last verified: 2026-04-28)",
+    "Need-A-Lead (last verified: 2026-04-28)",
+    "QuoteWizard (last verified: 2026-04-28)",
+    "SmartFinancial (last verified: 2026-04-28)",
+    "Synergy Direct Solution (last verified: 2026-04-28)",
+    "The Leads Warehouse (last verified: 2026-04-28)"
+  ],
+  "providerUpdates": [
+    {
+      "providerSlug": "aged-lead-store",
+      "providerName": "Aged Lead Store",
+      "pricingChanges": [
+        "Volume-tiered pricing: the per-lead price drops as order quantity increases (shown on a chart in the dashboard).",
+        "Example from the demo video (auto insurance): 31-85 day leads cost about $1.00 per lead at a quantity of 1,000. The transcript says '31 to 80' at one point, which is probably a slip for 31-85.",
+        "Example from the demo video (auto insurance): 86-365 day leads cost about $0.30 per lead at a quantity of 1,000.",
+        "Payment options are PayPal or credit card. Leads are delivered as an instant CSV download after checkout.",
+        "The page text is cut off at 'Rates are even', so any volume-discount details there are missing.",
+        "A blog post titled 'What Mortgage Protection Leads Cost in 2026' is listed, but its pricing content was not scraped."
+      ],
+      "policyChanges": [
+        "The video describes a '100% satisfaction guarantee': leads with wrong numbers, disconnects, or leads that don't match the selected filters will be replaced or refunded ('replace a refund', most likely a transcription of 'replace or refund').",
+        "Replacements are also offered for leads that are already insured by the buyer's company.",
+        "The video does not mention the 20% cap on replacements or refunds found in the FAQ. It also says nothing about the Terms stating that all sales are final. The video's guarantee is broader than the profile's current policy, and the conflict is unresolved.",
+        "Duplicate protection: the system tracks past orders and never resends the same leads to a buyer.",
+        "Leads are shared, not exclusive. Permitted uses are email, direct mail, door knocking, and manual dialing that does not use regulated technologies, to numbers not on any DNC list.",
+        "Account signup requires an email, a password, a mobile number, and verification of both the mobile number (a one-time 5-digit text code) and the email."
+      ],
+      "newVerticals": [
+        "ACA / Obamacare (listed as separate lead categories, though they may be sub-types of health insurance)",
+        "Health Insurance U65 (under 65)",
+        "Health Supplement (Medicare supplement)",
+        "Homeowners Insurance",
+        "Mortgage Protection",
+        "Roofing, gutter installation, window installation, bathroom remodel, kitchen remodel, flooring, and HVAC (sub-verticals of home improvement)"
+      ],
+      "newLeadTypes": [
+        "Intent data (for final expense, life insurance, health insurance, auto insurance, mortgage, and home improvement)",
+        "Custom or large orders handled through hands-on 'white-glove' service (call 949-280-2548)"
+      ],
+      "notableChanges": [
+        "Age brackets named in the video: 31-85 days and 86-365 days.",
+        "Filters: state, age range, area code (include or exclude), zip code (by city or radius search, commonly 25 miles), carrier (include or exclude), phone type, and how recently the person searched for quotes.",
+        "Phone options: phone on every lead (the default), landline on every lead, cell on every lead, or phone only where available (gives more inventory, suited to email or direct mail). The typical default mix is about 60% mobile and 40% landline.",
+        "The company claims about 75% more callable leads than similar-age files from competitors, based on internal and external phone validation. This is unverified marketing copy.",
+        "Data fields include name, address, phone numbers, email (almost always), date of birth, request date, and IP address. Auto leads also include policy expiration, carrier, vehicle make, model and sometimes VIN, coverage, marital status, occupation, residence length, mileage, deductible, and vehicle use.",
+        "The company says it adds millions of new searchable leads each month. The demo showed 40,504 available leads for the selected auto filters.",
+        "Leads are available to agents in most states.",
+        "Free resources: sales playbooks for insurance, mortgage, home services, and solar, plus scripts, a blog, a newsletter, and a guide.",
+        "Contact: (888) 238-9283, 949-280-2548 for custom orders, and troy@nextwavemarketingstrategies.com.",
+        "The scraped blog posts are dated Sep 04, 2026. This looks like a bulk publish date."
+      ],
+      "rawPricingData": [
+        {
+          "vertical": "auto-insurance",
+          "leadType": "aged",
+          "ageBracket": "31-85-days",
+          "priceRange": "$1.00 per lead (at 1,000 quantity)"
+        },
+        {
+          "vertical": "auto-insurance",
+          "leadType": "aged",
+          "ageBracket": "86-365-days",
+          "priceRange": "$0.30 per lead (at 1,000 quantity)"
+        }
+      ]
+    },
+    {
+      "providerSlug": "aged-leads-depot",
+      "providerName": "Aged Leads Depot",
+      "pricingChanges": [],
+      "policyChanges": [],
+      "newVerticals": [
+        "homeowners-insurance",
+        "medicare",
+        "u65-health-insurance",
+        "aca-health-insurance",
+        "auto-warranty",
+        "home-warranty",
+        "debt-settlement-relief",
+        "roofing",
+        "windows",
+        "siding",
+        "home-security",
+        "dme-durable-medical-equipment",
+        "diabetic",
+        "travel",
+        "business-opportunity",
+        "mva-motor-vehicle-accident-personal-injury"
+      ],
+      "newLeadTypes": [],
+      "notableChanges": [
+        "Payment options stated: pay online, over the phone, or by invoice.",
+        "Phone number listed: 813-994-8874.",
+        "Offers a free strategy call (marketed as a way to '2X your sales').",
+        "Site claims aged leads are significantly cheaper than fresh leads and mortgage aged leads are more affordable than real-time mortgage leads, but no specific prices are given in the scraped content.",
+        "Claim that agents report closing rates as high as 15-20% on aged ACA leads (marketing claim, unverified).",
+        "Promotes a video about hiring a virtual assistant or telemarketer who transfers calls for $5 an hour (a side service/content, not a lead price).",
+        "The site references a comparison table of aged lead advantages and cost reduction, but the table contents were not in the scraped text.",
+        "Mortgage leads include refinance leads; debt leads include debt settlement, debt consolidation, student debt, credit card debt, and tax debt relief; Medicare leads include turning-65 and Medicare supplement leads.",
+        "Legal vertical in the current profile is likely reflected by MVA/auto personal injury leads; no other legal lead categories were seen.",
+        "Scraped content was truncated during the Home Security section, so any content after that is missing.",
+        "No return or credit policy for disconnected numbers was found in the scraped content, so the existing profile entry could not be verified."
+      ],
+      "rawPricingData": []
+    },
+    {
+      "providerSlug": "badass-insurance-leads",
+      "providerName": "Badass Insurance Leads",
+      "pricingChanges": [],
+      "policyChanges": [],
+      "newVerticals": [],
+      "newLeadTypes": [],
+      "notableChanges": [
+        "Parse error: Unterminated string in JSON at position 3691 (line 47 column 12)"
+      ],
+      "rawPricingData": []
+    },
+    {
+      "providerSlug": "brokers-data",
+      "providerName": "Brokers Data",
+      "pricingChanges": [
+        "Mortgage trigger leads delivered daily at prices 'as low as 20 cents each' with free set-up and support",
+        "Auto trigger leads marketed with a 'We will not be beat on price!' claim, which suggests price matching (a 'Price Match' page is listed in the menu)",
+        "Generous discounts offered for wholesale and quantity buyers",
+        "Insurance aged internet leads (health, life, auto, final expense) advertised at 'lowest costs', but no specific prices are given",
+        "Mortgage broker leads from credit bureau pre-screened data are advertised at 'low wholesale pricing', but no specific prices are given",
+        "Business lists advertised with 'most aggressive pricing available' and 'very affordable cost per record', but no specific prices are given",
+        "Pricing is by quote ('Quick Quote Request' and 'Schedule a Call'), and no public price list is shown",
+        "Many list filters/selects are offered at no charge (aged internet lead filters, business list selects)",
+        "Creative help for direct mail pieces is usually offered at no charge"
+      ],
+      "policyChanges": [
+        "No contracts required; the provider wants to 'earn your business from invoice to invoice'",
+        "Aged internet leads are resold up to 2 times, and every lead carries a date and IP address",
+        "Credit bureau/trigger lead data requires a 'Firm Offer of Credit' and permissible purpose, plus company credentialing and compliance approval before delivery",
+        "Credit bureau data is available only to verifiable mortgage companies/lenders, banks and auto dealerships",
+        "Data may not be used to determine eligibility for credit, insurance, employment or other FCRA-type purposes",
+        "A 'Refund Policy & T&C' page and a 'Terms Of Service' page exist, but their content was not included in the scraped text, so the refund terms could not be verified",
+        "Mortgage trigger lead buyers must go through a vetting process (Trigger Leads CWM form)",
+        "Diabetic and ailment lists are described as opted-in and HIPAA compliant (ailment data is derived from self-reported information)"
+      ],
+      "newVerticals": [
+        "Automotive sales/dealer leads (auto purchase, expiring loans/leases, year-make-model; distinct from auto insurance)",
+        "Medicare / Medicare Supplement / Turning 65 leads",
+        "Final expense",
+        "Reverse mortgage",
+        "Real estate (short sale, new buyers, renters)",
+        "Business lists (US and Canada)",
+        "Bankruptcy / tax lien / investor / new mover specialty lists",
+        "Diabetic / ailment (health condition) lists",
+        "Direct mail, email marketing and pay-per-call marketing services"
+      ],
+      "newLeadTypes": [
+        "Trigger leads (daily credit-bureau hard-inquiry leads, available the day after inquiry)",
+        "Inbound calls / pay per call (exclusive mortgage calls from organic search and online ads; 40-45% stated conversion rates)",
+        "Pre-screened credit bureau lists",
+        "Summarized/estimated credit score data",
+        "In Market Alerts (customer retention/cross-sell)",
+        "Direct mail / mailing leads and lists",
+        "Email lists/broadcasts",
+        "Data hygiene services"
+      ],
+      "notableChanges": [
+        "Mortgage internet leads are delivered in real time to the buyer's email inbox as they are generated",
+        "Trigger leads are hard credit inquiries from the day before for a mortgage or auto loan",
+        "Lead filters include credit score, LTV, home equity, income, FHA/HARP/Fannie Mae/Freddie Mac status, lender, and loan balance or months remaining on expiring auto loans and leases",
+        "Year-make-model lists are multi-sourced and updated weekly; new business lists update weekly; the business database refreshes at least every 30 days",
+        "Free consultation and free set-up and support are offered",
+        "Full-service direct mail offering (printing, snap packs, postcards)",
+        "Pay Per Call (PPC) and email marketing offered",
+        "The Health Insurance Leads page promotes generating your own exclusive leads rather than buying them",
+        "The scraped content is truncated at the end of the Credit Bureau Leads section"
+      ],
+      "rawPricingData": [
+        {
+          "vertical": "mortgage",
+          "leadType": "trigger (daily credit bureau)",
+          "ageBracket": "1 day (day after inquiry)",
+          "priceRange": "as low as $0.20 per lead"
+        }
+      ]
+    },
+    {
+      "providerSlug": "datatoleads",
+      "providerName": "DataToLeads",
+      "pricingChanges": [
+        "Records advertised from $0.01 each (enriched and skip-traced data); 'Buy Data for $0.01' call to action.",
+        "Flat subscription advertised at $299 per month, described as covering all data needs 'without any hidden costs'.",
+        "Offers 100 free leads for new sign-ups (Get 100 Free Leads / Create Free Account).",
+        "Competitor comparisons on the page: ZoomInfo ~$15,000/year; Apollo.io $1,200/year for 2,400 cell phone leads (~$0.50/lead); UpLead Plus $199/month for 400 cell phone leads."
+      ],
+      "policyChanges": [
+        "Aged lead lists saved to the account can be resold indefinitely, with 'lifelong access' for the duration of the subscription.",
+        "No return, refund, minimum order or contract terms found in the scraped content; there is a link to Terms of Use that was not scraped."
+      ],
+      "newVerticals": [
+        "real estate / homeowner data",
+        "B2B / business owner / small business data",
+        "general consumer (B2C) data"
+      ],
+      "newLeadTypes": [
+        "intent leads / intent data",
+        "B2B business contact lists (email, phone, mailing)",
+        "consumer and homeowner email, phone and mailing lists",
+        "skip-traced / enriched records",
+        "custom-built lists and funnel-page captured leads",
+        "white-label data resale (data marketplace / DaaS agency)"
+      ],
+      "notableChanges": [
+        "The site positions itself as a data marketplace and list brokerage with white-label SaaS (Data as a Service agency), pitched as an Apollo.io, ZoomInfo, Seamless.AI and Lusha alternative.",
+        "Claims 335 million US individuals in its consumer database, with email and cell phone for over 80%.",
+        "Users can build custom lead lists with drag-and-drop forms and sell their own data via a storefront.",
+        "Navigation references a Solar Leads page, which supports the solar vertical in the current profile.",
+        "Other services: data enrichment, real estate skip tracing, reverse business lookup, reverse address lookup.",
+        "Footer shows a 2026 copyright by MaaS Group Holdings LLC.",
+        "Founder is Brian McManus; Phil Alfaro is a brand ambassador, and his testimonial mentions software developed by High Level.",
+        "The scraped content does not mention mortgage, auto insurance, life insurance, final expense, health insurance, debt settlement or MCA verticals, so the existing profile entries are not confirmed by this page."
+      ],
+      "rawPricingData": [
+        {
+          "vertical": "general (B2B/B2C data records)",
+          "leadType": "data-list (enriched, skip-traced records)",
+          "ageBracket": "not specified",
+          "priceRange": "from $0.01 per record"
+        },
+        {
+          "vertical": "general (all data needs)",
+          "leadType": "data-list subscription",
+          "ageBracket": "not specified",
+          "priceRange": "$299 per month"
+        }
+      ]
+    },
+    {
+      "providerSlug": "ileads",
+      "providerName": "iLeads",
+      "pricingChanges": [
+        "LeadsDirect lets individual producers and small teams buy leads one at a time, up to 80% off retail. No specific dollar prices are given.",
+        "The 'Dare to Compare' match-back analysis for mortgage lenders is free. Lenders send a lead file and see which leads funded elsewhere.",
+        "No public price list was found. Most products still appear to require contacting sales ('Talk to us', 'Get a count today')."
+      ],
+      "policyChanges": [
+        "Recapture holds a client's leads in segregated custody. They are never resold, are kept current against new title data, and leads that look fundable are sent back to the client's team.",
+        "Aged leads are described as 'sold only if fundable'. Revive sells only leads verified fundable today against the property record.",
+        "Aged insurance leads are described as the 'same consumers and contact information. Only the date and price differ.'",
+        "No return, refund or replacement policy, minimum order, or contract terms were found on the page."
+      ],
+      "newVerticals": [
+        "solar",
+        "home-services (home improvement)",
+        "investor leads (any vertical)"
+      ],
+      "newLeadTypes": [
+        "aged leads (Revive)",
+        "one-at-a-time on-demand lead purchase (LeadsDirect)",
+        "direct-mail marketing lists (Marketing Lists)",
+        "mail-to-lead lookups (RealTAG)",
+        "warm-transferred recaptured leads (Recapture)",
+        "real-time lead scoring/qualification API (GateKeeper)",
+        "data appends / enrichment (phone, email, reverse append, property and credit detail via API or batch)"
+      ],
+      "notableChanges": [
+        "Product lineup: Revive, Recapture, GateKeeper, Performance, RealTAG, Home Loan Advisor, Marketing Lists, Data, LeadsDirect.",
+        "Revive is described as the top seller. It sells aged internet leads verified fundable against property records.",
+        "GateKeeper is a real-time API that returns a funding verdict in under a second. Mortgage verdicts are Fundable, Watchlist or Won't Fund.",
+        "Performance is a free match-back for mortgage lenders that shows which leads funded, what they became, and who won the ones the lender lost. It is verified in county records.",
+        "Claimed stats: 105M+ consumers in the lead database, 150M+ US properties, 77,312+ clients served since 1996.",
+        "Revive outcome study of 126 orders and 1.18M leads: about 1 in 10 leads funded a loan across the market, and 66% of those funded with a lender other than the original buyer. The funded loans numbered over 60,000 and exceeded $20B in volume.",
+        "Funded loan mix in that study: 39% conventional, 23% VA, 21% HELOC, 13% FHA.",
+        "Property data refresh cadence: title and liens as often as weekly, listings nightly, value and LTV monthly, rates up to daily, demographics monthly. AI models are retuned monthly.",
+        "The platform runs on Microsoft Azure.",
+        "Insurance targeting uses life events such as renewals, moves and new equity. The current profile's insurance sub-verticals (auto, life, health) are not named on this page.",
+        "Company history: acquired by First American in 2001, public via the CoreLogic spin-off in 2010, bought back by management in 2012. 2026 is its 30th year.",
+        "Contact: 877.245.3237, Inquiries@iLeads.com, 567 San Nicolas Drive, Suite 180, Newport Beach, CA 92660.",
+        "The page claims onboarding in days, not months, with no heavy integration or compliance reviews."
+      ],
+      "rawPricingData": [
+        {
+          "vertical": "any (LeadsDirect inventory)",
+          "leadType": "aged/on-demand single lead",
+          "ageBracket": "not specified",
+          "priceRange": "up to 80% off retail (no dollar amounts given)"
+        }
+      ]
+    },
+    {
+      "providerSlug": "lead-heroes",
+      "providerName": "Lead Heroes",
+      "pricingChanges": [
+        "Limited-time $997 deal expiring Nov 30th at midnight, advertised as a 50% discount with 2 bonuses: Seven Figure CRM + University (valued at $2,000). The page does not say what the $997 deal includes.",
+        "AEP pre-set appointments (Medicare) are advertised as 'Starting at $80'.",
+        "Dental, Vision & Hearing (DVH) leads are $12 each, with a minimum purchase of 30 leads.",
+        "Virtual Assistants (Hire Heroes) are advertised at $9 per hour for AEP.",
+        "Custom calling campaigns with callers are 'as low as $10 per hour'.",
+        "Lead Heroes Pro: 3-month weekly lead flow program with a 30% discount on every lead for 3 months. The base per-lead price is not stated.",
+        "ESI Premier Agents get a 50% discount on every lead. The base per-lead price is not stated.",
+        "Large-volume IMO/FMO discounts are available. No specifics are given.",
+        "The About section claims prices are 30%-70% lower than an American-based call center."
+      ],
+      "policyChanges": [
+        "DVH leads have a minimum purchase of 30 leads.",
+        "Lead Heroes Pro requires a minimum of 20 leads per week for 12 weeks (3-month commitment).",
+        "Lead Heroes Pro leads are 100% exclusive: no recycling, no reselling, no sharing.",
+        "ESI Premier leads are exclusive, never shared, recycled, or resold.",
+        "Customer service responds within 24 business hours.",
+        "Virtual assistants are full-time dedicated and ready in 7 days or less after a consultation call.",
+        "Delivery options are daily or weekly to the inbox, or via CRM sync or spreadsheet.",
+        "No return or credit policy is stated in the scraped content, so the existing 48-hour bad phone number credit is not confirmed or changed."
+      ],
+      "newVerticals": [
+        "Dental, Vision & Hearing (DVH)",
+        "Medicare Supplement / Medigap (a Medicare sub-vertical, listed separately)",
+        "Turning 65 (T65)"
+      ],
+      "newLeadTypes": [
+        "live-transfer",
+        "pre-set appointments",
+        "custom calling campaigns (telemarketer-based)",
+        "call-back",
+        "exclusive leads (Lead Heroes Pro weekly subscription)",
+        "Spanish-speaking calling campaigns (Final Expense and Medicare)"
+      ],
+      "notableChanges": [
+        "New products and services beyond leads: Virtual Assistants/Virtual Staffing, Spanish-speaking telemarketers for hire, and Seven Figure CRM + University bundle.",
+        "Lead Heroes Pro 3-Month Weekly Lead Flow Program is new, with free access to Seven Figure CRM and Seven Figure University.",
+        "ESI Premier Agent program offers a 50% lead discount.",
+        "Leads are generated by a managed call center of remote telemarketers in Manila, Philippines. Founder/CEO is Glen Shelton, and the company started in early 2015.",
+        "Leads are described as exclusive and call-verified, and the page markets 'real (human)' telemarketed leads. The listed types include call-back, real-time, live transfer, and preset appointments.",
+        "The site lists 6 types of insurance leads: Life Insurance (Final Expense), Medicare Supplement, Turning 65, Live Transfer, Pre-set Appointments, and Custom Calling, plus DVH as a separate product.",
+        "Free Lead Strategy Call is offered.",
+        "Additional offerings: sales training book (5,000+ copies sold), a 50+ video eCourse, an IMO/FMO directory, an affiliate program with lifetime commissions, and a Medicare Advantage penetration map (2025). The map advises 30% or less MA penetration for Supplement telemarketing.",
+        "Aged leads are in the current profile but not mentioned in the scraped content.",
+        "Footer copyright is 2022, but promotions reference 2025 data and AEP, so some content may be dated."
+      ],
+      "rawPricingData": [
+        {
+          "vertical": "dental-vision-hearing",
+          "leadType": "standard (unspecified)",
+          "ageBracket": "not specified",
+          "priceRange": "$12 per lead (minimum 30 leads)"
+        },
+        {
+          "vertical": "medicare",
+          "leadType": "pre-set appointments (AEP)",
+          "ageBracket": "not specified",
+          "priceRange": "Starting at $80"
+        },
+        {
+          "vertical": "final-expense/medicare",
+          "leadType": "custom calling campaign (hourly caller)",
+          "ageBracket": "not specified",
+          "priceRange": "As low as $10 per hour"
+        },
+        {
+          "vertical": "virtual assistants",
+          "leadType": "staffing (hourly)",
+          "ageBracket": "not specified",
+          "priceRange": "$9 per hour"
+        }
+      ]
+    },
+    {
+      "providerSlug": "lead-tycoons",
+      "providerName": "Lead Tycoons",
+      "pricingChanges": [],
+      "policyChanges": [],
+      "newVerticals": [],
+      "newLeadTypes": [],
+      "notableChanges": [
+        "[Failed to fetch: HTTP 403]"
+      ],
+      "rawPricingData": []
+    },
+    {
+      "providerSlug": "leadpoint",
+      "providerName": "LeadPoint",
+      "pricingChanges": [],
+      "policyChanges": [],
+      "newVerticals": [],
+      "newLeadTypes": [],
+      "notableChanges": [
+        "Company describes itself as a 'Performance Advertising Platform'",
+        "Headquarters listed in Plano, TX at 5717 Legacy Dr Ste 250, Plano, TX 75024",
+        "Phone number listed: (310) 209-8600",
+        "Site links to Terms of Use and Privacy Policy, but their contents were not included in the scraped text",
+        "Contact form shows an offline message ('We're not around right now') and asks visitors to send an email"
+      ],
+      "rawPricingData": []
+    },
+    {
+      "providerSlug": "need-a-lead",
+      "providerName": "Need-A-Lead",
+      "pricingChanges": [],
+      "policyChanges": [],
+      "newVerticals": [],
+      "newLeadTypes": [],
+      "notableChanges": [
+        "[Scrape error: fetch failed]"
+      ],
+      "rawPricingData": []
+    },
+    {
+      "providerSlug": "quotewizard",
+      "providerName": "QuoteWizard",
+      "pricingChanges": [],
+      "policyChanges": [],
+      "newVerticals": [
+        "home-insurance",
+        "renters-insurance"
+      ],
+      "newLeadTypes": [],
+      "notableChanges": [
+        "The scraped page is the consumer-facing site, not the agent/lead-buyer site. It has no pricing, return policy, minimums, or contract terms for lead buyers, so the existing profile's pricing model and return policy cannot be verified or changed from it.",
+        "Consumer quote categories listed are Auto, Home, Renters, Health, Life, and Medicare. Home and renters insurance are not in the current profile's verticals.",
+        "There is an 'I'm an Insurance Agent' link and an 'Agent Portal Login', which suggest a separate agent-facing offering. No details are given.",
+        "The site has phone-based quoting (call-in numbers +1 (833) 511-1213 and +1 (855) 927-5020 to speak with an agent). The reviews also describe agents calling consumers. This suggests a call or phone-based sales flow but does not confirm any specific lead type, such as live transfer.",
+        "The site says it partners with top insurance companies and lets consumers compare quotes from multiple companies and from agents who want their business. This suggests a marketplace or multi-buyer model, though no lead distribution details are given.",
+        "The site is operated by LendingTree, LLC, which is described as a Marketing Lead Generator and a licensed mortgage broker. That confirms QuoteWizard's parent company.",
+        "The footer has an 'Advertising Disclosure' page, a 'QuoteWizard Agent Website' link, and a Vulnerability Disclosure Program. None of their contents are included in the scrape.",
+        "The service area is limited to the continental U.S., Alaska, and Hawaii.",
+        "The site shows 500+ reviews on Trustpilot, all five-star testimonials (consumer-side only)."
+      ],
+      "rawPricingData": []
+    },
+    {
+      "providerSlug": "smartfinancial",
+      "providerName": "SmartFinancial",
+      "pricingChanges": [],
+      "policyChanges": [],
+      "newVerticals": [
+        "home-insurance",
+        "renters-insurance",
+        "commercial-insurance",
+        "motorcycle-insurance"
+      ],
+      "newLeadTypes": [
+        "inbound-calls (24/7 phone line 855-214-2291 for consumers requesting a free quote; suggests call-based lead generation, though not explicitly sold as a lead product)"
+      ],
+      "notableChanges": [
+        "The page is consumer-facing and has no pricing, lead pricing, return policy, or minimum purchase information for buyers. The profile's pricing model and return policy cannot be confirmed or contradicted by this content.",
+        "A 'For Agents' section and 'Agent Login' link exist, which suggests an agent-facing program, but no details were scraped.",
+        "SmartFinancial describes itself as a 'digital insurance comparison engine, providing real-time rates and insurance services in all 50 states through its relationships with carrier and agency partners.' This is consistent with the existing 'real-time' lead type.",
+        "Consumer flow claims comparison across 'over 200 insurance companies', and a separate article claims comparison of 'over 400 car insurance companies'. Consumer quotes are described as '100% free'.",
+        "An AI quoting assistant called 'Penny' is mentioned ('let Penny find the best rates in your area').",
+        "Consumer phone line 855-214-2291 offers 24/7 free quotes; contact email is info@smartfinancial.com.",
+        "Legal entity: SmartFinancial.com Ins LLC DBA SmartFinancial Insurance. Footer lists privacy-related pages: Do Not Sell My Personal Information, California Privacy Choices, Washington Consumer MHMDA Policy, Cookies and Other Technology, and an AI information page.",
+        "The site notes it may monitor and/or record activity, and may record calls for quality control.",
+        "Consumer promotional claim: 'Save up to 50% on Car Insurance'."
+      ],
+      "rawPricingData": []
+    },
+    {
+      "providerSlug": "synergy-direct-solution",
+      "providerName": "Synergy Direct Solution",
+      "pricingChanges": [
+        "Aged business loan leads, UCC leads, and trigger leads are priced at 1-5 cents each.",
+        "Pricing for all other lead types (live transfers, MCA leads, business loan leads, appointment leads) is not published. The site says 'Pricing is discussed directly with our team,' which conflicts with the current 'transparent' pricing model in the profile. Only the aged and UCC/trigger lead prices are public."
+      ],
+      "policyChanges": [
+        "No minimum lead order or quantity is required.",
+        "Unqualified leads that do not meet the agreed criteria can be replaced. This is a replacement policy, not a credit policy.",
+        "The site does not mention credits for disconnected transfers, so the current profile's return policy (credits for disconnected transfers) is not confirmed by this content.",
+        "Follows TCPA guidelines, including comparing lead lists against litigator lists. The site explicitly does not promise guaranteed TCPA compliance."
+      ],
+      "newVerticals": [],
+      "newLeadTypes": [
+        "appointment leads (real-time, exclusive call-back leads)",
+        "UCC leads",
+        "trigger leads",
+        "real-time leads",
+        "web leads / web forms",
+        "MCA virtual agents",
+        "live takeover"
+      ],
+      "notableChanges": [
+        "Based in San Diego, CA. Contact: kyle@synergydirectsolution.com, Support@synergydirectsolution.com, phone 866-428-0172.",
+        "Claims to generate leads in-house rather than reselling. Channels named: SEO, paid search/Google Adwords, social, email, SMS, and AI.",
+        "Leads are pre-qualified by call center teams, with real-time phone verification before handoff.",
+        "MCA leads are marketed as exclusive and double verified.",
+        "Related services offered: SEO, pay-per-click management, website design, and search engine marketing.",
+        "FAQ mentions that business loan leads may include SBA loans, term loans, and business lines of credit, but no separate vertical offering is clearly listed.",
+        "Testimonials report conversion figures: a 1 in 3 application conversion rate on MCA live transfers, and applications completed on more than 50% of calls. These are customer claims and are unverified."
+      ],
+      "rawPricingData": [
+        {
+          "vertical": "mca-business-loans",
+          "leadType": "aged (aged business loan leads, UCC leads, trigger leads)",
+          "ageBracket": "not specified",
+          "priceRange": "$0.01-$0.05 per lead"
+        }
+      ]
+    },
+    {
+      "providerSlug": "the-leads-warehouse",
+      "providerName": "The Leads Warehouse",
+      "pricingChanges": [],
+      "policyChanges": [],
+      "newVerticals": [
+        "home warranty",
+        "home services",
+        "moving services",
+        "consumer debt",
+        "federal student loan debt",
+        "federal income tax debt",
+        "credit repair",
+        "precious metals",
+        "ACA / U65 health insurance",
+        "SSDI (Social Security Disability Insurance)",
+        "DME (Durable Medical Equipment)",
+        "addiction",
+        "motor vehicle accidents (MVA)",
+        "tort",
+        "B2C marketing data lists (consumer, business, cell phone data)",
+        "data append & validation services"
+      ],
+      "newLeadTypes": [
+        "click-to-call"
+      ],
+      "notableChanges": [
+        "Pricing is not published; the site says to call 800-884-8371 (Mon-Fri 8:00 a.m.-5:00 p.m. PST) to discuss pricing, which is consistent with the sales-required model.",
+        "Aged leads are defined as opt-in consumers 2+ days old, positioned as the best value for high-volume needs.",
+        "Real-time leads are consumers who opt in to speak with a rep instantly.",
+        "Call transfer leads are contacted and pre-qualified by a call center, then handed off to the buyer's reps for closing.",
+        "Direct mail leads are consumers responding to a direct mail piece who call inbound to the buyer's reps.",
+        "Click-to-call leads are consumers who respond to a creative by clicking to speak immediately with the buyer's reps.",
+        "Marketing data lists are customizable and include cell phone numbers.",
+        "Marketing claims: significant volume available, exclusive leads in first position, CPAs lower than industry averages, and next day delivery.",
+        "Site says it has leads and data in more than 15 verticals.",
+        "Site promotes AI agent solutions (scripting suggestions, call center accessibility via AI agents, appointment scheduling).",
+        "A 'Payment Methods' page is listed in the quick links, but no details were scraped.",
+        "Recent blogs cover buying home services leads, best places to buy aged leads (sources, pricing, buyer checklist), and the SSDI lead generation outlook for 2027. Content was truncated, so no pricing figures were available.",
+        "The scraped content has no return or credit policy information, so the existing return policy data could not be verified or updated.",
+        "Current profile verticals not explicitly listed in the scraped navigation: auto-warranty is present, but 'debt-settlement' appears as consumer debt, and 'legal' appears as MVA and tort."
+      ],
+      "rawPricingData": []
+    }
+  ],
+  "errors": []
+}
