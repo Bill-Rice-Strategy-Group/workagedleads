@@ -10,7 +10,7 @@
   "subject": "Build your 2027 lead budget from your real close rate",
   "previewText": "A simple formula, a phased plan, and what to renegotiate before January.",
   "html": "2026-12-07.html",
-  "sent": false,
+  "sent": true,
   "priceGuard": {
     "blocking": [],
     "warnings": []
@@ -26,5 +26,8 @@
     "Five things to renegotiate with your provider before January"
   ],
   "industryInsight": "Budget for compliance as a line item, not an afterthought",
-  "errors": []
+  "errors": [],
+  "sentAt": "2026-12-08T13:00:22.723Z",
+  "broadcastId": "d2793af0-7e18-4e83-802b-19225c05fd4d",
+  "sentBy": "cron"
 }
