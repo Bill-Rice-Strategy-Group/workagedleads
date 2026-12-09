@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-08T12:00:05.434Z",
+  "lastUpdated": "2026-12-09T12:00:05.880Z",
   "snapshots": [
     {
       "date": "2026-07-10",
@@ -37844,6 +37844,172 @@
             "impressions": 767,
             "ctr": 0.0039,
             "position": 28.41
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "property": "workagedleads",
+      "status": "ok",
+      "rolling7d": {
+        "clicks": 68,
+        "impressions": 9973,
+        "ctr": 0.0068,
+        "position": 20.69
+      },
+      "topPages": [
+        {
+          "page": "https://workagedleads.com/blog/voicemail-scripts-insurance-leads",
+          "clicks": 7,
+          "impressions": 189,
+          "ctr": 0.037,
+          "position": 7.62
+        },
+        {
+          "page": "https://workagedleads.com/providers/best/mortgage",
+          "clicks": 6,
+          "impressions": 272,
+          "ctr": 0.0221,
+          "position": 33.3
+        },
+        {
+          "page": "https://workagedleads.com/lead-types/iul-leads",
+          "clicks": 5,
+          "impressions": 120,
+          "ctr": 0.0417,
+          "position": 11.08
+        },
+        {
+          "page": "https://workagedleads.com/blog/sms-templates-mortgage-leads",
+          "clicks": 4,
+          "impressions": 175,
+          "ctr": 0.0229,
+          "position": 21.78
+        },
+        {
+          "page": "https://workagedleads.com/blog/is-it-legal-to-call-purchased-leads",
+          "clicks": 3,
+          "impressions": 78,
+          "ctr": 0.0385,
+          "position": 3.51
+        },
+        {
+          "page": "https://workagedleads.com/blog/voicemail-scripts-mortgage-leads",
+          "clicks": 3,
+          "impressions": 162,
+          "ctr": 0.0185,
+          "position": 15.78
+        },
+        {
+          "page": "https://workagedleads.com/lead-types/insurance-leads",
+          "clicks": 3,
+          "impressions": 280,
+          "ctr": 0.0107,
+          "position": 28.96
+        },
+        {
+          "page": "https://workagedleads.com/lead-types/life-insurance-leads",
+          "clicks": 3,
+          "impressions": 705,
+          "ctr": 0.0043,
+          "position": 28.04
+        },
+        {
+          "page": "https://workagedleads.com/providers",
+          "clicks": 3,
+          "impressions": 320,
+          "ctr": 0.0094,
+          "position": 12.37
+        },
+        {
+          "page": "https://workagedleads.com/",
+          "clicks": 2,
+          "impressions": 57,
+          "ctr": 0.0351,
+          "position": 28.84
+        }
+      ],
+      "topQueries": [
+        {
+          "query": "mortgage lead list",
+          "clicks": 3,
+          "impressions": 6,
+          "ctr": 0.5,
+          "position": 23
+        },
+        {
+          "query": "mortgage leads list",
+          "clicks": 2,
+          "impressions": 4,
+          "ctr": 0.5,
+          "position": 16.5
+        },
+        {
+          "query": "veteran life insurance leads",
+          "clicks": 2,
+          "impressions": 2,
+          "ctr": 1,
+          "position": 52
+        },
+        {
+          "query": "aged iul leads",
+          "clicks": 1,
+          "impressions": 10,
+          "ctr": 0.1,
+          "position": 4.6
+        },
+        {
+          "query": "aged lead store",
+          "clicks": 1,
+          "impressions": 60,
+          "ctr": 0.0167,
+          "position": 4.38
+        },
+        {
+          "query": "aged leads",
+          "clicks": 1,
+          "impressions": 81,
+          "ctr": 0.0123,
+          "position": 8.06
+        },
+        {
+          "query": "buy leads south africa",
+          "clicks": 1,
+          "impressions": 1,
+          "ctr": 1,
+          "position": 1
+        },
+        {
+          "query": "iul leads",
+          "clicks": 1,
+          "impressions": 64,
+          "ctr": 0.0156,
+          "position": 13.72
+        },
+        {
+          "query": "lead heroes reviews",
+          "clicks": 1,
+          "impressions": 4,
+          "ctr": 0.25,
+          "position": 2.75
+        },
+        {
+          "query": "mva leads",
+          "clicks": 1,
+          "impressions": 51,
+          "ctr": 0.0196,
+          "position": 18.63
+        }
+      ],
+      "watchedPages": [
+        {
+          "page": "https://workagedleads.com/lead-types/life-insurance-leads",
+          "row": {
+            "clicks": 3,
+            "impressions": 705,
+            "ctr": 0.0043,
+            "position": 28.04
           }
         }
       ]
