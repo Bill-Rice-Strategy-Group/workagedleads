@@ -263,7 +263,8 @@ export const NEWSLETTER_CALENDAR: NewsletterPlan[] = [
       "Which vertical actually paid you, as opposed to which felt busiest",
       "The one change that would have made the biggest difference this year",
     ],
-    specialHook: "Annual retrospective. Encourage readers to run their own numbers in the calculators.",
+    specialHook:
+      "Annual retrospective. Encourage readers to run their own numbers in the calculators. ALSO (Bill, 2026-12-09): Bill's book Nobody Answers came out on Kindle on Dec 10. Mention it ONCE in the personal intro, in one or two plain sentences, and write the address out as workagedleads.com/book. Use only these facts: the title is \"Nobody Answers: A Story About Aged Leads, AI, and the Agents Who Still Get the Yes\"; it's a story about Hank Mercer, a life insurance agent whose phone stopped working, and his daughter Jess, who builds him a back office with an AI assistant; every chapter ends with Do This Monday. Keep it light: a dedicated email about the book goes out two days later (Dec 17), so this is a heads-up, not a pitch. No price, no reviews or ratings, no deadline. Do not let it replace the store links or the featured article.",
     status: "planned",
   },
   {
