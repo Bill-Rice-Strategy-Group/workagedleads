@@ -13,6 +13,10 @@ export const BOOK = {
   asin: "B0HMFQ2C9G",
   /** Clean product URL. No Associates tag: add a disclosure if one is added. */
   amazonUrl: "https://www.amazon.com/dp/B0HMFQ2C9G",
+  /** Paperback (ISBN 979-8982139610, 124 pages), from its Amazon page 2026-12-09. Bill wants the paperback pushed first. */
+  paperbackUrl: "https://www.amazon.com/dp/B0HMMFG56M",
+  /** Cover on Sanity's image CDN, for emails (see lib/newsletter/book-cover-block.ts). */
+  coverCdnUrl: "https://cdn.sanity.io/images/p7rbtajg/production/9e0d79fddb78160c63a720338a95c797fda0c7e3-600x959.jpg",
   isbn13: "9798982139603",
   publisher: "Bill Rice Strategy Group",
   datePublished: "2026-10-20",
@@ -52,10 +56,17 @@ export const NOBODY_ANSWERS = {
   datePublishedLabel: "December 2026",
   printLength: 168,
   coverPath: "/images/book/nobody-answers-cover.jpg",
+  /** Cover on Sanity's image CDN, for emails (see lib/newsletter/book-cover-block.ts). */
+  coverCdnUrl: "https://cdn.sanity.io/images/p7rbtajg/production/a4d79bbd954888d09ea236b4bad445c0e3cca3eb-600x959.jpg",
   coverAlt: "Cover of Nobody Answers by Bill Rice",
 } as const;
 
 /** Where the main "Get it on Amazon" button goes: paperback when listed, else Kindle. */
 export function nobodyAnswersBuyUrl(): string {
   return NOBODY_ANSWERS.paperbackUrl ?? NOBODY_ANSWERS.amazonUrl;
+}
+
+/** Sales Team of One's main buy link: the paperback (Bill, 2026-12-09). */
+export function salesTeamBuyUrl(): string {
+  return BOOK.paperbackUrl;
 }

@@ -84,7 +84,7 @@ const FAQ = [
   },
   {
     q: "What formats is it in?",
-    a: `Kindle, about ${BOOK.printLength} pages. Get it on Amazon; you can read it on a Kindle or in the free Kindle app on your phone or computer.`,
+    a: "Paperback (124 pages) and Kindle, both on Amazon.",
   },
   {
     q: "Who wrote it?",
@@ -93,7 +93,8 @@ const FAQ = [
 ];
 
 export default function BookPage() {
-  const amazonHref = BOOK.amazonUrl;
+  // Paperback first (Bill, 2026-12-09): this audience reads paper.
+  const amazonHref = BOOK.paperbackUrl;
 
   return (
     <>
@@ -119,7 +120,7 @@ export default function BookPage() {
           inLanguage: "en",
           image: `${baseUrl}${BOOK.coverPath}`,
           url: pageUrl,
-          sameAs: [amazonHref],
+          sameAs: [BOOK.amazonUrl, BOOK.paperbackUrl],
           description: BOOK.tagline,
         }}
       />
@@ -175,7 +176,15 @@ export default function BookPage() {
                   ctaLocation="book-page"
                   className="rounded-lg bg-blue-600 px-6 py-3 text-base font-semibold text-white shadow-sm transition-colors hover:bg-blue-700"
                 >
-                  Get it on Amazon Kindle
+                  Get the paperback on Amazon
+                </TrackedOutboundLink>
+                <TrackedOutboundLink
+                  href={BOOK.amazonUrl}
+                  ctaId="book-amazon-kindle-hero"
+                  ctaLocation="book-page"
+                  className="text-base font-medium text-blue-700 underline dark:text-blue-400"
+                >
+                  Kindle edition
                 </TrackedOutboundLink>
                 <a
                   href="#inside"
@@ -185,7 +194,7 @@ export default function BookPage() {
                 </a>
               </div>
               <p className="mt-4 text-sm text-zinc-500 dark:text-zinc-500">
-                Kindle edition · {BOOK.printLength} pages · Published {BOOK.datePublishedLabel} by{" "}
+                Paperback and Kindle · Published {BOOK.datePublishedLabel} by{" "}
                 {BOOK.publisher}
               </p>
             </div>

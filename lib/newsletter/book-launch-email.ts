@@ -1,6 +1,7 @@
 import { rebrandNoticeHtml } from "@/lib/rebrand-notice";
 import { senderAddressHtml } from "@/lib/sender";
 import { BOOK } from "@/lib/book";
+import { bookCoverBlockHtml } from "./book-cover-block";
 
 /**
  * One-off list email: launch of Bill's book "Sales Team of One".
@@ -62,9 +63,10 @@ export const BOOK_LAUNCH_EMAIL = {
     "It's told as a story. Marcus Reyes is a software founder who has to become his company's whole sales team or watch it fail. Over one year he goes from sending emails nobody answers to a pipeline that comes to him. Each chapter ends with the method underneath the story, so you can use it yourself.",
     "Marcus sells software, not insurance or mortgages. But his problem is the one you have every day: one person, one number, no team. And what he learns works the same way for you. Machines can fake effort. They can't fake someone who really knows their stuff and is curious about the person on the other end of the phone.",
     "There's also a chapter on where AI really helps someone selling alone, and the places where leaning on it costs you the deal.",
-    `It's short, about ${BOOK.printLength} pages, and it's on Kindle now:`,
+    // Paperback first (Bill, 2026-12-09): this audience reads paper.
+    `It's short, about ${BOOK.printLength} pages, and it's out in paperback:`,
   ],
-  linkText: `${BOOK.title}: read more and get it on Kindle`,
+  linkText: "Get the paperback on Amazon",
   ps: "P.S. If you read it, an honest review on Amazon helps a new book more than you'd think. And if you'd rather just tell me what you thought, hit reply. I read every one.",
 } as const;
 
@@ -95,7 +97,13 @@ export function buildBookLaunchHtml(siteUrl: string): string {
           <tr>
             <td style="padding: 32px 32px 8px;">
               ${paragraphs}
-              <p style="${P} font-weight: 600;"><a href="${bookPageUrl(siteUrl)}" style="color: #2563eb; text-decoration: underline;">${e.linkText}</a></p>
+              ${bookCoverBlockHtml({
+                coverUrl: BOOK.coverCdnUrl,
+                alt: "Sales Team of One by Bill Rice",
+                href: bookPageUrl(siteUrl),
+                text: `<em>${BOOK.title}</em>, by Bill Rice.`,
+                linkText: e.linkText,
+              })}
               <p style="margin: 8px 0 16px 0; color: #111827; font-size: 16px; line-height: 1.7;">Talk soon,<br>Bill</p>
               <p style="margin: 0 0 24px 0; color: #374151; font-size: 15px; line-height: 1.7;">${e.ps}</p>
             </td>

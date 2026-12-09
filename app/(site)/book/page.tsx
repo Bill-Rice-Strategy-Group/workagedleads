@@ -139,12 +139,12 @@ export default function BooksHubPage() {
               About the book
             </Link>
             <TrackedOutboundLink
-              href={BOOK.amazonUrl}
+              href={BOOK.paperbackUrl}
               ctaId="book-amazon-hub"
               ctaLocation="book-hub"
               className="font-semibold text-blue-700 underline dark:text-blue-400"
             >
-              Get it on Amazon Kindle
+              Get the paperback on Amazon
             </TrackedOutboundLink>
           </div>
         </section>

@@ -1,3 +1,5 @@
+import { NOBODY_ANSWERS } from "@/lib/book";
+import { bookCoverBlockHtml } from "./book-cover-block";
 import { rebrandNoticeHtml } from "@/lib/rebrand-notice";
 import { senderAddressHtml } from "@/lib/sender";
 import { affiliateUrl } from "@/lib/affiliate";
@@ -41,10 +43,10 @@ export const AGED_LEADS_DB_EMAIL = {
   ],
   /**
    * Book launch P.S. (Bill, 2026-12-09): this email goes out on Nobody Answers'
-   * release day, to the same readers, on the same subject. Links straight to
-   * Amazon rather than /book so it works whether or not the site's book launch
-   * branch is live by 8am; Resend click tracking counts it either way.
-   * No price, no reviews, no deadline.
+   * release day, to the same readers, on the same subject. Rendered with the
+   * cover thumbnail (book-cover-block.ts) and linked to /book, whose main button
+   * pushes the paperback once Amazon lists it (Bill: this audience reads paper,
+   * not Kindle). No price, no reviews, no deadline.
    */
   bookPs: "P.S. My new book, <em>Nobody Answers</em>, is out today. It's the full system behind emails like this one: how to work aged leads when nobody picks up the phone.",
   ps: "P.P.S. Hit reply and tell me how you're working your aged leads right now. I read every one.",
@@ -60,14 +62,15 @@ export function articleUrl(siteUrl: string): string {
   return `${siteUrl}/blog/${AGED_LEADS_DB_SLUG}?${p.toString()}`;
 }
 
-/**
- * Nobody Answers on Amazon Kindle (ASIN B0HN2WTTFQ, from the KDP pre-order
- * email and the product page, 2026-12-09). Not an affiliate link: Bill is the
- * author. Inlined rather than imported so this email does not depend on the
- * site's book-launch branch.
- */
-export function bookUrl(): string {
-  return "https://www.amazon.com/dp/B0HN2WTTFQ";
+/** The book page on our site, tagged so the P.S. clicks read separately. */
+export function bookUrl(siteUrl: string): string {
+  const p = new URLSearchParams({
+    utm_source: "newsletter",
+    utm_medium: "email",
+    utm_campaign: AGED_LEADS_DB_CAMPAIGN,
+    utm_content: `${AGED_LEADS_DB_EMAIL.label}-book`,
+  });
+  return `${siteUrl}/book?${p.toString()}`;
 }
 
 export function storeLinkUrl(): string {
@@ -98,7 +101,16 @@ export function buildAgedLeadsDbHtml(siteUrl: string): string {
               <p style="${P} font-weight: 600;"><a href="${articleUrl(siteUrl)}" style="color: #2563eb; text-decoration: underline;">Read: Aged Leads Aren't Leads. They're a Customer Database.</a></p>
               <p style="${P}">And if your database needs filling, <a href="${storeLinkUrl()}" style="color: #2563eb; text-decoration: underline;">Aged Lead Store</a> sells aged mortgage, insurance and home improvement leads in batches small enough to start with. (We earn a commission if you buy.)</p>
               <p style="margin: 8px 0 16px 0; color: #111827; font-size: 16px; line-height: 1.7;">Talk soon,<br>Bill</p>
-              <p style="margin: 0 0 12px 0; color: #374151; font-size: 15px; line-height: 1.7;">${e.bookPs} <a href="${bookUrl()}" style="color: #2563eb; text-decoration: underline;">Get it on Amazon</a></p>
+              ${bookCoverBlockHtml(
+                {
+                  coverUrl: NOBODY_ANSWERS.coverCdnUrl,
+                  alt: "Nobody Answers by Bill Rice",
+                  href: bookUrl(siteUrl),
+                  text: e.bookPs,
+                  linkText: "Get it on Amazon",
+                },
+                15
+              )}
               <p style="margin: 0 0 24px 0; color: #374151; font-size: 15px; line-height: 1.7;">${e.ps}</p>
             </td>
           </tr>

@@ -25,6 +25,8 @@
  * no incentive, no deadline.
  */
 import { rebrandNoticeHtml } from "@/lib/rebrand-notice";
+import { NOBODY_ANSWERS } from "@/lib/book";
+import { bookCoverBlockHtml } from "./book-cover-block";
 import { senderAddressHtml } from "@/lib/sender";
 
 export const NA_LAUNCH_CAMPAIGN = "book-nobody-answers";
@@ -48,9 +50,14 @@ export const NA_LAUNCH_EMAIL = {
     "It's told as a story. Hank Mercer has sold life insurance in small-town Ohio since 1990. Sitting at a kitchen table with a widow who wants to leave her kids a little something, he's as good as anyone alive. But the phone stopped working. His number shows up as \"Spam Likely,\" the people on his aged leads let it ring, and dialing harder only makes it worse.",
     "Then his daughter Jess moves home for the winter. Her marketing job just went to AI. She can build a back office in an afternoon, and she has never sold anything to anyone face to face. Between Thanksgiving and spring, they build a two-person practice where an AI assistant does the paperwork and Hank does the part no machine can.",
     "Every chapter ends with Do This Monday: a no-tech way and an assistant way, so you can use it whether or not you ever touch AI.",
-    "It's about 168 pages, and it's on Kindle now:",
+    // Paperback first (Bill, 2026-12-09). Until Amazon lists it the copy says
+    // "on Amazon"; re-running the schedule script after paperbackUrl is set
+    // picks up the paperback wording.
+    NOBODY_ANSWERS.paperbackUrl
+      ? "It's about 168 pages, and the paperback is on Amazon now:"
+      : "It's about 168 pages, and it's on Amazon now:",
   ],
-  linkText: "Nobody Answers: read more and get it on Kindle",
+  linkText: NOBODY_ANSWERS.paperbackUrl ? "Get the paperback on Amazon" : "Get it on Amazon",
   ps: "P.S. If you read it, an honest review on Amazon helps a new book more than you'd think. And if you'd rather just tell me what you thought, hit reply. I read every one.",
 } as const;
 
@@ -81,7 +88,13 @@ export function buildNaLaunchHtml(siteUrl: string): string {
           <tr>
             <td style="padding: 32px 32px 8px;">
               ${paragraphs}
-              <p style="${P} font-weight: 600;"><a href="${naBookPageUrl(siteUrl)}" style="color: #2563eb; text-decoration: underline;">${e.linkText}</a></p>
+              ${bookCoverBlockHtml({
+                coverUrl: NOBODY_ANSWERS.coverCdnUrl,
+                alt: "Nobody Answers by Bill Rice",
+                href: naBookPageUrl(siteUrl),
+                text: "<em>Nobody Answers</em>, by Bill Rice.",
+                linkText: e.linkText,
+              })}
               <p style="margin: 8px 0 16px 0; color: #111827; font-size: 16px; line-height: 1.7;">Talk soon,<br>Bill</p>
               <p style="margin: 0 0 24px 0; color: #374151; font-size: 15px; line-height: 1.7;">${e.ps}</p>
             </td>

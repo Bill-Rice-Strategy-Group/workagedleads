@@ -7,7 +7,7 @@ import { PostCard } from "@/components/post-card";
 import { PlaybookCard } from "@/components/playbook-card";
 import { CtaBanner } from "@/components/cta-banner";
 import { NewsletterSignup } from "@/components/newsletter-signup";
-import { NobodyAnswersCallout } from "@/components/book/nobody-answers-callout";
+import { BooksBand } from "@/components/book/books-band";
 import { TrustStrip } from "@/components/trust-strip";
 import { NextStepRouter } from "@/components/next-step-router";
 import { JsonLd, websiteJsonLd, organizationJsonLd } from "@/components/json-ld";
@@ -225,6 +225,10 @@ export default async function HomePage() {
           </p>
         </div>
       </section>
+
+      {/* Both books, high on the page (Bill, 2026-12-09). After the aged-leads
+          definition, which stays first for the "aged leads" query. */}
+      <BooksBand />
 
       {/* Flagship Magnet Strip */}
       <section className="border-b border-zinc-200 bg-white py-12 dark:border-zinc-800 dark:bg-zinc-950 sm:py-16">
@@ -467,10 +471,6 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* Nobody Answers launch (2026-12-10). Below the tools, above the
-          newsletter: supporting, not the page's main door. */}
-      <NobodyAnswersCallout variant="home" placement="homepage-book" />
 
       {/* Newsletter Signup */}
       <NewsletterSignup variant="banner" context="homepage" />
