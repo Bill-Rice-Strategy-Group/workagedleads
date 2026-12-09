@@ -66,7 +66,7 @@ export const BOOK_LAUNCH_EMAIL = {
     // Paperback first (Bill, 2026-12-09): this audience reads paper.
     `It's short, about ${BOOK.printLength} pages, and it's out in paperback:`,
   ],
-  linkText: "Get the paperback on Amazon",
+  linkText: "Get it on Amazon",
   ps: "P.S. If you read it, an honest review on Amazon helps a new book more than you'd think. And if you'd rather just tell me what you thought, hit reply. I read every one.",
 } as const;
 

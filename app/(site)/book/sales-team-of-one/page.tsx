@@ -176,7 +176,7 @@ export default function BookPage() {
                   ctaLocation="book-page"
                   className="rounded-lg bg-blue-600 px-6 py-3 text-base font-semibold text-white shadow-sm transition-colors hover:bg-blue-700"
                 >
-                  Get the paperback on Amazon
+                  Get it on Amazon
                 </TrackedOutboundLink>
                 <TrackedOutboundLink
                   href={BOOK.amazonUrl}

@@ -43,7 +43,7 @@ export function BooksBand() {
                   ctaLocation="homepage-books"
                   className="rounded-lg bg-red-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-800"
                 >
-                  {NOBODY_ANSWERS.paperbackUrl ? "Get the paperback on Amazon" : "Get it on Amazon"}
+                  Get it on Amazon
                 </TrackedOutboundLink>
                 <Link href="/book/nobody-answers" className="text-sm font-semibold text-blue-700 underline dark:text-blue-400">
                   Free bonus guide
@@ -75,7 +75,7 @@ export function BooksBand() {
                   ctaLocation="homepage-books"
                   className="rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800"
                 >
-                  Get the paperback on Amazon
+                  Get it on Amazon
                 </TrackedOutboundLink>
                 <Link href="/book/sales-team-of-one" className="text-sm font-semibold text-blue-700 underline dark:text-blue-400">
                   About the book

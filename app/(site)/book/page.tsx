@@ -132,20 +132,20 @@ export default function BooksHubPage() {
             {BOOK.tagline}
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-4">
-            <Link
-              href="/book/sales-team-of-one"
-              className="rounded-lg border border-zinc-300 px-5 py-3 font-semibold text-zinc-900 hover:bg-zinc-50 dark:border-zinc-700 dark:text-white dark:hover:bg-zinc-900"
-            >
-              About the book
-            </Link>
             <TrackedOutboundLink
               href={BOOK.paperbackUrl}
               ctaId="book-amazon-hub"
               ctaLocation="book-hub"
-              className="font-semibold text-blue-700 underline dark:text-blue-400"
+              className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800"
             >
-              Get the paperback on Amazon
+              Get it on Amazon
             </TrackedOutboundLink>
+            <Link
+              href="/book/sales-team-of-one"
+              className="text-sm font-semibold text-blue-700 underline dark:text-blue-400"
+            >
+              About the book
+            </Link>
           </div>
         </section>
       </div>

@@ -57,7 +57,7 @@ export const NA_LAUNCH_EMAIL = {
       ? "It's about 168 pages, and the paperback is on Amazon now:"
       : "It's about 168 pages, and it's on Amazon now:",
   ],
-  linkText: NOBODY_ANSWERS.paperbackUrl ? "Get the paperback on Amazon" : "Get it on Amazon",
+  linkText: "Get it on Amazon",
   ps: "P.S. If you read it, an honest review on Amazon helps a new book more than you'd think. And if you'd rather just tell me what you thought, hit reply. I read every one.",
 } as const;
 
