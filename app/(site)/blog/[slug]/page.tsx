@@ -10,12 +10,7 @@ import { PostCard } from "@/components/post-card";
 import { CtaBanner } from "@/components/cta-banner";
 import { InlineTextCta } from "@/components/inline-text-cta";
 import { NobodyAnswersCallout } from "@/components/book/nobody-answers-callout";
-
-/** Posts the book grew out of; they end with a pointer to it. */
-const NOBODY_ANSWERS_POSTS = new Set([
-  "70-dials-nobody-answers-email-decides-who-you-call",
-  "aged-leads-customer-database-ai-assistant",
-]);
+import { showNobodyAnswersBox } from "@/lib/book-placement";
 import { JsonLd, articleJsonLd, breadcrumbJsonLd } from "@/components/json-ld";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ScrollProgressBar } from "@/components/scroll-progress-bar";
@@ -218,10 +213,32 @@ export default async function BlogPostPage({ params }: Props) {
           </header>
 
           {imageUrl && (
-            <div className="mb-10 overflow-hidden rounded-xl">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={imageUrl} alt={post.mainImage?.alt || post.title} className="w-full" />
-            </div>
+            <figure className="mb-10">
+              <div className="overflow-hidden rounded-xl">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={imageUrl} alt={post.mainImage?.alt || post.title} className="w-full" />
+              </div>
+              {post.mainImage?.credit?.photographer && (
+                <figcaption className="mt-2 text-right text-xs text-zinc-500 dark:text-zinc-400">
+                  Photo by{" "}
+                  {post.mainImage.credit.photographerUrl ? (
+                    <a href={post.mainImage.credit.photographerUrl} rel="noopener nofollow" target="_blank" className="underline">
+                      {post.mainImage.credit.photographer}
+                    </a>
+                  ) : (
+                    post.mainImage.credit.photographer
+                  )}{" "}
+                  on{" "}
+                  {post.mainImage.credit.sourceUrl ? (
+                    <a href={post.mainImage.credit.sourceUrl} rel="noopener nofollow" target="_blank" className="underline">
+                      {post.mainImage.credit.source}
+                    </a>
+                  ) : (
+                    post.mainImage.credit.source
+                  )}
+                </figcaption>
+              )}
+            </figure>
           )}
 
           {/* Pillar post — show cluster posts */}
@@ -351,7 +368,7 @@ export default async function BlogPostPage({ params }: Props) {
             </p>
           </div>
 
-          {NOBODY_ANSWERS_POSTS.has(post.slug.current) && (
+          {showNobodyAnswersBox(post) && (
             <NobodyAnswersCallout variant="post" placement="blog-post-end" />
           )}
 
