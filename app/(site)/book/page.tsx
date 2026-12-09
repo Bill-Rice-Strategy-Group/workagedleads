@@ -6,7 +6,7 @@ import { JsonLd, breadcrumbJsonLd } from "@/components/json-ld";
 import { TrackedOutboundLink } from "@/components/tracked-outbound-link";
 import { GuideAnchorForward } from "@/components/book/guide-anchor-forward";
 import { BOOK_SECTIONS } from "@/data/book-guide";
-import { BOOK } from "@/lib/book";
+import { BOOK, NOBODY_ANSWERS } from "@/lib/book";
 import { SITE_URL } from "@/lib/site-url";
 
 /*
@@ -56,20 +56,44 @@ export default function BooksHubPage() {
           <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-400">
             Reading this one? Start here
           </p>
-          <h2 className="text-2xl font-bold text-zinc-900 dark:text-white">
-            <em>Nobody Answers</em>
-          </h2>
-          <p className="mt-3 flex-1 leading-relaxed text-zinc-700 dark:text-zinc-300">
+          <div className="flex gap-4">
+            <Image
+              src={NOBODY_ANSWERS.coverPath}
+              alt={NOBODY_ANSWERS.coverAlt}
+              width={96}
+              height={153}
+              className="h-auto w-24 shrink-0 rounded shadow"
+            />
+            <div>
+              <h2 className="text-2xl font-bold text-zinc-900 dark:text-white">
+                <em>{NOBODY_ANSWERS.title}</em>
+              </h2>
+              <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{NOBODY_ANSWERS.subtitle}</p>
+            </div>
+          </div>
+          <p className="mt-4 flex-1 leading-relaxed text-zinc-700 dark:text-zinc-300">
             The book&apos;s appendix sends you here for the back-office setup, step by step: house
             rules, the <em>Today</em> page, the call brief, the long list and a free list template.
             Free, nothing to sign up for, and every section dated.
           </p>
-          <Link
-            href="/book/nobody-answers"
-            className="mt-6 inline-block self-start rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800"
-          >
-            Open the back-office guide
-          </Link>
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+            <Link
+              href="/book/nobody-answers"
+              className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800"
+            >
+              Open the back-office guide
+            </Link>
+            {/* Out 2026-12-10. Readers holding the book land here too, so the
+                guide stays the primary button and the buy link is secondary. */}
+            <TrackedOutboundLink
+              href={NOBODY_ANSWERS.amazonUrl}
+              ctaId="nobody-answers-amazon-hub"
+              ctaLocation="book-hub"
+              className="font-semibold text-blue-700 underline dark:text-blue-400"
+            >
+              Get it on Amazon Kindle
+            </TrackedOutboundLink>
+          </div>
         </section>
 
         <section className="flex flex-col rounded-2xl border border-zinc-200 p-6 dark:border-zinc-800">
