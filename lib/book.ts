@@ -39,6 +39,13 @@ export const NOBODY_ANSWERS = {
   kicker: "For agents who work aged leads",
   asin: "B0HN2WTTFQ",
   amazonUrl: "https://www.amazon.com/dp/B0HN2WTTFQ",
+  /**
+   * Paperback product page. Bill prefers readers buy the paperback (2026-12-09),
+   * so the main buy button uses this whenever it is set. On 2026-12-09 Amazon
+   * listed only the Kindle edition; paste the paperback's /dp/ URL here once it
+   * is live and every button switches over.
+   */
+  paperbackUrl: null as string | null,
   printIsbn13: "9798982139634",
   publisher: "Bill Rice Strategy Group",
   datePublished: "2026-12-10",
@@ -47,3 +54,8 @@ export const NOBODY_ANSWERS = {
   coverPath: "/images/book/nobody-answers-cover.jpg",
   coverAlt: "Cover of Nobody Answers by Bill Rice",
 } as const;
+
+/** Where the main "Get it on Amazon" button goes: paperback when listed, else Kindle. */
+export function nobodyAnswersBuyUrl(): string {
+  return NOBODY_ANSWERS.paperbackUrl ?? NOBODY_ANSWERS.amazonUrl;
+}

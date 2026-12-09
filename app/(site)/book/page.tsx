@@ -6,7 +6,7 @@ import { JsonLd, breadcrumbJsonLd } from "@/components/json-ld";
 import { TrackedOutboundLink } from "@/components/tracked-outbound-link";
 import { GuideAnchorForward } from "@/components/book/guide-anchor-forward";
 import { BOOK_SECTIONS } from "@/data/book-guide";
-import { BOOK, NOBODY_ANSWERS } from "@/lib/book";
+import { BOOK, NOBODY_ANSWERS, nobodyAnswersBuyUrl } from "@/lib/book";
 import { SITE_URL } from "@/lib/site-url";
 
 /*
@@ -55,7 +55,7 @@ export default function BooksHubPage() {
       <div className="grid gap-6 md:grid-cols-2">
         <section className="flex flex-col rounded-2xl border-2 border-blue-600 p-6 dark:border-blue-500">
           <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-400">
-            Reading this one? Start here
+            New · For agents who work aged leads
           </p>
           <div className="flex gap-4">
             <Image
@@ -72,29 +72,44 @@ export default function BooksHubPage() {
               <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{NOBODY_ANSWERS.subtitle}</p>
             </div>
           </div>
+          {/* Story copy is the approved back cover (aged-lead-book repo,
+              cover/back-cover.md, 2026-11-28). */}
           <p className="mt-4 flex-1 leading-relaxed text-zinc-700 dark:text-zinc-300">
-            The book&apos;s appendix sends you here for the back-office setup, step by step: house
-            rules, the <em>Today</em> page, the call brief, the long list and a free list template.
-            Free, nothing to sign up for, and every section dated.
+            Hank Mercer has sold life insurance since 1990, and the phone stopped working. His
+            daughter Jess builds him a back office with an AI assistant, and he keeps the part no
+            machine can do. Every chapter ends with <em>Do This Monday</em>.
           </p>
+          {/* Buy first (Bill, 2026-12-09): Amazon is the primary button and the
+              free guide is a secondary link. Readers holding the book still see
+              the guide link right here, since the printed URL lands on this page. */}
           <div className="mt-6 flex flex-wrap items-center gap-4">
-            <Link
-              href="/book/nobody-answers"
-              className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800"
-            >
-              Open the back-office guide
-            </Link>
-            {/* Out 2026-12-10. Readers holding the book land here too, so the
-                guide stays the primary button and the buy link is secondary. */}
             <TrackedOutboundLink
-              href={NOBODY_ANSWERS.amazonUrl}
+              href={nobodyAnswersBuyUrl()}
               ctaId="nobody-answers-amazon-hub"
               ctaLocation="book-hub"
-              className="font-semibold text-blue-700 underline dark:text-blue-400"
+              className="rounded-lg bg-red-700 px-5 py-3 font-semibold text-white hover:bg-red-800"
             >
-              Get it on Amazon Kindle
+              Get it on Amazon
             </TrackedOutboundLink>
+            {NOBODY_ANSWERS.paperbackUrl && (
+              <TrackedOutboundLink
+                href={NOBODY_ANSWERS.amazonUrl}
+                ctaId="nobody-answers-kindle-hub"
+                ctaLocation="book-hub"
+                className="text-sm font-semibold text-blue-700 underline dark:text-blue-400"
+              >
+                Kindle edition
+              </TrackedOutboundLink>
+            )}
           </div>
+          <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
+            Already have it?{" "}
+            <Link href="/book/nobody-answers" className="font-semibold text-blue-700 underline dark:text-blue-400">
+              Open the free back-office guide
+            </Link>{" "}
+            from the appendix: house rules, the <em>Today</em> page, call briefs and a free list
+            template.
+          </p>
         </section>
 
         <section className="flex flex-col rounded-2xl border border-zinc-200 p-6 dark:border-zinc-800">

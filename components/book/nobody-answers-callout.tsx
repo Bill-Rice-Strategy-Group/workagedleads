@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { TrackedOutboundLink } from "@/components/tracked-outbound-link";
-import { NOBODY_ANSWERS as NA } from "@/lib/book";
+import { NOBODY_ANSWERS as NA, nobodyAnswersBuyUrl } from "@/lib/book";
 
 /**
  * Launch callout for Nobody Answers (2026-12-10).
@@ -39,15 +39,25 @@ export function NobodyAnswersCallout({
         <p className="mt-1 text-zinc-700 dark:text-zinc-300">{NA.subtitle}</p>
         <div className="mt-4 flex flex-wrap items-center gap-4">
           <TrackedOutboundLink
-            href={NA.amazonUrl}
+            href={nobodyAnswersBuyUrl()}
             ctaId={`nobody-answers-amazon-${placement}`}
             ctaLocation={placement}
             className="rounded-lg bg-red-700 px-5 py-2.5 font-semibold text-white hover:bg-red-800"
           >
-            Get it on Amazon Kindle
+            Get it on Amazon
           </TrackedOutboundLink>
-          <Link href="/book" className="font-semibold text-blue-700 underline dark:text-blue-400">
-            About the book and its free guide
+          {NA.paperbackUrl && (
+            <TrackedOutboundLink
+              href={NA.amazonUrl}
+              ctaId={`nobody-answers-kindle-${placement}`}
+              ctaLocation={placement}
+              className="text-sm font-semibold text-blue-700 underline dark:text-blue-400"
+            >
+              Kindle edition
+            </TrackedOutboundLink>
+          )}
+          <Link href="/book/nobody-answers" className="text-sm font-semibold text-blue-700 underline dark:text-blue-400">
+            Free bonus: the back-office guide
           </Link>
         </div>
       </div>

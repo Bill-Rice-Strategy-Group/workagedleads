@@ -13,6 +13,8 @@ import {
   type BookSection,
 } from "@/data/book-guide";
 import { SITE_URL } from "@/lib/site-url";
+import { TrackedOutboundLink } from "@/components/tracked-outbound-link";
+import { nobodyAnswersBuyUrl } from "@/lib/book";
 
 /*
  * The Nobody Answers back-office guide.
@@ -107,6 +109,17 @@ export default function BookGuidePage() {
           to check, and the rules. This page covers what does: which tools, where the settings
           are, and the exact steps. It&apos;s free, there&apos;s nothing to sign up for, and every
           section says when it was last checked.
+        </p>
+        <p className="mt-3 text-sm text-zinc-700 dark:text-zinc-300">
+          Don&apos;t have the book yet?{" "}
+          <TrackedOutboundLink
+            href={nobodyAnswersBuyUrl()}
+            ctaId="nobody-answers-amazon-guide"
+            ctaLocation="book-guide-header"
+            className="font-semibold text-red-700 underline dark:text-red-400"
+          >
+            Get <em>Nobody Answers</em> on Amazon
+          </TrackedOutboundLink>
         </p>
         <p className="mt-3 text-sm text-zinc-500">
           Last change: {new Date(latest.date + "T12:00:00Z").toLocaleDateString("en-US", {
