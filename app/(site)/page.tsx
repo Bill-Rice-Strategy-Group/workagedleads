@@ -7,6 +7,7 @@ import { PostCard } from "@/components/post-card";
 import { PlaybookCard } from "@/components/playbook-card";
 import { CtaBanner } from "@/components/cta-banner";
 import { NewsletterSignup } from "@/components/newsletter-signup";
+import { NobodyAnswersCallout } from "@/components/book/nobody-answers-callout";
 import { TrustStrip } from "@/components/trust-strip";
 import { NextStepRouter } from "@/components/next-step-router";
 import { JsonLd, websiteJsonLd, organizationJsonLd } from "@/components/json-ld";
@@ -466,6 +467,10 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Nobody Answers launch (2026-12-10). Below the tools, above the
+          newsletter: supporting, not the page's main door. */}
+      <NobodyAnswersCallout variant="home" placement="homepage-book" />
 
       {/* Newsletter Signup */}
       <NewsletterSignup variant="banner" context="homepage" />

@@ -9,6 +9,13 @@ import { KeyTakeawayBox } from "@/components/key-takeaway-box";
 import { PostCard } from "@/components/post-card";
 import { CtaBanner } from "@/components/cta-banner";
 import { InlineTextCta } from "@/components/inline-text-cta";
+import { NobodyAnswersCallout } from "@/components/book/nobody-answers-callout";
+
+/** Posts the book grew out of; they end with a pointer to it. */
+const NOBODY_ANSWERS_POSTS = new Set([
+  "70-dials-nobody-answers-email-decides-who-you-call",
+  "aged-leads-customer-database-ai-assistant",
+]);
 import { JsonLd, articleJsonLd, breadcrumbJsonLd } from "@/components/json-ld";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ScrollProgressBar } from "@/components/scroll-progress-bar";
@@ -343,6 +350,10 @@ export default async function BlogPostPage({ params }: Props) {
               .
             </p>
           </div>
+
+          {NOBODY_ANSWERS_POSTS.has(post.slug.current) && (
+            <NobodyAnswersCallout variant="post" placement="blog-post-end" />
+          )}
 
           <ReactionButtons slug={post.slug.current} contentType="blog" />
 
