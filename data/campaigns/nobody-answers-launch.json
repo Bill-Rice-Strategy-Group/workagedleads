@@ -4,8 +4,16 @@
   "approvedAt": "2026-12-09",
   "audienceId": "43fe6675-cc8f-44f3-9c1c-70a094b2d47d",
   "mailableAtSchedule": 6615,
+  "scheduledAtRun": "2026-12-09T14:29:08.393Z",
+  "superseded": [
+    {
+      "broadcastId": "e2e560a0-abbe-48f4-a253-26fb5852e839",
+      "deleted": "2026-12-09",
+      "reason": "Bill: cover thumbnail added and Kindle wording removed (paperback first); same send time"
+    }
+  ],
   "broadcast": {
-    "broadcastId": "e2e560a0-abbe-48f4-a253-26fb5852e839",
+    "broadcastId": "e955b00b-1931-4c67-8669-5a6bfd3a7800",
     "name": "Book launch: Nobody Answers — 2026-12-17",
     "scheduledAt": "2026-12-17T13:00:00Z",
     "verified": {
@@ -13,6 +21,5 @@
       "scheduled_at": "2026-12-17 13:00:00+00",
       "segment": "43fe6675-cc8f-44f3-9c1c-70a094b2d47d"
     }
-  },
-  "scheduledAtRun": "2026-12-09T14:13:52.988Z"
+  }
 }

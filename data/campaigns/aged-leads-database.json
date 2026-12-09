@@ -4,7 +4,7 @@
   "approvedAt": "2026-11-19",
   "audienceId": "43fe6675-cc8f-44f3-9c1c-70a094b2d47d",
   "mailableAtSchedule": 6615,
-  "scheduledAtRun": "2026-12-09T13:35:52.061Z",
+  "scheduledAtRun": "2026-12-09T14:29:04.160Z",
   "superseded": [
     {
       "broadcastId": "0647eec5-be95-48db-a8e9-b27517858ec2",
@@ -20,10 +20,15 @@
       "broadcastId": "4404e473-2d84-4d23-a334-df6720ee8de4",
       "deleted": "2026-12-09",
       "reason": "Bill added the Nobody Answers book-launch P.S. (book out 12-10); same send time"
+    },
+    {
+      "broadcastId": "ded2e3a5-147f-4ae7-9286-48a989e80d57",
+      "deleted": "2026-12-09",
+      "reason": "Bill: book P.S. now shows the cover and links /book (paperback first); same send time"
     }
   ],
   "broadcast": {
-    "broadcastId": "ded2e3a5-147f-4ae7-9286-48a989e80d57",
+    "broadcastId": "7f67cb1d-f076-40ab-abc0-9e7b71cfd236",
     "name": "Aged leads database — 2026-12-10",
     "scheduledAt": "2026-12-10T13:00:00Z",
     "verified": {
