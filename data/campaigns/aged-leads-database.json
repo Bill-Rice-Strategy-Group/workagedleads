@@ -3,8 +3,8 @@
   "approvedBy": "Bill",
   "approvedAt": "2026-11-19",
   "audienceId": "43fe6675-cc8f-44f3-9c1c-70a094b2d47d",
-  "mailableAtSchedule": 6540,
-  "scheduledAtRun": "2026-11-23T16:21:19.551Z",
+  "mailableAtSchedule": 6615,
+  "scheduledAtRun": "2026-12-09T13:35:52.061Z",
   "superseded": [
     {
       "broadcastId": "0647eec5-be95-48db-a8e9-b27517858ec2",
@@ -15,10 +15,15 @@
       "broadcastId": "25929f3a-73f3-4e81-a10c-e2009689630e",
       "deleted": "2026-11-23",
       "reason": "Bill moved the send from 12-03 to 12-10 so it is not the fifth list email in ten days"
+    },
+    {
+      "broadcastId": "4404e473-2d84-4d23-a334-df6720ee8de4",
+      "deleted": "2026-12-09",
+      "reason": "Bill added the Nobody Answers book-launch P.S. (book out 12-10); same send time"
     }
   ],
   "broadcast": {
-    "broadcastId": "4404e473-2d84-4d23-a334-df6720ee8de4",
+    "broadcastId": "ded2e3a5-147f-4ae7-9286-48a989e80d57",
     "name": "Aged leads database — 2026-12-10",
     "scheduledAt": "2026-12-10T13:00:00Z",
     "verified": {

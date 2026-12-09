@@ -39,7 +39,15 @@ export const AGED_LEADS_DB_EMAIL = {
     "This isn't a volume play. Send about 25 a day, the pace you'd keep by hand. The AI does the boring part. You take the calls.",
     "I wrote up the whole setup step by step, for people who aren't technical. It includes the job description to paste in and a 15-minute morning routine:",
   ],
-  ps: "P.S. Hit reply and tell me how you're working your aged leads right now. I read every one.",
+  /**
+   * Book launch P.S. (Bill, 2026-12-09): this email goes out on Nobody Answers'
+   * release day, to the same readers, on the same subject. Links straight to
+   * Amazon rather than /book so it works whether or not the site's book launch
+   * branch is live by 8am; Resend click tracking counts it either way.
+   * No price, no reviews, no deadline.
+   */
+  bookPs: "P.S. My new book, <em>Nobody Answers</em>, is out today. It's the full system behind emails like this one: how to work aged leads when nobody picks up the phone.",
+  ps: "P.P.S. Hit reply and tell me how you're working your aged leads right now. I read every one.",
 } as const;
 
 export function articleUrl(siteUrl: string): string {
@@ -50,6 +58,16 @@ export function articleUrl(siteUrl: string): string {
     utm_content: `${AGED_LEADS_DB_EMAIL.label}-article`,
   });
   return `${siteUrl}/blog/${AGED_LEADS_DB_SLUG}?${p.toString()}`;
+}
+
+/**
+ * Nobody Answers on Amazon Kindle (ASIN B0HN2WTTFQ, from the KDP pre-order
+ * email and the product page, 2026-12-09). Not an affiliate link: Bill is the
+ * author. Inlined rather than imported so this email does not depend on the
+ * site's book-launch branch.
+ */
+export function bookUrl(): string {
+  return "https://www.amazon.com/dp/B0HN2WTTFQ";
 }
 
 export function storeLinkUrl(): string {
@@ -80,6 +98,7 @@ export function buildAgedLeadsDbHtml(siteUrl: string): string {
               <p style="${P} font-weight: 600;"><a href="${articleUrl(siteUrl)}" style="color: #2563eb; text-decoration: underline;">Read: Aged Leads Aren't Leads. They're a Customer Database.</a></p>
               <p style="${P}">And if your database needs filling, <a href="${storeLinkUrl()}" style="color: #2563eb; text-decoration: underline;">Aged Lead Store</a> sells aged mortgage, insurance and home improvement leads in batches small enough to start with. (We earn a commission if you buy.)</p>
               <p style="margin: 8px 0 16px 0; color: #111827; font-size: 16px; line-height: 1.7;">Talk soon,<br>Bill</p>
+              <p style="margin: 0 0 12px 0; color: #374151; font-size: 15px; line-height: 1.7;">${e.bookPs} <a href="${bookUrl()}" style="color: #2563eb; text-decoration: underline;">Get it on Amazon</a></p>
               <p style="margin: 0 0 24px 0; color: #374151; font-size: 15px; line-height: 1.7;">${e.ps}</p>
             </td>
           </tr>
