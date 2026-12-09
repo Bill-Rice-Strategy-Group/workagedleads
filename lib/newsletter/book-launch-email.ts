@@ -18,7 +18,10 @@ import { BOOK } from "@/lib/book";
  * broadcast in the Resend dashboard. scripts/book-launch-schedule.ts --apply
  * refuses while `BOOK_LAUNCH_APPROVED_AT` is null.
  *
- * DATE: Thu 2026-12-17, 8am Eastern. It clears FINISH2026 (ended
+ * DATE: Thu 2027-01-14, 8am Eastern. Moved from 2026-12-17 (Bill, 2026-12-09):
+ * Nobody Answers launched 12-10 and takes the 12-17 slot, and two book emails
+ * to one list in a week is too many. Original reasoning for 12-17 follows:
+ * it cleared FINISH2026 (ended
  * 11-30), the Tuesday newsletters (12-01, 12-08, 12-15) and the aged-leads
  * database email (Thu 12-10), and lands before the holidays and the January
  * restock push.
@@ -44,7 +47,7 @@ export const BOOK_LAUNCH_CAMPAIGN = "book-sales-team-of-one";
 export const BOOK_LAUNCH_APPROVED_AT: string | null = "2026-11-27";
 
 export const BOOK_LAUNCH_EMAIL = {
-  label: "2026-12-17",
+  label: "2027-01-14",
   subject: "I wrote a book about selling on your own",
   /** Alternates for Bill to choose from; not used in code. */
   subjectAlternates: [
