@@ -69,6 +69,21 @@ describe("withRetry", () => {
     assert.equal(calls, 1);
   });
 
+  test("tells fn the attempt number and which attempt is last", async () => {
+    const seen: Array<[number, boolean]> = [];
+    await assert.rejects(
+      withRetry(async (_signal, attempt, isLast) => {
+        seen.push([attempt, isLast]);
+        throw fetchFailed({ code: "ECONNRESET" });
+      }, fast)
+    );
+    assert.deepEqual(seen, [
+      [1, false],
+      [2, false],
+      [3, true],
+    ]);
+  });
+
   test("gives each attempt its own signal that aborts on timeout", async () => {
     const signals: AbortSignal[] = [];
     await assert.rejects(
