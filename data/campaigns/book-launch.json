@@ -4,15 +4,17 @@
   "approvedAt": "2026-11-27",
   "audienceId": "43fe6675-cc8f-44f3-9c1c-70a094b2d47d",
   "mailableAtSchedule": 6565,
-  "broadcast": {
-    "broadcastId": "403cb3ac-1642-4713-af20-f8d56c5e6a31",
-    "name": "Book launch: Sales Team of One — 2026-12-17",
-    "scheduledAt": "2026-12-17T13:00:00Z",
-    "verified": {
-      "status": "scheduled",
-      "scheduled_at": "2026-12-17 13:00:00+00",
-      "segment": "43fe6675-cc8f-44f3-9c1c-70a094b2d47d"
+  "scheduledAtRun": "2026-11-27T14:35:14.698Z",
+  "superseded": [
+    {
+      "broadcastId": "403cb3ac-1642-4713-af20-f8d56c5e6a31",
+      "deleted": "2026-12-09",
+      "reason": "Bill moved Sales Team of One to 2027-01-14; Nobody Answers takes the 12-17 slot"
     }
-  },
-  "scheduledAtRun": "2026-11-27T14:35:14.698Z"
+  ],
+  "pendingSchedule": {
+    "sendAt": "2027-01-14T13:00:00Z",
+    "scheduleOnOrAfter": "2026-12-16",
+    "why": "Resend refuses scheduled_at more than 30 days out; a reminder fires 2026-12-16 to run scripts/book-launch-schedule.ts --apply"
+  }
 }

@@ -1,6 +1,6 @@
 /**
  * Test, then schedule, the one-off "Sales Team of One" book launch email
- * (proposed Thu 2026-12-17, 8am Eastern — see lib/newsletter/book-launch-email.ts).
+ * (Thu 2027-01-14, 8am Eastern, moved from 2026-12-17 — see lib/newsletter/book-launch-email.ts).
  *
  *   npx tsx scripts/book-launch-schedule.ts           dry run — renders, gates, counts
  *   npx tsx scripts/book-launch-schedule.ts --test    sends to bill@billricestrategy.com only
