@@ -43,8 +43,8 @@ function buildSearchQuery(title: string): string {
 interface UnsplashPhoto {
   id: string;
   urls: { raw: string };
-  links: { download_location: string };
-  user: { name: string };
+  links: { download_location: string; html?: string };
+  user: { name: string; username?: string; links?: { html?: string } };
   description?: string;
   alt_description?: string;
   tags?: { title: string }[];
@@ -290,6 +290,32 @@ function slugify(text: string): string {
  * caller add it to its dedup set so the next post in the batch picks a
  * different photo.
  */
+/** Unsplash asks for links back with these UTM params. */
+const UNSPLASH_UTM = "utm_source=workagedleads&utm_medium=referral";
+
+export interface ImageCredit {
+  _type: "imageCredit";
+  source: "Unsplash" | "Pexels";
+  photographer: string;
+  photographerUrl?: string;
+  sourceUrl?: string;
+  photoId: string;
+}
+
+export function imageCredit(photo: UnsplashPhoto): ImageCredit {
+  const withUtm = (u?: string) => (u ? `${u}${u.includes("?") ? "&" : "?"}${UNSPLASH_UTM}` : undefined);
+  return {
+    _type: "imageCredit",
+    source: "Unsplash",
+    photographer: photo.user.name,
+    photographerUrl: withUtm(
+      photo.user.links?.html ?? (photo.user.username ? `https://unsplash.com/@${photo.user.username}` : undefined)
+    ),
+    sourceUrl: withUtm(photo.links.html ?? `https://unsplash.com/photos/${photo.id}`),
+    photoId: photo.id,
+  };
+}
+
 export type FeaturedImageOutcome =
   | {
       status: "created";
@@ -386,6 +412,10 @@ export async function generateAndAttachFeaturedImage(
             _type: "image",
             alt: title,
             asset: { _type: "reference", _ref: asset._id },
+            // Attribution, shown under the image on the post (Bill,
+            // 2026-12-09). Before this nothing was stored, so 146 posts
+            // carried Unsplash photos with no way to credit them.
+            credit: imageCredit(photo),
           },
         })
         .commit()

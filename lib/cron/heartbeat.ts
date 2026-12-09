@@ -19,7 +19,8 @@ export type CronName =
   // and a send that never fires is invisible in the worst way: no bounce, no
   // error, just an offer that silently stops reaching the list.
   | "restock-offer-draft"
-  | "restock-offer-send";
+  | "restock-offer-send"
+  | "featured-image-credits";
 
 export type CronStatus = "ok" | "partial" | "failed";
 

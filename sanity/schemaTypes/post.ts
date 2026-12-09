@@ -51,6 +51,19 @@ export const postType = defineType({
           description: "Descriptive text for accessibility and SEO",
           validation: (rule) => rule.required().warning("Alt text improves SEO and accessibility"),
         },
+        {
+          name: "credit",
+          title: "Photo credit",
+          type: "object",
+          description: "Who took the photo and where it came from. Shown under the image on the post. Set automatically for Unsplash images.",
+          fields: [
+            { name: "source", title: "Source", type: "string", options: { list: ["Unsplash", "Pexels"] } },
+            { name: "photographer", title: "Photographer", type: "string" },
+            { name: "photographerUrl", title: "Photographer profile URL", type: "url" },
+            { name: "sourceUrl", title: "Photo page URL", type: "url" },
+            { name: "photoId", title: "Source photo ID", type: "string" },
+          ],
+        },
       ],
     }),
     defineField({

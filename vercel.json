@@ -8,6 +8,10 @@
   ],
   "crons": [
     {
+      "path": "/api/cron/featured-image-credits",
+      "schedule": "40 * * * *"
+    },
+    {
       "path": "/api/cron/marketwatch",
       "schedule": "0 6 1 * *"
     },

@@ -29,6 +29,7 @@ export const MONITORED_CRONS = [
   "newsletter-audience-sync",
   "restock-offer-draft",
   "restock-offer-send",
+  "featured-image-credits",
 ] as const satisfies readonly CronName[];
 
 export type MonitoredCron = (typeof MONITORED_CRONS)[number];
@@ -115,4 +116,8 @@ export const CRON_STALENESS: Record<MonitoredCron, StalenessRule> = {
     label: "Restock offer send cron (Thursday)",
     firstExpectedAt: "2026-09-18", // first Thursday run is 2026-09-17
   },
+  // Hourly (2026-12-09). Re-sources and credits featured images; once every post
+  // is credited it still runs and records "ok" with nothing to do. A two-day
+  // gap means it stopped running.
+  "featured-image-credits": { maxDays: 2, label: "Featured image credits cron", firstExpectedAt: "2026-12-11" },
 };
