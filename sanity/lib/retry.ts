@@ -8,6 +8,14 @@
  * hung TCP connect has no deadline of its own. Vercel logged 83 of these on
  * /guides, /blog and /lead-types between Aug and Nov 2026.
  *
+ * This only covers reads that go through withRetry. Until 2026-12-09 most of
+ * the logged failures never did: Next's fetch data cache served the stale
+ * result and refetched it in the background with the raw request, no retry,
+ * then console.error'd the failure (next/src/server/lib/patch-fetch.ts). The
+ * daily count rose after the retry shipped, from ~12 to ~22. sanityFetch now
+ * caches through unstable_cache, whose background refresh calls our function,
+ * so the refresh gets this retry too. See ./fetch.ts.
+ *
  * After the last attempt the error is rethrown on purpose. Returning null would
  * make the page call notFound(), and ISR would cache that 404 over a good page.
  * A thrown error during revalidation keeps the last good page in the cache.
@@ -94,17 +102,23 @@ const defaultSleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
 
 /**
  * Runs `fn` with a fresh AbortSignal per attempt. Retries only transient
- * errors; anything else (bad GROQ, auth) is thrown at once.
+ * errors; anything else (bad GROQ, auth) is thrown at once. `fn` also gets the
+ * 1-based attempt number and whether this is the last try, so a caller can
+ * switch hosts for the final attempt.
  */
 export async function withRetry<T>(
-  fn: (signal: AbortSignal) => Promise<T>,
+  fn: (signal: AbortSignal, attempt: number, isLast: boolean) => Promise<T>,
   options: RetryOptions = SANITY_RETRY
 ): Promise<T> {
   const sleep = options.sleep ?? defaultSleep;
   let lastError: unknown;
   for (let attempt = 1; attempt <= options.attempts; attempt++) {
     try {
-      return await fn(AbortSignal.timeout(options.timeoutMs));
+      return await fn(
+        AbortSignal.timeout(options.timeoutMs),
+        attempt,
+        attempt === options.attempts
+      );
     } catch (err) {
       lastError = err;
       if (attempt === options.attempts || !isTransientError(err)) throw err;

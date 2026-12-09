@@ -57,14 +57,24 @@ describe("Sanity cache contract", () => {
 
   test("sanityFetch tags every query it issues", () => {
     // The tag and the window are applied in one place. If that call ever loses
-    // its `next` option, every page silently reverts to build-time-forever.
+    // them, every page silently reverts to build-time-forever.
     const source = readFileSync(
       join(repoRoot, "sanity/lib/fetch.ts"),
       "utf8"
     );
-    assert.match(source, /next:\s*\{/);
-    assert.match(source, /tags:\s*\[\s*SANITY_CACHE_TAG/);
-    assert.match(source, /revalidate:/);
+    assert.match(source, /unstable_cache\(/);
+    assert.match(source, /tags\s*=\s*\[\s*SANITY_CACHE_TAG/);
+    assert.match(source, /\{\s*tags,\s*revalidate\s*\}/);
+  });
+
+  test("sanityFetch does not cache through fetch's `next` option", () => {
+    // That cache refetches stale entries in the background with the raw
+    // request, outside withRetry, and logs every failure. See fetch.ts.
+    const source = readFileSync(
+      join(repoRoot, "sanity/lib/fetch.ts"),
+      "utf8"
+    );
+    assert.doesNotMatch(source, /\bnext:\s*\{/);
   });
 
   test("no route reads Sanity outside sanityFetch", () => {
