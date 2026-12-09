@@ -30,7 +30,7 @@ import { senderAddressHtml } from "@/lib/sender";
 export const NA_LAUNCH_CAMPAIGN = "book-nobody-answers";
 
 /** Set to the ISO date Bill approves the copy and send date. */
-export const NA_LAUNCH_APPROVED_AT: string | null = null;
+export const NA_LAUNCH_APPROVED_AT: string | null = "2026-12-09";
 
 export const NA_LAUNCH_EMAIL = {
   label: "2026-12-17",
