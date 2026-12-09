@@ -1,0 +1,26 @@
+{
+  "campaign": "clicker-note",
+  "approvedBy": "Bill",
+  "approvedAt": "2026-12-09",
+  "why": "FINISH2026 follow-up to people who clicked a store link in the 11-27 or 11-30 email. Scanner-pattern company domains were removed (see /workspace/finish2026-scanner-domains-excluded.txt in the 12-01 session); unsubscribes were re-checked 2026-12-09.",
+  "segmentId": "4ad82aa7-295e-4e1a-beb9-bed058b2bcde",
+  "segmentName": "FINISH2026 clickers \u2014 note 2026-12-11",
+  "recipients": 176,
+  "broadcast": {
+    "broadcastId": "f4482170-aa91-40ed-a210-b9c4d1ed3a3b",
+    "scheduledAt": "2026-12-11T13:00:00Z",
+    "subject": "Which market are you restocking?",
+    "from": "Bill Rice <bill@workagedleads.com>",
+    "replyTo": "bill@billricestrategy.com"
+  },
+  "test": {
+    "broadcastId": "375c77c7-864d-4863-9094-ed32b0265b6d",
+    "to": "bill@billricestrategy.com",
+    "sentAt": "2026-12-09",
+    "checked": "greeting rendered 'Hi Bill'; unsubscribe link filled"
+  },
+  "notes": [
+    "Four all-caps first names title-cased in Resend (JOHN, IBRAHIM, ANDY, AMY).",
+    "Book P.S. carries the cover thumbnail per Bill's 2026-12-09 rule; links /book (paperback first)."
+  ]
+}
