@@ -36,7 +36,10 @@ function buildSearchQuery(title: string): string {
     .replace(/[^a-z0-9\s]/g, "")
     .split(/\s+/)
     .filter((w) => w.length > 2 && !STOP_WORDS.has(w));
-  const keywords = [...titleWords.slice(0, 2), "sales", "people", "professional"];
+  // Was: 2 title words + "sales people professional". That fixed suffix made
+  // every search return the same few office shots (2026-12-09: 26 of 36 posts
+  // went to one photographer). Let the title carry the search.
+  const keywords = [...titleWords.slice(0, 3), "people"];
   return keywords.join(" ");
 }
 
@@ -100,26 +103,39 @@ function scorePhoto(photo: UnsplashPhoto): number {
 }
 
 /**
- * Search Unsplash for a single best photo.
+ * Pick the best photo from one page of search results.
  *
- * Throws UnsplashRateLimitError on 403/429 so callers can distinguish
- * rate-limiting from genuine empty results.
- *
- * Returns null only when the API responded successfully but no photos
- * matched the query.
- *
- * The optional excludePhotoIds set lets callers running a batch (e.g.
- * the weekly cron publishing 3 articles) avoid having every post in the
- * batch get the same photo.
+ * - Never returns a photo already used on any post (`usedPhotoIds`). Returns
+ *   null when every result is used, so the caller asks for more results instead
+ *   of repeating one (Bill, 2026-12-09: "give each post its own photo").
+ * - Nudges toward photographers we've used less (`photographerUse`), so the
+ *   blog doesn't fill up with one person's office shots. The nudge is capped,
+ *   so a clearly better photo still wins.
  */
-async function searchUnsplash(
-  query: string,
-  accessKey: string,
-  excludePhotoIds: Set<string> = new Set()
-): Promise<UnsplashPhoto | null> {
+export function pickPhoto(
+  photos: UnsplashPhoto[],
+  usedPhotoIds: Set<string>,
+  photographerUse: Map<string, number>
+): UnsplashPhoto | null {
+  const candidates = photos.filter((p) => !usedPhotoIds.has(p.id));
+  if (candidates.length === 0) return null;
+  const scored = candidates.map((photo) => ({
+    photo,
+    score: scorePhoto(photo) - 2 * Math.min(photographerUse.get(photo.user.name) ?? 0, 5),
+  }));
+  scored.sort((a, b) => b.score - a.score);
+  return scored[0].photo;
+}
+
+/**
+ * One page of Unsplash search results. Throws UnsplashRateLimitError on
+ * 403/429 so callers can tell rate-limiting from genuinely empty results.
+ */
+async function searchUnsplash(query: string, accessKey: string, page = 1): Promise<UnsplashPhoto[]> {
   const url = new URL("https://api.unsplash.com/search/photos");
   url.searchParams.set("query", query);
   url.searchParams.set("per_page", "20");
+  url.searchParams.set("page", String(page));
   url.searchParams.set("orientation", "landscape");
   url.searchParams.set("content_filter", "high");
 
@@ -130,27 +146,29 @@ async function searchUnsplash(
   if (res.status === 403 || res.status === 429) {
     throw new UnsplashRateLimitError(res.status);
   }
-  if (!res.ok) return null;
-
+  if (!res.ok) return [];
   const data = await res.json();
-  const photos: UnsplashPhoto[] = data.results || [];
-  if (photos.length === 0) return null;
+  return data.results || [];
+}
 
-  const eligible = photos.filter((p) => !excludePhotoIds.has(p.id));
-  // If everything in the result set is already used, fall back to the
-  // full set (better to repeat than to ship with no image).
-  const candidates = eligible.length > 0 ? eligible : photos;
-
-  const scored = candidates.map((photo) => ({ photo, score: scorePhoto(photo) }));
-  scored.sort((a, b) => b.score - a.score);
-  const best = scored[0].photo;
-
-  // Trigger Unsplash download tracking (per their API attribution rules)
-  fetch(best.links.download_location, {
-    headers: { Authorization: `Client-ID ${accessKey}` },
-  }).catch(() => {});
-
-  return best;
+/** Photos and photographers already on other posts (drafts included). */
+async function loadPhotoUsage(
+  client: ReturnType<typeof getSanityWriteClient>,
+  postId: string
+): Promise<{ usedPhotoIds: Set<string>; photographerUse: Map<string, number> }> {
+  const baseId = postId.replace(/^drafts\./, "");
+  const rows: { photoId?: string; photographer?: string }[] = await client.fetch(
+    `*[_type == "post" && defined(mainImage.credit.photoId) && !(_id in [$id, $draftId])]{
+      "photoId": mainImage.credit.photoId, "photographer": mainImage.credit.photographer }`,
+    { id: baseId, draftId: `drafts.${baseId}` }
+  );
+  const usedPhotoIds = new Set<string>();
+  const photographerUse = new Map<string, number>();
+  for (const r of rows) {
+    if (r.photoId) usedPhotoIds.add(r.photoId);
+    if (r.photographer) photographerUse.set(r.photographer, (photographerUse.get(r.photographer) ?? 0) + 1);
+  }
+  return { usedPhotoIds, photographerUse };
 }
 
 /**
@@ -332,7 +350,10 @@ export type FeaturedImageOutcome =
     };
 
 export interface GenerateOptions {
-  /** Photos already used in this batch — will be excluded from selection. */
+  /**
+   * Extra photos to avoid, on top of every photo already on another post
+   * (which is always excluded).
+   */
   excludePhotoIds?: Set<string>;
 }
 
@@ -346,18 +367,21 @@ export async function generateAndAttachFeaturedImage(
     return { status: "skipped", postId, reason: "no-key" };
   }
 
-  const exclude = options.excludePhotoIds || new Set<string>();
+  const client = getSanityWriteClient();
 
-  // Try the title-derived query first, with one retry on transient errors,
-  // then a generic fallback.
+  // Try the title-derived query, then a generic one, two pages each, and take
+  // the first photo no other post uses. One retry on transient errors.
   let photo: UnsplashPhoto | null = null;
   try {
-    const primaryQuery = buildSearchQuery(title);
-    photo = await withRetry(() => searchUnsplash(primaryQuery, accessKey, exclude));
-    if (!photo) {
-      photo = await withRetry(() =>
-        searchUnsplash("people in an office setting professional", accessKey, exclude)
-      );
+    const { usedPhotoIds, photographerUse } = await withRetry(() => loadPhotoUsage(client, postId));
+    for (const id of options.excludePhotoIds ?? []) usedPhotoIds.add(id);
+    search: for (const query of [buildSearchQuery(title), "people in an office setting professional"]) {
+      for (const page of [1, 2]) {
+        const results = await withRetry(() => searchUnsplash(query, accessKey, page));
+        if (results.length === 0) break;
+        photo = pickPhoto(results, usedPhotoIds, photographerUse);
+        if (photo) break search;
+      }
     }
   } catch (e: unknown) {
     if (e instanceof UnsplashRateLimitError) {
@@ -380,6 +404,11 @@ export async function generateAndAttachFeaturedImage(
     return { status: "skipped", postId, reason: "no-results" };
   }
 
+  // Trigger Unsplash download tracking (per their API attribution rules)
+  fetch(photo.links.download_location, {
+    headers: { Authorization: `Client-ID ${accessKey}` },
+  }).catch(() => {});
+
   let buffer: Buffer;
   try {
     buffer = await withRetry(() => buildBrandedJpeg(photo!, title));
@@ -391,8 +420,6 @@ export async function generateAndAttachFeaturedImage(
       detail: (e as Error).message,
     };
   }
-
-  const client = getSanityWriteClient();
 
   let assetId: string;
   try {
