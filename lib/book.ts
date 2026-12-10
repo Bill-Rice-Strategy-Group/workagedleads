@@ -31,8 +31,7 @@ export const BOOK = {
  *
  * Source: the Amazon product page, read 2026-12-09 (title, subtitle, 168 pages,
  * publication date), and the KDP emails of 2026-11-29 (ASIN, release date). The
- * print ISBN 9798982139634 is from KDP; the paperback had not linked to the
- * Kindle page when this was written, so only the Kindle link is used. Price and
+ * print ISBN 9798982139634 is from KDP; the paperback went live 2026-12-10. Price and
  * reviews are left out on purpose, as for BOOK above.
  *
  * Cover: the Amazon listing image, resized to 600px wide.
@@ -45,11 +44,11 @@ export const NOBODY_ANSWERS = {
   amazonUrl: "https://www.amazon.com/dp/B0HN2WTTFQ",
   /**
    * Paperback product page. Bill prefers readers buy the paperback (2026-12-09),
-   * so the main buy button uses this whenever it is set. On 2026-12-09 Amazon
-   * listed only the Kindle edition; paste the paperback's /dp/ URL here once it
-   * is live and every button switches over.
+   * so the main buy button uses this and the Kindle link becomes secondary.
+   * ISBN 9798982139634; KDP reported it live 2026-12-10, and Amazon showed it
+   * in stock (sold by Amazon.com) at B0HT7KF7TX the same day.
    */
-  paperbackUrl: null as string | null,
+  paperbackUrl: "https://www.amazon.com/dp/B0HT7KF7TX" as string | null,
   printIsbn13: "9798982139634",
   publisher: "Bill Rice Strategy Group",
   datePublished: "2026-12-10",
