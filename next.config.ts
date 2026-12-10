@@ -132,6 +132,13 @@ const nextConfig: NextConfig = {
         destination: "/blog/summer-solar-sales-aged-leads-q2-strategy",
         permanent: true,
       },
+      // 2026-12: a 3,100-character "aged leads pricing 2026" post duplicated
+      // the full pricing guide. Unpublished in Sanity once this deploys.
+      {
+        source: "/blog/aged-leads-pricing-2026-complete-industry-guide",
+        destination: "/blog/aged-lead-pricing-guide",
+        permanent: true,
+      },
 
       // workagedleads.com consolidation — path-level redirects generated from
       // data/migration/url-map.csv. None of these sources start with
