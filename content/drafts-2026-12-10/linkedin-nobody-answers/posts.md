@@ -47,6 +47,10 @@ If you sell by phone, or you manage people who do, I'd love to hear what you thi
 
 **First comment:** The paperback, plus a free guide to the back office from the book: {link, utm_content=launch}
 
+**Carousel (optional, in place of a photo):** `carousel-launch/nobody-answers-launch-carousel.pdf`, 8 slides at 1080×1350. On LinkedIn, choose **Add a document**, upload the PDF and give it the title "Nobody Answers: the story in 8 slides." Every line on the slides comes from the approved back cover. To change a slide, edit `carousel-launch/slides.html` and run `node render.cjs` in that folder.
+
+If you post the carousel, you can shorten the post: keep the first line, the "I wrote a book about it" line and the call to action. The slides tell the rest of the story.
+
 ---
 
 ## 2. "Spam Likely" (Mon Dec 14). Slug: `spam-likely`
