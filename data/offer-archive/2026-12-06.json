@@ -5,5 +5,9 @@
   "campaign": "restock-offer",
   "edition": "what-they-want-now",
   "theme": "The enquiry aged. The need did not.",
-  "killed": false
+  "killed": false,
+  "sent": true,
+  "sentAt": "2026-12-10T13:00:48.932Z",
+  "broadcastId": "84fc1ff0-d953-4090-bb19-4cb70e898c14",
+  "sentBy": "cron"
 }
