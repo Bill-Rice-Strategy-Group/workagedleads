@@ -196,7 +196,11 @@ Before the year ends, go back through everyone who told you "not yet" in 2026. P
 
 That's the easiest pipeline you'll build all year.
 
-**First comment:** {link, utm_content=not-yet}
+**Carousel:** `carousel-not-yet/not-yet-carousel.pdf` (8 slides). Upload it as a document, titled "Not yet isn't no". Slides: Most don't say yes or no / "Not yet." / The mistake / Hank and Jess's long list / How it works (3 steps) / The most valuable thing Hank owns / Before the year ends (3 steps) / Cover.
+
+**First comment (final).** The article `not-yet-long-list-aged-leads` isn't live until Jan 6, so link the book:
+
+> The book where Hank and Jess build the long list: https://workagedleads.com/book/nobody-answers?utm_source=linkedin&utm_medium=social&utm_campaign=book-nobody-answers&utm_content=not-yet
 
 ---
 
