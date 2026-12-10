@@ -17,14 +17,15 @@ import { recordCronRun } from "@/lib/cron/heartbeat";
  * When every post is credited the query comes back empty and a run costs one
  * Sanity read, so the cron can stay scheduled as a safety net.
  *
- * BATCH is sized for Unsplash's demo-tier limit (50 requests/hour): about three
- * requests per post. A rate-limit response ends the run early; the next hour
+ * BATCH is sized for Unsplash's demo-tier limit (50 requests/hour): usually two
+ * requests per post (one search, one download ping), up to five when the first
+ * results are all photos other posts already use. A rate-limit response ends the run early; the next hour
  * picks up where it stopped.
  */
 export const maxDuration = 300;
 export const dynamic = "force-dynamic";
 
-const BATCH = 12;
+const BATCH = 10;
 
 export async function GET(request: Request) {
   const started = Date.now();
