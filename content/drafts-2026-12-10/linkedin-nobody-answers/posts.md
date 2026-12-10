@@ -149,7 +149,7 @@ Nobody Answers is out now in paperback. Link below.
 
 ## 5. The never list (Mon Dec 21). Slug: `never-list`
 
-Matches the article `ai-for-insurance-agents` (Dec 14). Link it in the comment once it's live.
+Matches the article `ai-for-insurance-agents` (now scheduled Wed Dec 16; the calendar swap moved it from Mon Dec 14). Link it in the comment once it's live.
 
 AI can do a lot for an insurance agent. Here's what I'd never let it do.
 
@@ -168,7 +168,13 @@ What's on your never list?
 
 #insuranceagents #AI #compliance
 
-**First comment:** {ai-for-insurance-agents article link if live, else book link with utm_content=never-list}
+**Carousel:** `carousel-never-list/never-list-carousel.pdf` (6 slides). Upload it as a document, titled "My never list". Slides: What I'd never let AI do / The never list (4 lines on a pinned note) / Everything else is on the table / Paperwork vs. the conversation / Jess's back office / What's on your never list? plus the cover.
+
+**First comment (final). Use A if the article is live by Monday, otherwise B:**
+
+> A: What AI can take off an insurance agent's desk, and the never list in full: https://workagedleads.com/blog/ai-for-insurance-agents?utm_source=linkedin&utm_medium=social&utm_campaign=book-nobody-answers&utm_content=never-list
+>
+> B: The book Jess's never list comes from: https://workagedleads.com/book/nobody-answers?utm_source=linkedin&utm_medium=social&utm_campaign=book-nobody-answers&utm_content=never-list
 
 ---
 
