@@ -369,7 +369,7 @@ export const EDITORIAL_CALENDAR: ContentBrief[] = [
   // publish. Topics already covered were left out on purpose: aged life
   // insurance leads, ChatGPT prompts, AI guardrails, working life leads.
   {
-    week: 15, day: "Mon", publishDate: "2026-12-14",
+    week: 15, day: "Wed", publishDate: "2026-12-16",
     slug: "ai-for-insurance-agents",
     title: "AI for Insurance Agents: The Back-Office Jobs to Hand an Assistant (and the Ones You Never Should)",
     pillar: "Role Guides",
@@ -390,7 +390,7 @@ export const EDITORIAL_CALENDAR: ContentBrief[] = [
     status: "brief",
   },
   {
-    week: 15, day: "Wed", publishDate: "2026-12-16",
+    week: 15, day: "Mon", publishDate: "2026-12-14",
     slug: "spam-likely-label-fix-sales-number",
     title: "Spam Likely: Why Your Sales Number Gets Flagged and How to Get Answered Again",
     pillar: "Channel Tactics",
