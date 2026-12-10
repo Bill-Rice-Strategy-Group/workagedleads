@@ -1,0 +1,106 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@500;600&display=block" rel="stylesheet">
+<style>
+:root{--red:#A8241E;--cream:#FBF3E6;--gold:#F6BE2C;--ink:#1E1A1A}
+*{margin:0;box-sizing:border-box}
+body{background:#555}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;padding:110px 100px;display:flex;flex-direction:column;justify-content:center;font-family:'Barlow',sans-serif}
+.red{background:var(--red);color:var(--cream)} .ink{background:var(--ink);color:var(--cream)} .cr{background:var(--cream);color:var(--ink)}
+.kick{font-family:'Barlow Condensed';font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:34px;color:var(--gold);margin-bottom:40px}
+.cr .kick{color:var(--red)}
+h1{font-family:'Archivo Black';font-weight:400;font-size:112px;line-height:1.02;letter-spacing:-.01em}
+h2{font-family:'Archivo Black';font-weight:400;font-size:84px;line-height:1.06}
+p{font-size:46px;line-height:1.35;margin-top:36px}
+.g{color:var(--gold)} .r{color:var(--red)}
+.foot{position:absolute;left:100px;right:100px;bottom:70px;display:flex;justify-content:space-between;font-family:'Barlow Condensed';font-weight:600;font-size:30px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.rule{height:6px;width:160px;background:var(--gold);margin:44px 0 0}
+.cr .rule{background:var(--red)}
+.phone{width:330px;height:560px;border:16px solid var(--cream);border-radius:56px;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 60px;position:relative}
+.phone .in{font-family:'Barlow Condensed';font-size:34px;opacity:.8;margin-bottom:18px}
+.phone .sl{font-family:'Barlow Condensed';font-weight:700;font-size:76px;line-height:1;text-align:center}
+.dots{display:flex;gap:70px;margin-top:70px}.dots i{width:64px;height:64px;border-radius:50%;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:56px}
+.card{background:var(--cream);color:var(--ink);border-radius:24px;padding:40px 36px}
+.card b{display:block;font-family:'Barlow Condensed';font-weight:700;font-size:40px;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+.card span{font-size:38px;line-height:1.3}
+.cover{height:820px;box-shadow:0 30px 60px rgba(0,0,0,.45);display:block;margin:0 auto}
+.center{text-align:center;align-items:center}
+.arrow{font-family:'Archivo Black';color:var(--gold)}
+</style></head><body>
+<style>
+ul.ck{list-style:none;padding:0;margin-top:44px}
+ul.ck li{font-family:'Archivo Black';font-size:58px;line-height:1.2;padding:14px 0 14px 80px;position:relative}
+<style>
+.card b{font-size:44px}
+.card span{font-size:36px}
+.mini{height:420px;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.big{font-family:'Archivo Black';font-size:220px;line-height:.85;color:var(--gold)}
+.brief{background:var(--cream);color:var(--ink);border-radius:20px;padding:50px 54px;margin-top:50px;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.brief .hd{font-family:'Barlow Condensed';font-weight:700;font-size:34px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);border-bottom:4px solid var(--red);padding-bottom:16px;margin-bottom:10px}
+.brief ol{list-style:none;padding:0;counter-reset:q}
+.brief li{counter-increment:q;font-size:44px;line-height:1.28;font-weight:600;padding:22px 0 22px 84px;position:relative;border-bottom:2px dashed rgba(30,26,26,.25)}
+.brief li:last-child{border-bottom:0}
+.brief li:before{content:counter(q);position:absolute;left:0;top:18px;width:58px;height:58px;border-radius:50%;background:var(--red);color:var(--cream);font-family:'Archivo Black';font-size:32px;display:flex;align-items:center;justify-content:center}
+</style></head><body>
+
+<section class="s red">
+  <div class="kick">How Nobody Answers ends every chapter</div>
+  <h1>Two words:</h1>
+  <h1 class="g" style="margin-top:30px">Do This Monday.</h1>
+  <div class="foot"><span>Bill Rice</span><span>Swipe <span class="arrow">→</span></span></div>
+</section>
+
+<section class="s cr">
+  <div class="kick">Each one comes in two versions</div>
+  <h2>Same job. Pick your way.</h2>
+  <div class="two">
+    <div class="card" style="background:var(--red);color:var(--cream)"><b style="color:var(--gold)">The no-tech way</b><span>A legal pad, a spreadsheet, your own email.</span></div>
+    <div class="card" style="background:var(--ink);color:var(--cream)"><b style="color:var(--gold)">The assistant way</b><span>The same job, handed to an AI assistant, with you checking its work.</span></div>
+  </div>
+  <div class="foot"><span>Nobody Answers</span><span>2 / 7</span></div>
+</section>
+
+<section class="s ink">
+  <div class="kick">I did that on purpose</div>
+  <h2>Some agents will never touch AI.</h2>
+  <p>They shouldn't have to read a book that assumes they will.</p>
+  <h2 class="g" style="margin-top:60px">Some are already using it.</h2>
+  <p>They want to know what to hand over.</p>
+  <div class="foot"><span>Nobody Answers</span><span>3 / 7</span></div>
+</section>
+
+<section class="s red">
+  <div class="kick">Both get the same result</div>
+  <h1 style="font-size:96px">You spend your time on the people who <span class="g">want to talk to you.</span></h1>
+  <div class="foot"><span>Nobody Answers</span><span>4 / 7</span></div>
+</section>
+
+<section class="s ink">
+  <div class="kick">One from the book</div>
+  <h2 style="font-size:72px">Before every call, write a one-page brief.</h2>
+  <div class="brief">
+    <div class="hd">Call brief</div>
+    <ol>
+      <li>What did they ask for, and when?</li>
+      <li>What have they said since?</li>
+      <li>What's one question you can open with?</li>
+    </ol>
+  </div>
+  <div class="foot"><span>Nobody Answers</span><span>5 / 7</span></div>
+</section>
+
+<section class="s cr">
+  <div style="font-family:'Archivo Black';font-size:360px;line-height:.85;color:var(--red)">2</div>
+  <h1 style="font-size:104px">minutes.</h1>
+  <p style="font-size:54px">And the call starts like you remember them.</p>
+  <p class="r" style="font-family:'Archivo Black';font-size:64px;margin-top:20px">Because you do.</p>
+  <div class="foot"><span>Nobody Answers</span><span>6 / 7</span></div>
+</section>
+
+<section class="s red center">
+  <div class="kick">Out now in paperback</div>
+  <img class="cover" style="height:700px" src="cover.jpg">
+  <p style="font-size:44px;margin-top:56px">The book, plus a free call-brief card you can print.</p>
+  <p class="g" style="font-family:'Archivo Black';font-size:52px;margin-top:18px">Link in the comments.</p>
+</section>
+</body></html>

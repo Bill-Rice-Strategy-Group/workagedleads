@@ -135,7 +135,15 @@ Two minutes. And the call starts like you remember them, because you do.
 
 Nobody Answers is out now in paperback. Link below.
 
-**First comment:** The book, and a free call-brief card you can print: {link, utm_content=do-this-monday} and https://workagedleads.com/book/call-brief-card?utm_source=linkedin&utm_medium=social&utm_campaign=book-nobody-answers&utm_content=do-this-monday
+**Carousel:** `carousel-do-this-monday/do-this-monday-carousel.pdf` (7 slides). Upload it as a document, titled "Do This Monday". Slides: Two words: Do This Monday / The two versions / I did that on purpose / Same result / The call brief, 3 questions / Two minutes / Cover, plus the free card.
+
+**First comment (final):**
+
+> The book, and a free call-brief card you can print and keep by the phone:
+>
+> Book: https://workagedleads.com/book/nobody-answers?utm_source=linkedin&utm_medium=social&utm_campaign=book-nobody-answers&utm_content=do-this-monday
+>
+> Call-brief card: https://workagedleads.com/book/call-brief-card?utm_source=linkedin&utm_medium=social&utm_campaign=book-nobody-answers&utm_content=do-this-monday
 
 ---
 
