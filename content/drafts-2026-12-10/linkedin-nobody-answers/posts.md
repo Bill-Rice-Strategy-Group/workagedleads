@@ -103,7 +103,15 @@ Every chapter still ends with something practical: "Do This Monday." One way wit
 
 If you've read a sales book that changed how you work, what was it? I'm collecting a list.
 
-**First comment:** Nobody Answers on Amazon (paperback): {link, utm_content=why-a-story}
+**Carousel:** `carousel-why-a-story/why-a-story-carousel.pdf`, 7 slides. Upload it with **Add a document** and give it the title "Why I wrote Nobody Answers as a story."
+
+**First comment:**
+
+> Nobody Answers is out in paperback. Every chapter ends with a Do This Monday you can use whether or not you ever touch AI:
+>
+> https://workagedleads.com/book/nobody-answers?utm_source=linkedin&utm_medium=social&utm_campaign=book-nobody-answers&utm_content=why-a-story
+
+Reply to every book someone names in the comments. The replies are what keep the post showing up in people's feeds.
 
 ---
 
