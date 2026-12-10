@@ -55,7 +55,9 @@ If you post the carousel, you can shorten the post: keep the first line, the "I 
 
 ## 2. "Spam Likely" (Mon Dec 14). Slug: `spam-likely`
 
-Matches the editorial-calendar article `spam-likely-label-fix-sales-number` (Dec 16). If the article is live, link it in the comment. If not, link the book.
+Matches the article `spam-likely-label-fix-sales-number`, which goes live **Mon Dec 14 at 8:00am ET**. Post after that so the link works.
+
+**Carousel:** `carousel-spam-likely/spam-likely-carousel.pdf`, 8 slides. Upload it with **Add a document** and give it the title "Spam Likely: what it is and how to fix it."
 
 Your leads aren't ignoring you. Their phone is warning them about you.
 
@@ -77,7 +79,11 @@ Link in the first comment.
 
 #insuranceagents #salesprospecting #coldcalling
 
-**First comment:** The step-by-step version, with the carrier links: {article link, or book link with utm_content=spam-likely}
+**First comment:**
+
+> The step-by-step guide: who labels your number on each network, the one free form that reaches all three, the dispute links for T-Mobile, AT&T and Verizon, and the calling habits that keep the label from coming back.
+>
+> https://workagedleads.com/blog/spam-likely-label-fix-sales-number?utm_source=linkedin&utm_medium=social&utm_campaign=book-nobody-answers&utm_content=spam-likely
 
 ---
 
