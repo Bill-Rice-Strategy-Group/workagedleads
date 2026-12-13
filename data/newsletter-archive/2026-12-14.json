@@ -1,0 +1,30 @@
+{
+  "runDate": "2026-12-13T14:01:19.409Z",
+  "weekOf": "2026-12-14",
+  "sendDate": "2026-12-15",
+  "theme": "ROI Breakdown",
+  "focusVertical": "topic-themed",
+  "calendarStatus": "Calendar: \"ROI Breakdown\" for 2026-12-15. Only 3 issue(s) left after this one (through 2027-01-05) — extend the calendar soon.",
+  "calendarMatched": true,
+  "calendarRemaining": 3,
+  "subject": "Your 2026 numbers, read honestly",
+  "previewText": "Which vertical actually paid you? A year-end ROI check you can run in an hour.",
+  "html": "2026-12-14.html",
+  "sent": false,
+  "priceGuard": {
+    "blocking": [],
+    "warnings": []
+  },
+  "featuredArticle": {
+    "title": "How to Work Aged Leads: The Complete System for Maximum ROI",
+    "slug": "how-to-work-aged-leads-the-complete-system-for-maximum-roi",
+    "spotlight": "If your year-end numbers left you with questions, start here. This is the full system in one place: the economics of aged leads versus expensive ones, the scripts, and the follow-up sequences. It's worth rereading with your own results next to it, because the gaps between the two show you where to focus in January."
+  },
+  "quickTips": [
+    "The five-number scorecard",
+    "Busy is not the same as paid",
+    "Find the one leak, and count your dry weeks"
+  ],
+  "industryInsight": "Put compliance in your cost-per-lead math",
+  "errors": []
+}
