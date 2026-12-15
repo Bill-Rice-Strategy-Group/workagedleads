@@ -10,7 +10,7 @@
   "subject": "Your 2026 numbers, read honestly",
   "previewText": "Which vertical actually paid you? A year-end ROI check you can run in an hour.",
   "html": "2026-12-14.html",
-  "sent": false,
+  "sent": true,
   "priceGuard": {
     "blocking": [],
     "warnings": []
@@ -26,5 +26,8 @@
     "Find the one leak, and count your dry weeks"
   ],
   "industryInsight": "Put compliance in your cost-per-lead math",
-  "errors": []
+  "errors": [],
+  "sentAt": "2026-12-15T13:00:22.350Z",
+  "broadcastId": "f57d82a7-3247-4ea4-9f61-6ed9be1d1fd2",
+  "sentBy": "cron"
 }
