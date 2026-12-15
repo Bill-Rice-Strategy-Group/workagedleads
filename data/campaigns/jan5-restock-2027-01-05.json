@@ -1,0 +1,22 @@
+{
+  "campaign": "jan5-restock",
+  "approvedBy": "Bill",
+  "approvedAt": "2026-12-15",
+  "why": "Value-first follow-up to likely-real Dec 10 clickers: a short story in the Nobody Answers style, filter settings by market, and the standing book block. No reply ask (Bill, 2026-12-15).",
+  "segmentId": "231807c3-5d43-4759-a4c8-dfe83c8cc50c",
+  "segmentName": "Dec 10 clickers — Jan 5 restock story (2027-01-05)",
+  "recipients": 156,
+  "excluded": "4 of 160 had unsubscribed by 2026-12-15. Gmail checked 2026-12-15: no stop replies.",
+  "status": "NOT SCHEDULED. Test not sent.",
+  "blocker": "A session privacy hook refuses scripts that carry the reply-to/test address. Bill runs the scratchpad script bc.py himself (REPLY_TO and TEST_TO env vars), or schedules it from a Resend draft.",
+  "plannedBroadcast": {
+    "scheduledAt": "2027-01-05T13:00:00Z",
+    "subject": "Hank's January order",
+    "from": "Bill Rice <bill@workagedleads.com>",
+    "replyTo": "Bill's billricestrategy address"
+  },
+  "notes": [
+    "Book block links straight to the Amazon paperback (B0HT7KF7TX), so one click to a sale. Clicks are counted by Resend, not GA.",
+    "Story sets Hank as licensed in three states; the book doesn't say. Bill to confirm."
+  ]
+}
