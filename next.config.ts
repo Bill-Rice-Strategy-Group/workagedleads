@@ -139,6 +139,53 @@ const nextConfig: NextConfig = {
         destination: "/blog/aged-lead-pricing-guide",
         permanent: true,
       },
+      // 2026-12 thin-content cleanup: posts of roughly 150-350 words whose topic
+      // a full guide already covers. Unpublished in Sanity once this deploys.
+      {
+        source: "/blog/aged-refinance-leads-most-undervalued-mortgage-asset",
+        destination: "/blog/how-to-work-refinance-mortgage-leads",
+        permanent: true,
+      },
+      {
+        source: "/blog/aged-lead-follow-up-machine-crm-dialer",
+        destination: "/blog/dialer-setup-aged-leads",
+        permanent: true,
+      },
+      {
+        source: "/blog/aged-health-insurance-leads-open-enrollment-sep-strategies-2026",
+        destination: "/blog/how-to-work-health-insurance-leads",
+        permanent: true,
+      },
+      {
+        source: "/blog/year-round-medicare-prospecting-aged-leads-beyond-aep",
+        destination: "/blog/how-to-work-medicare-leads",
+        permanent: true,
+      },
+      {
+        source: "/blog/ssdi-lead-qualification-checklist-for-disability-attorneys",
+        destination: "/blog/how-to-work-ssdi-leads",
+        permanent: true,
+      },
+      {
+        source: "/blog/how-to-sell-iul-using-aged-leads-consultative-approach",
+        destination: "/blog/how-to-work-iul-leads",
+        permanent: true,
+      },
+      {
+        source: "/blog/aged-mortgage-leads-vs-trigger-leads-what-loan-officers-need-to-know",
+        destination: "/blog/trigger-lead-ban-mortgage-buyers",
+        permanent: true,
+      },
+      {
+        source: "/blog/aged-lead-conversion-rates-by-industry-data-benchmarks",
+        destination: "/blog/aged-leads",
+        permanent: true,
+      },
+      {
+        source: "/blog/best-aged-lead-providers-compared-where-to-buy-aged-leads-2026",
+        destination: "/providers/best",
+        permanent: true,
+      },
 
       // workagedleads.com consolidation — path-level redirects generated from
       // data/migration/url-map.csv. None of these sources start with
