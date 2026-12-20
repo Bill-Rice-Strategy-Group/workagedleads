@@ -1,0 +1,34 @@
+{
+  "runDate": "2026-12-20T14:01:02.603Z",
+  "weekOf": "2026-12-21",
+  "sendDate": "2026-12-22",
+  "theme": "Seasonal Strategy",
+  "focusVertical": "topic-themed",
+  "calendarStatus": "Calendar: \"Seasonal Strategy\" for 2026-12-22. Only 2 issue(s) left after this one (through 2027-01-05) — extend the calendar soon.",
+  "calendarMatched": true,
+  "calendarRemaining": 2,
+  "subject": "The quiet-week playbook for Christmas week",
+  "previewText": "Nobody's picking up. Here's how to spend the slow days so January starts ahead.",
+  "html": "2026-12-21.html",
+  "sent": false,
+  "priceGuard": {
+    "blocking": [],
+    "warnings": [
+      "$3"
+    ]
+  },
+  "featuredArticle": {
+    "title": "Spam Likely: Why Your Sales Number Gets Flagged and How to Get Answered Again",
+    "slug": "spam-likely-label-fix-sales-number",
+    "spotlight": "If your calls show up as Spam Likely, Scam Likely or Spam Risk, dialing harder only makes it worse. This post covers who puts the label on your number, how to check it, where to dispute it, and the calling habits that keep it from coming back. A slow week is a good time to check your number before January."
+  },
+  "quickTips": [
+    "Split the quiet week into two blocks",
+    "Re-score your list on a 0-6 scale",
+    "Write next year's scripts from this year's objections"
+  ],
+  "industryInsight": "A signed call isn't the same as a trusted call",
+  "errors": [
+    "Warning: $3"
+  ]
+}
