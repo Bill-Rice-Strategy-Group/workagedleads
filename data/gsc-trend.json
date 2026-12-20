@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-19T12:00:05.538Z",
+  "lastUpdated": "2026-12-20T12:00:05.690Z",
   "snapshots": [
     {
       "date": "2026-07-10",
@@ -39670,6 +39670,172 @@
             "impressions": 698,
             "ctr": 0.0029,
             "position": 25.79
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "property": "workagedleads",
+      "status": "ok",
+      "rolling7d": {
+        "clicks": 59,
+        "impressions": 8623,
+        "ctr": 0.0068,
+        "position": 17.58
+      },
+      "topPages": [
+        {
+          "page": "https://workagedleads.com/blog/aged-lead-scripts-that-work",
+          "clicks": 6,
+          "impressions": 56,
+          "ctr": 0.1071,
+          "position": 4.88
+        },
+        {
+          "page": "https://workagedleads.com/blog/voicemail-scripts-insurance-leads",
+          "clicks": 6,
+          "impressions": 223,
+          "ctr": 0.0269,
+          "position": 6.59
+        },
+        {
+          "page": "https://workagedleads.com/blog/aged-lead-store-review-2026",
+          "clicks": 3,
+          "impressions": 167,
+          "ctr": 0.018,
+          "position": 5.46
+        },
+        {
+          "page": "https://workagedleads.com/lead-types/final-expense-leads",
+          "clicks": 3,
+          "impressions": 138,
+          "ctr": 0.0217,
+          "position": 28.89
+        },
+        {
+          "page": "https://workagedleads.com/providers/aged-lead-store",
+          "clicks": 3,
+          "impressions": 323,
+          "ctr": 0.0093,
+          "position": 8.95
+        },
+        {
+          "page": "https://workagedleads.com/providers/best/mortgage",
+          "clicks": 3,
+          "impressions": 108,
+          "ctr": 0.0278,
+          "position": 17.51
+        },
+        {
+          "page": "https://workagedleads.com/blog/sms-templates-mortgage-leads",
+          "clicks": 2,
+          "impressions": 199,
+          "ctr": 0.0101,
+          "position": 23.71
+        },
+        {
+          "page": "https://workagedleads.com/lead-types/life-insurance-leads",
+          "clicks": 2,
+          "impressions": 683,
+          "ctr": 0.0029,
+          "position": 26.64
+        },
+        {
+          "page": "https://workagedleads.com/lead-types/mortgage-leads",
+          "clicks": 2,
+          "impressions": 330,
+          "ctr": 0.0061,
+          "position": 27.69
+        },
+        {
+          "page": "https://workagedleads.com/lead-types/solar-leads",
+          "clicks": 2,
+          "impressions": 97,
+          "ctr": 0.0206,
+          "position": 21.82
+        }
+      ],
+      "topQueries": [
+        {
+          "query": "aged auto insurance leads",
+          "clicks": 1,
+          "impressions": 9,
+          "ctr": 0.1111,
+          "position": 4.89
+        },
+        {
+          "query": "aged final expense leads",
+          "clicks": 1,
+          "impressions": 56,
+          "ctr": 0.0179,
+          "position": 15.68
+        },
+        {
+          "query": "aged mortgage leads",
+          "clicks": 1,
+          "impressions": 80,
+          "ctr": 0.0125,
+          "position": 13.3
+        },
+        {
+          "query": "lead heroes",
+          "clicks": 1,
+          "impressions": 33,
+          "ctr": 0.0303,
+          "position": 5.97
+        },
+        {
+          "query": "leadstore reviews",
+          "clicks": 1,
+          "impressions": 9,
+          "ctr": 0.1111,
+          "position": 5.78
+        },
+        {
+          "query": "mortgage lead list",
+          "clicks": 1,
+          "impressions": 1,
+          "ctr": 1,
+          "position": 16
+        },
+        {
+          "query": "mortgage leads list",
+          "clicks": 1,
+          "impressions": 3,
+          "ctr": 0.3333,
+          "position": 15.33
+        },
+        {
+          "query": "$2,000",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 2
+        },
+        {
+          "query": "$29 final expense leads",
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 46.75
+        },
+        {
+          "query": "85",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 6
+        }
+      ],
+      "watchedPages": [
+        {
+          "page": "https://workagedleads.com/lead-types/life-insurance-leads",
+          "row": {
+            "clicks": 2,
+            "impressions": 683,
+            "ctr": 0.0029,
+            "position": 26.64
           }
         }
       ]
