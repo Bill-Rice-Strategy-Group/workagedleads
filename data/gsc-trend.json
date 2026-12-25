@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-24T12:00:05.332Z",
+  "lastUpdated": "2026-12-25T12:00:05.507Z",
   "snapshots": [
     {
       "date": "2026-07-10",
@@ -40500,6 +40500,172 @@
             "impressions": 711,
             "ctr": 0,
             "position": 30.53
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "property": "workagedleads",
+      "status": "ok",
+      "rolling7d": {
+        "clicks": 33,
+        "impressions": 7717,
+        "ctr": 0.0043,
+        "position": 18.14
+      },
+      "topPages": [
+        {
+          "page": "https://workagedleads.com/blog/aged-lead-scripts-that-work",
+          "clicks": 4,
+          "impressions": 54,
+          "ctr": 0.0741,
+          "position": 4.91
+        },
+        {
+          "page": "https://workagedleads.com/",
+          "clicks": 3,
+          "impressions": 101,
+          "ctr": 0.0297,
+          "position": 24.3
+        },
+        {
+          "page": "https://workagedleads.com/blog/aged-lead-store-review-2026",
+          "clicks": 2,
+          "impressions": 124,
+          "ctr": 0.0161,
+          "position": 6.27
+        },
+        {
+          "page": "https://workagedleads.com/providers",
+          "clicks": 2,
+          "impressions": 258,
+          "ctr": 0.0078,
+          "position": 7.67
+        },
+        {
+          "page": "https://workagedleads.com/providers/best/life-insurance",
+          "clicks": 2,
+          "impressions": 160,
+          "ctr": 0.0125,
+          "position": 23.06
+        },
+        {
+          "page": "https://workagedleads.com/providers/smartfinancial",
+          "clicks": 2,
+          "impressions": 127,
+          "ctr": 0.0157,
+          "position": 11.68
+        },
+        {
+          "page": "https://workagedleads.com/providers/the-leads-warehouse",
+          "clicks": 2,
+          "impressions": 73,
+          "ctr": 0.0274,
+          "position": 7.18
+        },
+        {
+          "page": "https://workagedleads.com/blog/how-to-work-heloc-leads",
+          "clicks": 1,
+          "impressions": 60,
+          "ctr": 0.0167,
+          "position": 6.7
+        },
+        {
+          "page": "https://workagedleads.com/blog/how-to-work-landscaping-leads",
+          "clicks": 1,
+          "impressions": 63,
+          "ctr": 0.0159,
+          "position": 50.3
+        },
+        {
+          "page": "https://workagedleads.com/blog/sms-templates-insurance-leads",
+          "clicks": 1,
+          "impressions": 259,
+          "ctr": 0.0039,
+          "position": 13
+        }
+      ],
+      "topQueries": [
+        {
+          "query": "aged auto insurance leads",
+          "clicks": 1,
+          "impressions": 10,
+          "ctr": 0.1,
+          "position": 6.2
+        },
+        {
+          "query": "aged final expense leads",
+          "clicks": 1,
+          "impressions": 48,
+          "ctr": 0.0208,
+          "position": 20.83
+        },
+        {
+          "query": "aged lead store",
+          "clicks": 1,
+          "impressions": 46,
+          "ctr": 0.0217,
+          "position": 5.3
+        },
+        {
+          "query": "aged mortgage leads",
+          "clicks": 1,
+          "impressions": 70,
+          "ctr": 0.0143,
+          "position": 21.31
+        },
+        {
+          "query": "leadstore reviews",
+          "clicks": 1,
+          "impressions": 7,
+          "ctr": 0.1429,
+          "position": 5.14
+        },
+        {
+          "query": "\"a real estate lead management routine can include five daily priorities\"",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 10
+        },
+        {
+          "query": "$29 final expense leads",
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 59.67
+        },
+        {
+          "query": "a company",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 3
+        },
+        {
+          "query": "ac leads",
+          "clicks": 0,
+          "impressions": 10,
+          "ctr": 0,
+          "position": 33.8
+        },
+        {
+          "query": "ac repair leads",
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 81.25
+        }
+      ],
+      "watchedPages": [
+        {
+          "page": "https://workagedleads.com/lead-types/life-insurance-leads",
+          "row": {
+            "clicks": 1,
+            "impressions": 710,
+            "ctr": 0.0014,
+            "position": 30.67
           }
         }
       ]
