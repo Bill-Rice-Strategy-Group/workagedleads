@@ -1,0 +1,34 @@
+{
+  "runDate": "2026-12-27T14:01:02.998Z",
+  "weekOf": "2026-12-28",
+  "sendDate": "2026-12-29",
+  "theme": "Scaling Up",
+  "focusVertical": "topic-themed",
+  "calendarStatus": "Calendar: \"Scaling Up\" for 2026-12-29. Only 1 issue(s) left after this one (through 2027-01-05) — extend the calendar soon.",
+  "calendarMatched": true,
+  "calendarRemaining": 1,
+  "subject": "Your January pipeline gets decided this week",
+  "previewText": "Size your opening buy, set the Q1 rhythm, and never run dry in 2027.",
+  "html": "2026-12-28.html",
+  "sent": false,
+  "priceGuard": {
+    "blocking": [],
+    "warnings": [
+      "$3"
+    ]
+  },
+  "featuredArticle": {
+    "title": "Live Transfer Leads vs Aged Leads: Which Delivers Better ROI in 2026?",
+    "slug": "aged-leads-vs-live-transfers-better-roi-2026",
+    "spotlight": "Worth revisiting before you set your Q1 budget. This piece runs the ROI math on the same $3,000 budget two ways: live transfers, which buy speed and intent, and aged leads, which buy volume and margin. It also shows when to use one, the other, or both, which is the question to answer before you decide how much to stock in January."
+  },
+  "quickTips": [
+    "Make week one a setup week, not a scramble week",
+    "Size your opening buy from your capacity, not your enthusiasm",
+    "Hold yourself to a Q1 weekly rhythm, and restock on a trigger"
+  ],
+  "industryInsight": "Consent rules keep shifting. Your process shouldn't.",
+  "errors": [
+    "Warning: $3"
+  ]
+}
