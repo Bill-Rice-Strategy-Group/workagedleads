@@ -198,7 +198,7 @@ export function buildNewsletterHtml(
 
           <!-- Featured Article -->
           <tr>
-            <td style="padding: 0 32px 32px;">
+            <td class="cta" style="padding: 0 32px 32px;">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: #eff6ff; border-radius: 10px; overflow: hidden; border: 1px solid #bfdbfe;">
                 <tr>
                   <td style="background-color: #1e40af; padding: 14px 20px;">
@@ -220,7 +220,7 @@ export function buildNewsletterHtml(
 
           <!-- Quick Tips -->
           <tr>
-            <td style="padding: 0 32px 32px;">
+            <td class="cta" style="padding: 0 32px 32px;">
               <h2 style="margin: 0 0 4px 0; font-size: 18px; color: #111827;">Quick Tips From the Trenches</h2>
               <p style="margin: 0 0 16px 0; color: #6b7280; font-size: 13px;">Exclusive insights — only in the newsletter</p>
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: #f9fafb; border-radius: 10px; border: 1px solid #e5e7eb;">
@@ -231,7 +231,7 @@ export function buildNewsletterHtml(
 
           <!-- Industry Insight -->
           <tr>
-            <td style="padding: 0 32px 32px;">
+            <td class="cta" style="padding: 0 32px 32px;">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-left: 4px solid #f59e0b; padding-left: 0;">
                 <tr>
                   <td style="padding: 16px 20px; background-color: #fffbeb; border-radius: 0 8px 8px 0;">
@@ -249,7 +249,7 @@ export function buildNewsletterHtml(
             digest.length > 0
               ? `
           <tr>
-            <td style="padding: 0 32px 32px;">
+            <td class="cta" style="padding: 0 32px 32px;">
               <!-- "From the Blog", not "This Week on the Blog". The digest is
                    the ten most recent Sanity posts, whatever their age — on
                    2026-08-31 the newest was 2026-08-01 and the oldest listed
@@ -268,7 +268,7 @@ export function buildNewsletterHtml(
 
           <!-- Closing -->
           <tr>
-            <td style="padding: 0 32px 24px;">
+            <td class="cta" style="padding: 0 32px 24px;">
               <p style="margin: 0 0 6px 0; color: #374151; font-size: 15px; line-height: 1.6;">${content.closingNote}</p>
               <p style="margin: 0; color: #111827; font-weight: 600; font-size: 15px;">— Bill Rice</p>
             </td>
