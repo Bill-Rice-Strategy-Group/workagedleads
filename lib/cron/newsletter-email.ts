@@ -3,6 +3,11 @@ import { SITE_HOST } from "@/lib/site-url";
 import { rebrandNoticeHtml } from "@/lib/rebrand-notice";
 import { senderAddressHtml } from "@/lib/sender";
 import { STORE_VERTICALS, storeUrl, catalogueUrl } from "@/lib/newsletter/store-links";
+import { bookForIssue } from "@/lib/newsletter/book-rotation";
+import { coverHref } from "@/lib/newsletter/book-cover-block";
+
+/** Blog links per issue. Ten buried the closing note and split the clicks. */
+const DIGEST_LIMIT = 3;
 
 /**
  * Tag a link back to our own site so the newsletter's traffic is attributable.
@@ -37,44 +42,24 @@ export function buildNewsletterHtml(
   siteUrl: string,
   weekLabel: string
 ): string {
-  // Three store placements, not one. The issue that shipped before carried 21
-  // links, 20 of them back to our own site, and its single store link sat at
-  // 79% page depth — so a reader who opened, skimmed and left never saw one.
-  // Measured 2026-08-27: one such send produced 17 store sessions against the
-  // whole site's 5.1/day, which is why placement is the lever here.
-  const heroStoreUrl = catalogueUrl(weekLabel, "hero");
-  const footerStoreUrl = catalogueUrl(weekLabel, "footer");
+  // Two CTAs, both near the top, none at the bottom (Bill, 2026-12-28).
+  // The box after the intro has always far outsold the vertical strip and the
+  // closing block below the article. So leads go straight after the opening
+  // paragraph, the vertical links move into that box, and one rotating book
+  // follows the rest of the intro.
+  const verticalLinksHtml = STORE_VERTICALS.map(
+    (v) =>
+      `<a href="${storeUrl(weekLabel, `vertical-${v.key}`, v.segment)}" style="color: #047857; font-weight: 600; text-decoration: underline; white-space: nowrap;">${v.label}</a>`,
+  ).join(" &nbsp;&middot;&nbsp; ");
 
-  // Self-select rather than list segmentation: one unsegmented send, and the
-  // reader picks their own vertical. Rendered as a 3-column table because
-  // flex and grid are unreliable in Outlook.
-  const verticalRows = STORE_VERTICALS.reduce<(typeof STORE_VERTICALS)[]>((rows, v, i) => {
-    if (i % 3 === 0) rows.push([]);
-    rows[rows.length - 1].push(v);
-    return rows;
-  }, []);
+  const book = bookForIssue(weekLabel);
+  const bookHref = siteLink(siteUrl, book.path, weekLabel, `book-${book.key}`);
 
-  const verticalStripHtml = verticalRows
-    .map(
-      (row) => `
-                      <tr>
-                        ${row
-                          .map(
-                            (v) => `<td width="33%" style="padding: 0 4px 8px 0;"><a href="${storeUrl(
-                              weekLabel,
-                              `vertical-${v.key}`,
-                              v.segment
-                            )}" style="display: block; background-color: rgba(255,255,255,0.12); color: #ffffff; padding: 10px 8px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 13px; border: 1px solid rgba(255,255,255,0.25); text-align: center;">${v.label}</a></td>`
-                          )
-                          .join("")}
-                        ${row.length < 3 ? `<td width="33%"></td>`.repeat(3 - row.length) : ""}
-                      </tr>`
-    )
-    .join("");
-  const introHtml = content.personalIntro
-    .split("\n\n")
-    .map((p) => `<p style="margin: 0 0 16px 0; line-height: 1.7;">${p}</p>`)
-    .join("");
+  const [opening, ...restOfIntro] = content.personalIntro
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean)
+    .map((p) => `<p style="margin: 0 0 16px 0; line-height: 1.7;">${p}</p>`);
 
   const tipsHtml = content.quickTips
     .map(
@@ -94,7 +79,10 @@ export function buildNewsletterHtml(
   // because it fired every single week, `errors` was never empty, the heartbeat
   // was permanently `partial`, and a genuinely fatal error had nowhere louder to
   // go. Numbering the rows fixes the attribution AND restores the signal.
-  const digestHtml = content.weeklyDigest
+  const digest = content.weeklyDigest
+    .filter((post) => post.slug !== content.featuredArticle.slug)
+    .slice(0, DIGEST_LIMIT);
+  const digestHtml = digest
     .map(
       (post, i) => `
         <tr>
@@ -127,9 +115,10 @@ export function buildNewsletterHtml(
   <style>
     @media only screen and (max-width: 620px) {
       .container { width: 100% !important; padding: 12px !important; }
-      .content { padding: 20px !important; }
+      .content { padding: 20px 8px 8px !important; }
       .header { padding: 24px 20px !important; }
       .featured-img { height: 180px !important; }
+      .cta { padding-left: 8px !important; padding-right: 8px !important; }
     }
   </style>
 </head>
@@ -157,29 +146,50 @@ export function buildNewsletterHtml(
             </td>
           </tr>
 
-          <!-- Personal Intro -->
+          <!-- Opening paragraph -->
           <tr>
-            <td class="content" style="padding: 32px 32px 20px;">
-              ${introHtml}
+            <td class="content" style="padding: 32px 32px 8px;">
+              ${opening ?? ""}
             </td>
           </tr>
 
-          <!-- Store CTA 1 of 3: above the fold -->
+          <!-- CTA 1 of 2: leads -->
           <tr>
-            <td style="padding: 0 32px 28px;">
+            <td class="cta" style="padding: 0 32px 24px;">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border: 1px solid #a7f3d0; background-color: #ecfdf5; border-radius: 8px;">
                 <tr>
-                  <td style="padding: 16px 20px;">
-                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
-                      <tr>
-                        <td style="color: #065f46; font-size: 14px; line-height: 1.5; padding-right: 12px;">
-                          <strong style="color: #064e3b;">Need leads this week?</strong> Browse current aged inventory and pricing.
-                        </td>
-                        <td width="130" style="text-align: right;">
-                          <a href="${heroStoreUrl}" style="display: inline-block; background-color: #059669; color: #ffffff; padding: 10px 18px; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 14px; white-space: nowrap;">Shop Leads &rarr;</a>
-                        </td>
-                      </tr>
-                    </table>
+                  <td style="padding: 18px 20px;">
+                    <p style="margin: 0 0 12px 0; color: #065f46; font-size: 15px; line-height: 1.5;"><strong style="color: #064e3b;">Need leads this week?</strong> Browse current aged inventory and pricing.</p>
+                    <a href="${catalogueUrl(weekLabel, "hero")}" style="display: inline-block; background-color: #059669; color: #ffffff; padding: 11px 22px; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 15px; white-space: nowrap;">Shop Leads &rarr;</a>
+                    <p style="margin: 14px 0 0 0; color: #065f46; font-size: 14px; line-height: 2;">Or go straight to: ${verticalLinksHtml}</p>
+                    <p style="margin: 8px 0 0 0; color: #4b7a69; font-size: 12px; line-height: 1.5;">Affiliate links. We may earn a commission at no cost to you.</p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          ${
+            restOfIntro.length > 0
+              ? `
+          <!-- Rest of the intro -->
+          <tr>
+            <td class="cta" style="padding: 0 32px 8px;">
+              ${restOfIntro.join("")}
+            </td>
+          </tr>`
+              : ""
+          }
+
+          <!-- CTA 2 of 2: this issue's book -->
+          <tr>
+            <td class="cta" style="padding: 0 32px 32px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border: 1px solid #e5e7eb; background-color: #f9fafb; border-radius: 8px;">
+                <tr>
+                  <td valign="top" width="96" style="padding: 18px 0 18px 18px; width: 96px;"><a href="${coverHref(bookHref)}"><img src="${book.coverUrl}" width="96" height="153" alt="${book.coverAlt}" style="display: block; width: 96px; height: 153px; border: 0; border-radius: 4px;"></a></td>
+                  <td valign="middle" style="padding: 18px;">
+                    <p style="margin: 0 0 6px 0; color: #111827; font-size: 17px; font-weight: 700; line-height: 1.35;">${book.hook}</p>
+                    <p style="margin: 0 0 14px 0; color: #374151; font-size: 15px; line-height: 1.55;">${book.blurb}</p>
+                    <a href="${bookHref}" style="display: inline-block; background-color: #1e40af; color: #ffffff; padding: 10px 16px; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 14px; white-space: nowrap;">Get it on Amazon &rarr;</a>
                   </td>
                 </tr>
               </table>
@@ -236,7 +246,7 @@ export function buildNewsletterHtml(
 
           <!-- This Week on the Blog -->
           ${
-            content.weeklyDigest.length > 0
+            digest.length > 0
               ? `
           <tr>
             <td style="padding: 0 32px 32px;">
@@ -255,40 +265,6 @@ export function buildNewsletterHtml(
           </tr>`
               : ""
           }
-
-          <!-- Store CTA 2 of 3: vertical self-select strip -->
-          <tr>
-            <td style="padding: 0 32px 32px;">
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background: linear-gradient(135deg, #0f1e33 0%, #1e3a5f 60%, #2463c9 100%); border-radius: 10px; overflow: hidden;">
-                <tr>
-                  <td style="padding: 24px 24px 20px 24px;">
-                    <p style="margin: 0 0 4px 0; color: #93c5fd; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px;">Buy Aged Leads</p>
-                    <p style="margin: 0 0 8px 0; color: #ffffff; font-size: 19px; font-weight: 700;">Pick your vertical</p>
-                    <p style="margin: 0 0 16px 0; color: rgba(255,255,255,0.85); font-size: 14px; line-height: 1.55;">Straight to current inventory and live pricing &mdash; no digging.</p>
-                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
-                      ${verticalStripHtml}
-                    </table>
-                    <p style="margin: 12px 0 0 0;"><a href="${catalogueUrl(weekLabel, "vertical-all")}" style="color: #bfdbfe; font-size: 13px; text-decoration: underline;">See all lead types &rarr;</a></p>
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
-
-          <!-- Store CTA 3 of 3: closing -->
-          <tr>
-            <td style="padding: 0 32px 32px;">
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background: linear-gradient(135deg, #059669 0%, #10b981 100%); border-radius: 10px;">
-                <tr>
-                  <td style="padding: 28px 24px; text-align: center;">
-                    <h2 style="margin: 0 0 8px 0; color: #ffffff; font-size: 20px; font-weight: 700;">Ready to Fill Your Pipeline?</h2>
-                    <p style="margin: 0 0 18px 0; color: rgba(255,255,255,0.9); font-size: 15px;">Aged leads across insurance, mortgage, home services and solar</p>
-                    <a href="${footerStoreUrl}" style="display: inline-block; background-color: #ffffff; color: #059669; padding: 12px 32px; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 15px;">${content.ctaText}</a>
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
 
           <!-- Closing -->
           <tr>

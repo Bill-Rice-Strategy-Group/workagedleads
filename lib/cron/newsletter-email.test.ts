@@ -101,3 +101,42 @@ describe("newsletter site-link tagging", () => {
     assert.ok(html.includes(SENDER_POSTAL_ADDRESS), "postal address missing from the newsletter footer");
   });
 });
+
+describe("newsletter CTA order (Bill, 2026-12-28)", () => {
+  const full: NewsletterContent = {
+    ...content,
+    personalIntro: "Para one.\n\nPara two.\n\nPara three.",
+    weeklyDigest: [
+      { title: "Featured again", slug: content.featuredArticle.slug, oneLiner: "Dup." },
+      ...["a", "b", "c", "d"].map((x) => ({ title: `Post ${x}`, slug: `post-${x}`, oneLiner: x })),
+    ],
+  };
+  const html = buildNewsletterHtml(full, SITE, "2026-12-28");
+
+  test("paragraph, leads, two paragraphs, book, then the article", () => {
+    const order = ["Para one.", "Shop Leads", "Para two.", "Para three.", "Get it on Amazon", "Featured This Week"];
+    const at = order.map((s) => html.indexOf(s));
+    assert.ok(at.every((i) => i > 0), at.join(","));
+    assert.deepEqual(at, [...at].sort((a, b) => a - b));
+  });
+
+  test("no store link and no book below the featured article", () => {
+    const rest = html.slice(html.indexOf("Featured This Week"));
+    assert.doesNotMatch(rest, /agedleadstore\.com|Get it on Amazon/i);
+  });
+
+  test("the affiliate disclosure sits with the store links", () => {
+    const disclosure = html.indexOf("may earn a commission");
+    assert.ok(disclosure > html.indexOf("Shop Leads") && disclosure < html.indexOf("Para two."));
+  });
+
+  test("three blog links, never the featured article twice", () => {
+    const digest = links(html).filter((u) => (u.searchParams.get("utm_content") ?? "").includes("-digest-"));
+    assert.deepEqual(digest.map((u) => u.pathname), ["/blog/post-a", "/blog/post-b", "/blog/post-c"]);
+  });
+
+  test("a one-paragraph intro still carries both CTAs", () => {
+    const short = buildNewsletterHtml({ ...full, personalIntro: "Only one." }, SITE, WEEK);
+    assert.ok(short.includes("Shop Leads") && short.includes("Get it on Amazon"));
+  });
+});
