@@ -6,12 +6,12 @@
  * the list. `sendDate` is the TUESDAY — that is the value the cron matches on.
  *
  * Newsletter structure:
- *   - Personal intro from Bill Rice
+ *   - Personal intro from Bill Rice, with the leads box after paragraph 1 and
+ *     this issue's book after paragraph 3 (lib/newsletter/book-rotation.ts)
  *   - Featured article spotlight
  *   - 2-3 exclusive quick tips (not published on the blog)
  *   - This week on the blog
  *   - Industry data point or trend
- *   - Store CTAs (hero, vertical self-select strip, footer)
  *
  * ── WHY THIS FILE WAS REBUILT (2026-09-02) ──
  *
@@ -82,6 +82,19 @@ export const NEWSLETTER_THEMES = [
   "ROI Breakdown",
   "Seasonal Strategy",
 ] as const;
+
+/**
+ * Names the article an issue features, for a post older than the ten most
+ * recent ones the drafting prompt lists. The model never sees that post's
+ * excerpt, so `about` is the only description it has: write it from the
+ * article itself.
+ */
+function feature(title: string, slug: string, about: string): string {
+  return (
+    `FEATURE the article "${title}" (slug ${slug}). It isn't in the post list; what it covers: ${about} ` +
+    `Describe only that. It is an older post, so never call it new, and don't quote any rate, price or dollar figure from it.`
+  );
+}
 
 export const NEWSLETTER_CALENDAR: NewsletterPlan[] = [
   {
@@ -301,6 +314,214 @@ export const NEWSLETTER_CALENDAR: NewsletterPlan[] = [
       "How to end a call so the follow-up is expected rather than intrusive",
     ],
     specialHook: "Moved here from 2026-11-17 on 2026-11-12 to make room for the reader-letter issue.",
+    status: "planned",
+  },
+
+  // ── Q1 2027 (drafted 2026-12-28 for Bill's review) ──
+  // Each issue features a different article. The fall issues featured the same
+  // "How to Work Aged Leads" guide ten times.
+  {
+    week: 19,
+    sendDate: "2027-01-12",
+    theme: "The Aged Lead Mindset",
+    exclusiveTipTopics: [
+      "'Not yet' isn't 'no': sort every reply into now, later or never",
+      "The once-a-month email that's useful to a 'later' lead and isn't a pitch",
+      "What to say when you call back three months on, without pretending the first call never happened",
+    ],
+    specialHook:
+      feature(
+        "How to Re-Engage Aged Leads After 90 Days: The Second Chance Playbook",
+        "re-engage-aged-leads-after-90-days",
+        "fresh-start scripts for leads you already worked, seasonal reasons to call back, CRM stages for recycled leads, and when to retire a lead for good.",
+      ),
+    status: "planned",
+  },
+  {
+    week: 20,
+    sendDate: "2027-01-19",
+    theme: "Tech & Tools",
+    exclusiveTipTopics: [
+      "Five jobs to hand an AI assistant: sorting the list, first emails, call briefs, after-call notes, follow-up drafts",
+      "The jobs to keep: the live conversation, the final read before anything sends, and every fact about a product",
+      "A 15-minute morning routine that ends with a short list of people to call",
+    ],
+    specialHook:
+      feature(
+        "The ChatGPT Prompt Library for Aged Lead Outreach (2026)",
+        "chatgpt-prompts-aged-leads",
+        "copy-and-paste prompts for sorting a list, call openers, re-engagement emails, objection replies and call notes, plus why a specific prompt beats a generic one.",
+      ) + " No AI voice calls, no autodialing and no automated texting, even as an example. Email only, and a person reads every message before it goes out.",
+    status: "planned",
+  },
+  {
+    week: 21,
+    sendDate: "2027-01-26",
+    theme: "The Numbers Game",
+    exclusiveTipTopics: [
+      "Read January in five numbers: leads worked, conversations, appointments, sales, and cost per sale",
+      "Which number to fix first when the month was slow, working backward from sales",
+      "Leads bought against leads actually worked: the gap that hides in most lead budgets",
+    ],
+    specialHook:
+      feature(
+        "The Weekly Numbers Review: How to Track and Improve Your Aged Lead Performance",
+        "weekly-numbers-review-track-improve-aged-lead-performance",
+        "the seven numbers to track, how to run a short weekly review, and the warning signs that say change something.",
+      ) + " Use a worked example, clearly labelled as an example.",
+    status: "planned",
+  },
+  {
+    week: 22,
+    sendDate: "2027-02-02",
+    theme: "Scripts That Close",
+    exclusiveTipTopics: [
+      "The first email to an aged lead: who you are, what they asked about, one easy question",
+      "Subject lines that sound like a person wrote them, with three to copy",
+      "The polite last email that closes the file",
+    ],
+    specialHook:
+      feature(
+        "Email Outreach for Aged Leads: 5 Templates That Get Replies",
+        "email-outreach-aged-leads-templates",
+        "five email templates, from a soft reintroduction to a final note, plus subject lines and timing.",
+      ) + " Give full example wording readers can copy. No false urgency and no invented client stories in the examples.",
+    status: "planned",
+  },
+  {
+    week: 23,
+    sendDate: "2027-02-09",
+    theme: "Channel Deep Dive",
+    exclusiveTipTopics: [
+      "Send a letter before you call: a name they recognize beats an unknown number",
+      "Letter, postcard or handwritten note: which fits which kind of sale",
+      "Mail a small slice first: how to pick the leads worth a stamp",
+    ],
+    specialHook:
+      feature(
+        "The Direct Mail Playbook for Aged Leads: Letters, Postcards & Yellow Letters",
+        "direct-mail-aged-leads-playbook",
+        "handwritten-style letters, postcards and printed letters compared, with copy templates and when to mail.",
+      ) + " Quote no response rates or open rates for mail.",
+    status: "planned",
+  },
+  {
+    week: 24,
+    sendDate: "2027-02-16",
+    theme: "ROI Breakdown",
+    exclusiveTipTopics: [
+      "Pick the lead age that fits how you work, not the one with the best label",
+      "What to check on a small first batch before you order more",
+      "Keep one fixed test: same script, same week, two lead ages, one winner",
+    ],
+    specialHook:
+      feature(
+        "Aged Lead Quality Control: The 12-Point Checklist Before You Buy",
+        "aged-lead-quality-control-checklist",
+        "what to check before buying: data fields, working contact details, lead age and source, duplicates, sample size, and how fast the vendor answers.",
+      ) + " Keep it about what makes a batch worth buying. No legal guidance.",
+    status: "planned",
+  },
+  {
+    week: 25,
+    sendDate: "2027-02-23",
+    theme: "The Aged Lead Mindset",
+    exclusiveTipTopics: [
+      "Ask for the referral when the client is happiest, right after the sale is settled",
+      "A specific question ('who else at work just bought a house?') gets names; 'know anyone?' doesn't",
+      "Two weeks later: the thank-you note that asks again without asking twice",
+    ],
+    specialHook:
+      feature(
+        "Building a Referral Engine from Aged Lead Clients: How One Sale Becomes Five",
+        "referral-engine-from-aged-lead-clients",
+        "when to ask for a referral, three ways to word it, and how to track who sent whom.",
+      ) + " Do not suggest cash or gifts for referrals: rules differ by license and state.",
+    status: "planned",
+  },
+  {
+    week: 26,
+    sendDate: "2027-03-02",
+    theme: "Scripts That Close",
+    exclusiveTipTopics: [
+      "They replied. Now what? The answer that turns a reply into a time on the calendar",
+      "Offer two times instead of asking when they're free",
+      "The day-before message that cuts no-shows",
+    ],
+    specialHook:
+      feature(
+        "Appointment Setting Scripts: Internet Lead to Booked Meeting in One Call",
+        "appointment-setting-scripts-internet-lead-booked-meeting-one-call",
+        "openers, how to move from the conversation to the appointment, common objections, and confirming the meeting.",
+      ) + " The reader reached this person by email first, so write for a warm reply, not a cold call.",
+    status: "planned",
+  },
+  {
+    week: 27,
+    sendDate: "2027-03-09",
+    theme: "Seasonal Strategy",
+    exclusiveTipTopics: [
+      "Spring brings back shelved projects: which fall and winter leads to reopen first",
+      "The seasonal opener: 'Last fall you were looking at a new roof. Did you get that done?'",
+      "Clocks change Sunday, March 14: check your evening call window in every time zone you dial",
+    ],
+    specialHook:
+      feature(
+        "Aged Home Improvement Leads: Roofing, Windows, HVAC & Bathroom Remodel",
+        "aged-home-improvement-leads-playbook",
+        "how to follow up on roofing, HVAC, window and remodeling leads, what each kind of homeowner cares about, and how one project leads to the next.",
+      ) + " Lead with home improvement, solar and mortgage, then give insurance readers one way to use the same idea. Daylight saving time starts March 14, 2027. No statistics about spring home sales.",
+    status: "planned",
+  },
+  {
+    week: 28,
+    sendDate: "2027-03-16",
+    theme: "The Numbers Game",
+    exclusiveTipTopics: [
+      "Change one thing at a time: script, subject line or call time, never two",
+      "Split the batch at random, not by the leads you like",
+      "Decide what counts as a win before you start, and write it down",
+    ],
+    specialHook:
+      feature(
+        "A/B Testing Your Aged Lead Operation: Scripts, Cadences & Channels",
+        "ab-testing-aged-lead-operation-scripts-cadences-channels",
+        "what to test first, keeping a control group, why small samples mislead, and rolling out a winner.",
+      ) + " This is about testing scripts and outreach; the 2026-10-20 issue covered testing a lead source, so don't repeat it. Say plainly that a small batch gives a hint, not proof.",
+    status: "planned",
+  },
+  {
+    week: 29,
+    sendDate: "2027-03-23",
+    theme: "Scaling Up",
+    exclusiveTipTopics: [
+      "The sign you need help: good leads going untouched for a week",
+      "Hand off the list work before you hand off the calls",
+      "Write down how you work one lead, start to finish, before anyone else touches your list",
+    ],
+    specialHook:
+      feature(
+        "Scaling Your Aged Lead Operation: From Solo Agent to Team",
+        "scaling-aged-lead-operation-solo-agent-to-team",
+        "when to scale, the first hire, how to share out leads, and common mistakes such as growing too early.",
+      ) + " Most readers work alone: make every tip useful to someone who may never hire.",
+    status: "planned",
+  },
+  {
+    week: 30,
+    sendDate: "2027-03-30",
+    theme: "ROI Breakdown",
+    exclusiveTipTopics: [
+      "Close the quarter: what each lead source cost you per sale",
+      "Keep, cut or test: one decision for every source",
+      "Set the Q2 restock from what you worked in Q1, not from what you bought",
+    ],
+    specialHook:
+      feature(
+        "Lead Source ROI Tracking: Know Which Sources Make You Money",
+        "lead-source-roi-tracking-system",
+        "hidden costs beyond the lead price, the CRM fields that make tracking possible, comparing vendors fairly, and when to drop a source.",
+      ) + " Last issue of Q1 2027. Point readers at the free calculators on the site.",
     status: "planned",
   },
 ];

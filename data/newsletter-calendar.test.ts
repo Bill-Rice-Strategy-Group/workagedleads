@@ -157,3 +157,14 @@ describe("forward coverage — the tripwire for a silently expiring calendar", (
     );
   });
 });
+
+describe("Q1 2027 issues", () => {
+  const q1 = NEWSLETTER_CALENDAR.filter((p) => p.sendDate >= "2027-01-12");
+
+  test("each one features a different article", () => {
+    // The fall 2026 issues featured the same guide ten times.
+    const slugs = q1.map((p) => p.specialHook?.match(/\(slug ([a-z0-9-]+)\)/)?.[1]);
+    assert.ok(slugs.every(Boolean), "an issue has no featured article");
+    assert.equal(new Set(slugs).size, slugs.length, slugs.join(", "));
+  });
+});
