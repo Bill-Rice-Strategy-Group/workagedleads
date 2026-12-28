@@ -92,7 +92,6 @@ describe("assertNewsletterShape", () => {
     industryInsight: { headline: "H", body: "B" },
     weeklyDigest: [{ title: "D", slug: "d", oneLiner: "O" }],
     closingNote: "Bye.",
-    ctaText: "Browse leads",
   });
 
   test("a complete issue passes", () => {

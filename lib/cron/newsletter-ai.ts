@@ -42,7 +42,6 @@ export interface NewsletterContent {
     oneLiner: string;
   }[];
   closingNote: string;
-  ctaText: string;
 }
 
 const NEWSLETTER_SYSTEM = `You are writing the Work Aged Leads weekly newsletter on behalf of Bill Rice, a 25+ year veteran of the aged lead industry. Write with authority, warmth, and specificity.
@@ -74,7 +73,8 @@ CRITICAL RULES — DO NOT VIOLATE:
 - NEVER fabricate specific experiences (e.g., "I was reviewing call recordings with an agent last week"). You do not know what Bill did this week.
 - **Bill is NOT currently an active lead buyer.** Never write that he buys aged leads, restocks, orders, or "where I buy". Confirmed by Bill 2026-09-02 after a hand-written send made exactly this claim. His authority comes from 25+ years building and running lead programs and from working millions of leads — not from being a current customer. Recommend on the merits of the source, never on a purchase he is not making.
 - **NEVER leak strategy or internal reasoning into the copy.** The reader must never be shown the machinery behind the email. No describing what the email is for or how it is structured ("one email, one job", "this email has a single goal", "we're keeping this short so you'll read it"), no narrating send cadence ("back to the usual Tuesday next week"), no naming the response you want ("we want your click"), no A/B or testing language, no meta-commentary about the newsletter itself. Bill's reaction to a version that did this: *"stop leaking strategy and internal thoughts in our sales and marketing copy... You basically told the reader — I'm sending you an email to get your click. Ugh! Yuck!"* Write only the substance the reader came for. The strategy is what makes the copy good; it is never part of the copy.
-- Affiliate disclosure is REQUIRED but must be brief and matter-of-fact — one short clause near the link ("affiliate link — we may earn a commission at no cost to you"). Do not devote a paragraph to it, do not over-explain the arrangement, and do not make it the emotional centre of the email. Disclose and move on.
+- The template already carries the store links, the book and the affiliate disclosure. Do not write a store pitch, a book pitch or a disclosure into any field. If a Special Hook makes you name the store anyway, that mention needs its own disclosure.
+- Affiliate disclosure is REQUIRED next to any store mention you do write, but must be brief and matter-of-fact — one short clause near the link ("affiliate link — we may earn a commission at no cost to you"). Do not devote a paragraph to it, do not over-explain the arrangement, and do not make it the emotional centre of the email. Disclose and move on.
 - NEVER invent statistics or data and present them as factual (e.g., "conversion rates up 15-20% vs Q4"). If you cite data, it must be from a real, citable source.
 - Illustrative examples and scenarios ARE allowed, but must be clearly framed as hypothetical (e.g., "Say you're an agent who just bought 200 leads..." or "Here's a common scenario...")
 - For the Industry Insight section, reference real industry trends, published reports, or regulatory changes — not invented observations. If you cannot cite a source, frame the insight as a general principle or strategic observation rather than a data claim.
@@ -146,7 +146,7 @@ export function assertNewsletterShape(c: unknown): asserts c is NewsletterConten
   if (!o || typeof o !== "object") throw new Error("Generated issue is not an object");
 
   const missing: string[] = [];
-  for (const k of ["subject", "previewText", "personalIntro", "closingNote", "ctaText"]) {
+  for (const k of ["subject", "previewText", "personalIntro", "closingNote"]) {
     if (typeof o[k] !== "string" || !(o[k] as string).trim()) missing.push(k);
   }
 
@@ -196,7 +196,7 @@ async function generateOnce(
     ? `
 ## Newsletter Calendar Plan for This Week
 - Theme: ${plan.theme}
-${plan.focusVertical ? `- Focus Vertical: ${plan.focusVertical}` : "- No focus vertical: this issue is TOPIC-themed. Write for every vertical at once. The store CTA strip lets each reader self-select their own market, so do not pick one for them."}
+${plan.focusVertical ? `- Focus Vertical: ${plan.focusVertical}` : "- No focus vertical: this issue is TOPIC-themed. Write for every vertical at once. The lead-type links near the top let each reader self-select their own market, so do not pick one for them."}
 - Planned Exclusive Tip Topics: ${plan.exclusiveTipTopics.join("; ")}
 ${plan.specialHook ? `- Special Hook (treat as an instruction, not a suggestion): ${plan.specialHook}` : ""}
 
@@ -221,13 +221,12 @@ ${weekLabel}
 ## Requirements
 1. Subject line: compelling, specific, under 60 characters — avoid spam triggers
 2. Preview text: the snippet shown in inbox previews, under 90 characters
-3. Personal intro: 2-3 short paragraphs from Bill, referencing the theme and setting up the newsletter. Be specific about what happened this week or what readers should focus on.
+3. Personal intro: exactly 3 short paragraphs, referencing the theme and setting up the newsletter. The template puts the lead store box after paragraph 1 and a book after paragraph 3, so paragraph 1 must stand on its own. Be specific about what happened this week or what readers should focus on.
 4. Featured article: pick the BEST blog post from this week's content. Write a 2-3 sentence spotlight that makes readers want to click.
 5. Quick tips: 3 exclusive, actionable tips NOT published on the blog. Each should be self-contained and immediately useful. Include specific numbers, scripts, or frameworks.
 6. Industry insight: a timely data point, trend, or observation about the aged lead market
 7. Weekly digest: one-line summaries for each blog post published this week
-8. Closing note: 1-2 sentence personal sign-off
-9. CTA: text for the main call-to-action button (drives to AgedLeadStore.com)
+8. Closing note: 1-2 sentence personal sign-off. No store pitch, no store link and no affiliate disclosure here
 
 Respond with ONLY valid JSON (no markdown fences, no commentary):
 {
@@ -251,8 +250,7 @@ Respond with ONLY valid JSON (no markdown fences, no commentary):
   "weeklyDigest": [
     { "title": "Post Title", "slug": "post-slug", "oneLiner": "Brief summary" }
   ],
-  "closingNote": "Personal sign-off",
-  "ctaText": "Button text"
+  "closingNote": "Personal sign-off"
 }`;
 
   const response = await client.messages.create({
