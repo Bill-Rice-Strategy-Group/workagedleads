@@ -31,7 +31,7 @@ const H = 153;
  * a text click.
  */
 export function coverHref(href: string): string {
-  return href.replace(/(utm_content=[^&]+)/, "$1-cover");
+  return href.replace(/(utm_content=[^&#]+)/, "$1-cover");
 }
 
 export function bookCoverBlockHtml(b: BookCoverBlock, fontSize = 16): string {

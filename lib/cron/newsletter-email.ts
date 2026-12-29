@@ -34,7 +34,9 @@ function siteLink(
     utm_campaign: "weekly-newsletter",
     utm_content: `${weekLabel}-${placement}`,
   });
-  return `${siteUrl}${path}?${params.toString()}`;
+  // A book can live on another of our sites, and the query must precede any #.
+  const [base, fragment] = (/^https:/.test(path) ? path : `${siteUrl}${path}`).split("#");
+  return `${base}?${params.toString()}${fragment ? `#${fragment}` : ""}`;
 }
 
 export function buildNewsletterHtml(
