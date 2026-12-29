@@ -6,7 +6,7 @@ import { JsonLd, breadcrumbJsonLd } from "@/components/json-ld";
 import { TrackedOutboundLink } from "@/components/tracked-outbound-link";
 import { GuideAnchorForward } from "@/components/book/guide-anchor-forward";
 import { BOOK_SECTIONS } from "@/data/book-guide";
-import { BOOK, NOBODY_ANSWERS, nobodyAnswersBuyUrl } from "@/lib/book";
+import { BOOK, NOBODY_ANSWERS, NOBODY_READS, nobodyAnswersBuyUrl, nobodyReadsBuyUrl } from "@/lib/book";
 import { SITE_URL } from "@/lib/site-url";
 
 /*
@@ -26,9 +26,9 @@ import { SITE_URL } from "@/lib/site-url";
 const url = `${SITE_URL}/book`;
 
 export const metadata: Metadata = {
-  title: "Books by Bill Rice: Nobody Answers and Sales Team of One",
+  title: "Books by Bill Rice: Nobody Answers, Sales Team of One and Nobody Reads",
   description:
-    "Bill Rice's books. Reading Nobody Answers? The free back-office guide it points to is here. Plus Sales Team of One, on staying irreplaceable when AI comes for the sales team.",
+    "Bill Rice's books. Reading Nobody Answers? The free back-office guide it points to is here. Plus Sales Team of One, on staying irreplaceable when AI comes for the sales team, and Nobody Reads, for fintech founders.",
   alternates: { canonical: url },
 };
 
@@ -48,8 +48,8 @@ export default function BooksHubPage() {
         Books by Bill Rice
       </h1>
       <p className="mb-10 text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">
-        Two books, both about doing the human part of selling well while the machines do the
-        rest.
+        Three stories from the Team of One series, about doing the human part of the work well
+        while the machines do the rest.
       </p>
 
       <div className="grid gap-6 md:grid-cols-2">
@@ -146,6 +146,50 @@ export default function BooksHubPage() {
             >
               About the book
             </Link>
+          </div>
+        </section>
+
+        <section className="flex flex-col rounded-2xl border border-zinc-200 p-6 md:col-span-2 dark:border-zinc-800">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-400">
+            New · {NOBODY_READS.kicker}
+          </p>
+          <div className="flex gap-4">
+            <Image
+              src={NOBODY_READS.coverPath}
+              alt={NOBODY_READS.coverAlt}
+              width={96}
+              height={154}
+              className="h-auto w-24 shrink-0 self-start rounded shadow"
+            />
+            <div>
+              <h2 className="text-2xl font-bold text-zinc-900 dark:text-white">
+                <em>{NOBODY_READS.title}</em>
+              </h2>
+              <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{NOBODY_READS.subtitle}</p>
+              <p className="mt-4 leading-relaxed text-zinc-700 dark:text-zinc-300">
+                Claire Vandermeer runs a sixteen-person fintech company with a blog full of posts and
+                no customers from any of them. She has ninety days to win the credit union that could
+                make her company.
+              </p>
+              <div className="mt-6 flex flex-wrap items-center gap-4">
+                <TrackedOutboundLink
+                  href={nobodyReadsBuyUrl()}
+                  ctaId="nobody-reads-amazon-hub"
+                  ctaLocation="book-hub"
+                  className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800"
+                >
+                  Get it on Amazon
+                </TrackedOutboundLink>
+                <TrackedOutboundLink
+                  href={NOBODY_READS.aboutUrl}
+                  ctaId="nobody-reads-about-hub"
+                  ctaLocation="book-hub"
+                  className="text-sm font-semibold text-blue-700 underline dark:text-blue-400"
+                >
+                  About the book
+                </TrackedOutboundLink>
+              </div>
+            </div>
           </div>
         </section>
       </div>
