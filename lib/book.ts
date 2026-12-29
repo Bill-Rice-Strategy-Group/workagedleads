@@ -70,9 +70,14 @@ export const NOBODY_READS = {
   subtitle:
     "A Story About Content Strategy, AI, and the Executives Who Become the Center of Their Market",
   kicker: "For founders of lean fintech companies",
-  /** Its home page until (and after) Amazon lists it. */
+  /** Its home page. */
   aboutUrl: "https://billricestrategy.com/books#nobody-reads",
-  /** Paperback product page. Null until Amazon lists it; never guess the ASIN. */
+  /** Kindle edition, on sale 2026-12-29. */
+  amazonUrl: "https://www.amazon.com/dp/B0HY9LBD4B",
+  /**
+   * Paperback product page. Null until Amazon can sell it: the listing is
+   * B0HY9PF63J, but it had no buy button on 2026-12-29.
+   */
   paperbackUrl: null as string | null,
   coverPath: "/images/book/nobody-reads-cover.jpg",
   coverAlt: "Cover of Nobody Reads by Bill Rice",
@@ -81,6 +86,11 @@ export const NOBODY_READS = {
 /** Where the main "Get it on Amazon" button goes: paperback when listed, else Kindle. */
 export function nobodyAnswersBuyUrl(): string {
   return NOBODY_ANSWERS.paperbackUrl ?? NOBODY_ANSWERS.amazonUrl;
+}
+
+/** Nobody Reads' buy link: paperback when it can be bought, else Kindle. */
+export function nobodyReadsBuyUrl(): string {
+  return NOBODY_READS.paperbackUrl ?? NOBODY_READS.amazonUrl;
 }
 
 /** Sales Team of One's main buy link: the paperback (Bill, 2026-12-09). */

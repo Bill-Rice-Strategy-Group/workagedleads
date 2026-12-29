@@ -6,7 +6,7 @@ import { JsonLd, breadcrumbJsonLd } from "@/components/json-ld";
 import { TrackedOutboundLink } from "@/components/tracked-outbound-link";
 import { GuideAnchorForward } from "@/components/book/guide-anchor-forward";
 import { BOOK_SECTIONS } from "@/data/book-guide";
-import { BOOK, NOBODY_ANSWERS, NOBODY_READS, nobodyAnswersBuyUrl } from "@/lib/book";
+import { BOOK, NOBODY_ANSWERS, NOBODY_READS, nobodyAnswersBuyUrl, nobodyReadsBuyUrl } from "@/lib/book";
 import { SITE_URL } from "@/lib/site-url";
 
 /*
@@ -172,16 +172,14 @@ export default function BooksHubPage() {
                 make her company.
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-4">
-                {NOBODY_READS.paperbackUrl && (
-                  <TrackedOutboundLink
-                    href={NOBODY_READS.paperbackUrl}
-                    ctaId="nobody-reads-amazon-hub"
-                    ctaLocation="book-hub"
-                    className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800"
-                  >
-                    Get it on Amazon
-                  </TrackedOutboundLink>
-                )}
+                <TrackedOutboundLink
+                  href={nobodyReadsBuyUrl()}
+                  ctaId="nobody-reads-amazon-hub"
+                  ctaLocation="book-hub"
+                  className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800"
+                >
+                  Get it on Amazon
+                </TrackedOutboundLink>
                 <TrackedOutboundLink
                   href={NOBODY_READS.aboutUrl}
                   ctaId="nobody-reads-about-hub"
