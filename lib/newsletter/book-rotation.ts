@@ -38,7 +38,7 @@ export interface BookFeature {
  * shows it. Until then its slot runs the stand-in, so no email sends a reader
  * to a book they can't buy.
  */
-export const NOBODY_READS_ON_SALE = false;
+export const NOBODY_READS_ON_SALE = true;
 
 const NA = { title: NOBODY_ANSWERS.title, coverUrl: NOBODY_ANSWERS.coverCdnUrl, coverAlt: NOBODY_ANSWERS.coverAlt, path: "/book" };
 const STO = { title: BOOK.title, coverUrl: BOOK.coverCdnUrl, coverAlt: BOOK.coverAlt, path: "/book/sales-team-of-one" };
