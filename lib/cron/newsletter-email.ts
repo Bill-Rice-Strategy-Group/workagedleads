@@ -5,6 +5,7 @@ import { senderAddressHtml } from "@/lib/sender";
 import { STORE_VERTICALS, storeUrl, catalogueUrl } from "@/lib/newsletter/store-links";
 import { bookForIssue } from "@/lib/newsletter/book-rotation";
 import { coverHref } from "@/lib/newsletter/book-cover-block";
+import { bookForStory, storyCardHtml, type StoryIssue } from "@/lib/newsletter/story-issue";
 
 /** Blog links per issue. Ten buried the closing note and split the clicks. */
 const DIGEST_LIMIT = 3;
@@ -42,7 +43,9 @@ function siteLink(
 export function buildNewsletterHtml(
   content: NewsletterContent,
   siteUrl: string,
-  weekLabel: string
+  weekLabel: string,
+  /** Set on a story issue: its copy replaces the AI intro. */
+  story: StoryIssue | null = null
 ): string {
   // Two CTAs, both near the top, none at the bottom (Bill, 2026-12-28).
   // The box after the intro has always far outsold the vertical strip and the
@@ -54,10 +57,17 @@ export function buildNewsletterHtml(
       `<a href="${storeUrl(weekLabel, `vertical-${v.key}`, v.segment)}" style="color: #047857; font-weight: 600; text-decoration: underline; white-space: nowrap;">${v.label}</a>`,
   ).join(" &nbsp;&middot;&nbsp; ");
 
-  const book = bookForIssue(weekLabel);
+  const book = story ? bookForStory(story) : bookForIssue(weekLabel);
   const bookHref = siteLink(siteUrl, book.path, weekLabel, `book-${book.key}`);
 
-  const [opening, ...restOfIntro] = content.personalIntro
+  const storyHtml = story
+    ? storyCardHtml(
+        story,
+        siteLink(siteUrl, `https://billricestrategy.com/stories/${story.slug}`, weekLabel, `wal-story-${story.slug}`),
+      )
+    : "";
+
+  const [opening, ...restOfIntro] = (story ? story.opening : content.personalIntro)
     .split(/\n\s*\n/)
     .map((p) => p.trim())
     .filter(Boolean)
@@ -181,6 +191,7 @@ export function buildNewsletterHtml(
           </tr>`
               : ""
           }
+${storyHtml}
 
           <!-- CTA 2 of 2: this issue's book -->
           <tr>
