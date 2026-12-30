@@ -105,9 +105,8 @@ export default function BookGuidePage() {
           Setting up your back office, step by step
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">
-          The book&apos;s appendix covers what doesn&apos;t change: the jobs, what to ask for, what
-          to check, and the rules. This page covers what does: which tools, where the settings
-          are, and the exact steps. It&apos;s free, there&apos;s nothing to sign up for, and every
+          Keep the book&apos;s appendix next to you for the jobs and the rules. This page adds
+          the parts that move: which tools, where the settings are, and requests you can copy. It&apos;s free, there&apos;s nothing to sign up for, and every
           section says when it was last checked.
         </p>
         <p className="mt-3 text-sm text-zinc-700 dark:text-zinc-300">
@@ -185,8 +184,8 @@ export default function BookGuidePage() {
           on this page is an affiliate link.
         </p>
         <p className="mb-6 leading-relaxed text-zinc-700 dark:text-zinc-300">
-          What won&apos;t change is the split. Let the machine do the paperwork. You keep the
-          kitchen table.
+          The tools will keep changing. The division of work won&apos;t: the assistant prepares, and
+          you talk to people.
         </p>
         <BookUpdatesSignup />
       </section>
