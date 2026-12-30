@@ -74,11 +74,8 @@ export const NOBODY_READS = {
   aboutUrl: "https://billricestrategy.com/books#nobody-reads",
   /** Kindle edition, on sale 2026-12-29. */
   amazonUrl: "https://www.amazon.com/dp/B0HY9LBD4B",
-  /**
-   * Paperback product page. Null until Amazon can sell it: the listing is
-   * B0HY9PF63J, but it had no buy button on 2026-12-29.
-   */
-  paperbackUrl: null as string | null,
+  /** Paperback product page. Amazon could sell it from 2026-12-30. */
+  paperbackUrl: "https://www.amazon.com/dp/B0HY9PF63J" as string | null,
   coverPath: "/images/book/nobody-reads-cover.jpg",
   coverAlt: "Cover of Nobody Reads by Bill Rice",
 } as const;

@@ -180,6 +180,16 @@ export default function BooksHubPage() {
                 >
                   Get it on Amazon
                 </TrackedOutboundLink>
+                {NOBODY_READS.paperbackUrl && (
+                  <TrackedOutboundLink
+                    href={NOBODY_READS.amazonUrl}
+                    ctaId="nobody-reads-kindle-hub"
+                    ctaLocation="book-hub"
+                    className="text-sm font-semibold text-blue-700 underline dark:text-blue-400"
+                  >
+                    Kindle edition
+                  </TrackedOutboundLink>
+                )}
                 <TrackedOutboundLink
                   href={NOBODY_READS.aboutUrl}
                   ctaId="nobody-reads-about-hub"
