@@ -49,6 +49,7 @@ import {
 } from "../lib/cron/newsletter-ai";
 import { buildNewsletterHtml } from "../lib/cron/newsletter-email";
 import { checkIssueHtml } from "../lib/newsletter/issue-gate";
+import { storyForIssue } from "../lib/newsletter/story-issue";
 
 const ARCHIVE_DIR = join(process.cwd(), "data", "newsletter-archive");
 
@@ -179,7 +180,9 @@ async function main() {
   );
   console.log(`Subject    : ${content.subject}`);
 
-  const html = buildNewsletterHtml(content, siteUrl, weekLabel);
+  const story = storyForIssue(weekLabel);
+  if (story) Object.assign(content, { subject: story.subject, previewText: story.previewText });
+  const html = buildNewsletterHtml(content, siteUrl, weekLabel, story);
   console.log(`HTML       : ${(html.length / 1024).toFixed(1)} KB`);
 
   assertNoLeadPriceClaim(html);

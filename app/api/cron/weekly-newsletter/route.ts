@@ -14,6 +14,7 @@ import { readIssue } from "@/lib/newsletter/archive-github";
 import { recordCronRun } from "@/lib/cron/heartbeat";
 import { REPLY_TO_EMAIL } from "@/lib/resend";
 import { killUrl } from "@/lib/newsletter/kill-token";
+import { storyForIssue, storyNotReady } from "@/lib/newsletter/story-issue";
 
 export const maxDuration = 300;
 export const dynamic = "force-dynamic";
@@ -139,7 +140,8 @@ async function sendPreviewEmail(
   html: string,
   weekLabel: string,
   gate: IssueGate,
-  cal: CalendarStatus
+  cal: CalendarStatus,
+  storyWaiting: string | null
 ): Promise<{ success: boolean; error?: string }> {
   // The calendar line. An expired calendar produced 13 issues on themes the
   // model invented for itself, and the preview email looked exactly the same
@@ -192,7 +194,14 @@ async function sendPreviewEmail(
       <p style="margin: 0; color: #7f1d1d; font-size: 13px;">Partner pricing changes without notice and a broadcast cannot be recalled. Edit the archived HTML to compare cost structure in words, or draft a fresh issue.</p>
     </div>`;
 
-  const previewHtml = `${calendarBanner}${banner}
+  const storyBanner = storyWaiting
+    ? `
+    <div style="background: #fff7ed; border: 2px solid #ea580c; border-radius: 8px; padding: 16px; margin: 0 auto 16px; max-width: 600px; font-family: -apple-system, sans-serif;">
+      <p style="margin: 0; color: #9a3412; font-size: 14px;"><strong>${storyWaiting}</strong> was planned for this issue and isn't approved or has no picture yet, so this is a normal issue.</p>
+    </div>`
+    : "";
+
+  const previewHtml = `${calendarBanner}${storyBanner}${banner}
     ${html}`;
 
   const { error } = await resend.emails.send({
@@ -334,11 +343,19 @@ async function draftThisWeeksIssue(request: Request, startTime: number) {
     );
   }
 
+  // On a story week the story's own approved words open the issue. The AI
+  // draft still supplies the article, the tips and the rest.
+  const story = storyForIssue(weekDates.weekLabel);
+  if (story) {
+    content = { ...content, subject: story.subject, previewText: story.previewText };
+  }
+
   // ── Step 3: Build HTML email ─────────────────────────────────
   const newsletterHtml = buildNewsletterHtml(
     content,
     siteUrl,
-    weekDates.weekLabel
+    weekDates.weekLabel,
+    story
   );
   console.log(
     `[Newsletter] Built HTML email (${(newsletterHtml.length / 1024).toFixed(1)} KB)`
@@ -392,7 +409,8 @@ async function draftThisWeeksIssue(request: Request, startTime: number) {
         newsletterHtml,
         weekDates.weekLabel,
         gate,
-        calStatus
+        calStatus,
+        storyNotReady(weekDates.weekLabel)?.title ?? null
       );
       if (preview.success) {
         console.log(`[Newsletter] Preview sent to ${REVIEW_EMAIL}`);
@@ -435,6 +453,7 @@ async function draftThisWeeksIssue(request: Request, startTime: number) {
     calendarStatus: calStatus.message,
     calendarMatched: calStatus.matched,
     calendarRemaining: calStatus.remaining,
+    ...(story ? { story: story.slug } : {}),
     subject: content.subject,
     previewText: content.previewText,
     // The rendered HTML archived alongside this file is the ONLY thing

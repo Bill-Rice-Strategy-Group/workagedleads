@@ -9,6 +9,7 @@ import { readIssue, readIssueHtml, archivePaths } from "@/lib/newsletter/archive
 import { commitFilesToGitHub } from "@/lib/cron/git-commit";
 import { recordCronRun, type CronStatus } from "@/lib/cron/heartbeat";
 import { issueLabelFor } from "@/lib/newsletter/issue-date";
+import { countContacts, recordListCount } from "@/lib/newsletter/list-count";
 
 /**
  * The Tuesday sender — the second half of the opt-out review window.
@@ -221,6 +222,7 @@ export async function GET(request: Request) {
   });
 
   const sentAt = new Date().toISOString();
+  await recordListCount(countContacts(date, contacts));
 
   // Commit the sent flag. If this fails the mail has ALREADY gone, so it is
   // reported loudly rather than swallowed: an unrecorded send is the one state
