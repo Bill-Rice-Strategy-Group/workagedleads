@@ -232,6 +232,10 @@ export interface BookChange {
 
 export const BOOK_CHANGES: BookChange[] = [
   {
+    date: "2026-12-30",
+    text: "Rewrote the house rules, requests and examples in new words, so this page adds to the book instead of repeating it.",
+  },
+  {
     date: "2026-11-29",
     section: "referral-moments",
     text: "Added: the weekly read for good moments, a note your clients can forward, and the monthly client-list call.",
@@ -365,7 +369,7 @@ export const ASSISTANT_INSTRUCTION_LOCATIONS: AssistantInstructionsLocation[] = 
  */
 export const LONG_LIST_TOPICS: { month: string; topic: string; kind: string }[] = [
   { month: "January", topic: "One folder for the important papers: what to keep in it, and telling one person where it is.", kind: "Papers in one place" },
-  { month: "February", topic: "How to find an old policy you're not sure about: where to look at home, and who to ask.", kind: "Finding an old policy" },
+  { month: "February", topic: "Tracking down a forgotten policy: where to look at home, and who to ask.", kind: "Finding an old policy" },
   { month: "March", topic: "A spring hello. Ask how the winter went, and nothing else.", kind: "Seasonal hello" },
   { month: "April", topic: "Who's named on what: a reminder to check the names on policies and accounts you already have, after a marriage, a divorce or a death.", kind: "Papers in one place" },
   { month: "May", topic: "What happens in the first week after a family member passes: the first calls, in order.", kind: "When someone passes" },

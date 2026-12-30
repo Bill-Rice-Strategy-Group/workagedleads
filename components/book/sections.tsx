@@ -15,9 +15,11 @@ import {
 /*
  * Content for each `ready` section of /book/nobody-answers, keyed by section id.
  *
- * Text in a CopyBlock that the appendix also prints is copied from it word for
- * word (chapters/14-appendix-back-office-setup.md in the aged-lead-book repo).
- * Change it here only if the book changes.
+ * Write everything here in new words. The Kindle edition is in KDP Select, which
+ * bars any digital copy of the book's text outside Amazon, this site included
+ * (https://kdp.amazon.com/en_US/select). Same jobs and same names as the book, so
+ * a reader can match a section to its step, but never paste its sentences, its
+ * scenes or its sample messages. The one exception is the short never list.
  */
 
 const P = ({ children }: { children: ReactNode }) => (
@@ -45,40 +47,39 @@ const NoTech = ({ children }: { children: ReactNode }) => (
   </P>
 );
 
-const HOUSE_RULES = `I'm [your name], an independent life insurance agent in [your town]. I help families with final expense and life coverage. I work aged leads: people who asked for information weeks or months ago.
+const HOUSE_RULES = `You work for [your name], a licensed life insurance agent based in [your town]. My clients are families looking at final expense and life coverage. Most of the names I give you filled out a form a while ago and never got a proper answer.
 
-When you write for me, write the way I talk: short sentences, plain words, warm and direct. No sales language, no exclamation points, no pressure. Use the person's first name.
+Style: write like a neighbor, not an ad. Keep it brief and friendly, use first names, and skip the hype and the exclamation points.
 
-You draft. I read and send. Never send anything yourself. Never write as if I've already spoken to someone when I haven't, and never promise anything I didn't promise.
+Your job is drafts. Mine is reading them and pressing send, so nothing goes out from you directly. If I haven't talked to someone yet, the draft shouldn't sound as though I have. Only include a commitment if I made it.
 
-Never suggest texting someone unless my list shows they gave me permission. Never suggest robocalls, AI voices or mass messages.
+Texting is off the table for anyone whose row doesn't show a yes. So are automated calls, computer voices and bulk messages.
 
-If you're not sure about a name, a date or a fact, say so instead of guessing.
+Unsure of a name, a date or a detail? Ask me. Don't fill the gap.
 
-When I correct you, treat the correction as a rule from then on.`;
+Once I've fixed something, keep doing it the fixed way.`;
 
 const STEP1_COLUMNS: [string, string][] = [
-  ["Name", "First and last"],
+  ["Name", "Full name, spelled the way they wrote it"],
   ["Email", ""],
   ["Phone", ""],
-  ["Town", "And roughly how far from you, so you know whether to offer video"],
-  ["Date they asked", "The date on the lead form"],
-  ["What they asked about", "In their words, if the form has them"],
-  ["Batch and cost", "Which purchase they came from, and what you paid per name"],
-  ["Status", "One of: never called, tried, talked, wrote a policy, long list, do not contact"],
-  ["Last contact", "Date and how"],
-  ["Next step", "What you promised, and when"],
-  ["Text permission", "Blank, or the date, how they said yes, and where the proof is saved"],
-  ["Notes", "Short. The after-call notes (Step 5) hold the detail"],
+  ["Town", "Add the drive time. A long one is a reason to suggest video"],
+  ["Date they asked", "When they filled out the form, not when you bought the lead"],
+  ["What they asked about", "Copy their own wording when you have it"],
+  ["Batch and cost", "The order it arrived in and the price for each name"],
+  ["Status", "Pick one from the drop-down: never called, tried, talked, wrote a policy, long list, do not contact"],
+  ["Last contact", "When, and whether it was a call, an email or a visit"],
+  ["Next step", "The thing you owe them, with a date"],
+  ["Text permission", "Empty until they agree. Then: when, how, and where you kept the proof"],
+  ["Notes", "A line or two. Longer notes belong in the after-call note"],
 ];
 
 function NeverList() {
   return (
     <>
       <P>
-        Before you set up anything, write the never list down and hang it where you can see it.
-        Everything else on this page sits inside it. This is the list exactly as the book prints
-        it.
+        Start here. Print this list and keep it by the phone, because every other section on this
+        page assumes you&apos;re following it. The wording is the book&apos;s.
       </P>
       <blockquote className="my-6 rounded-xl border-2 border-zinc-900 p-6 dark:border-zinc-200">
         <p className="mb-3 font-bold text-zinc-900 dark:text-white">{NEVER_LIST.lead}</p>
@@ -104,9 +105,8 @@ function NeverList() {
       {!NEVER_LIST_STATUS_TABLE_REVIEWED && (
         <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-4 text-sm text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
           <strong>Coming:</strong> the current legal status of each line, with dates. It goes up
-          once our lawyers have reviewed it. Until then, the book&apos;s advice stands: the rules on
-          calls, texts and AI change often and differ by state, so spend thirty minutes with a
-          lawyer who does this for a living before you build a campaign.
+          once our lawyers have reviewed it. Until then, talk to a lawyer who knows calling and
+          texting law before you start a campaign. State rules differ, and they keep moving.
         </div>
       )}
     </>
@@ -160,7 +160,7 @@ function BuildTheList() {
         </table>
       </div>
       <NoTech>
-        a recipe box of index cards, one card per person, with the same headings.
+        write each person on an index card, using the column names above as headings.
       </NoTech>
       <H3>With the assistant</H3>
       <CopyBlock
@@ -168,14 +168,14 @@ function BuildTheList() {
         text="Merge these lead files into one sheet with these columns: Name, Email, Phone, Town, Date they asked, What they asked about, Batch and cost, Status, Last contact, Next step, Text permission, Notes. Find the duplicates, and flag anyone who appears in more than one batch. Don't delete anything; show me what you'd merge."
       />
       <Check>
-        Look at what it did. Check a dozen rows against the original files before you trust the
-        rest. And never put Social Security numbers, bank account or card numbers, or policy
+        Open the original files and compare twelve or so rows with the merged sheet. If those are
+        right, the rest probably are. And never put Social Security numbers, bank account or card numbers, or policy
         numbers in any assistant.
       </Check>
       <H3>Your five numbers</H3>
       <P>
-        From Chapter 2: cost per lead, contact rate, contact-to-close rate, average revenue per
-        close, and cost per close. A pencil is fine. The template&apos;s <em>Monthly numbers</em>{" "}
+        These are the five from Chapter 2: what a lead costs, how many you reach, how many of those
+        buy, what a sale brings in, and what a sale costs you. The template&apos;s <em>Monthly numbers</em>{" "}
         tab works them out for you; its first row is Hank&apos;s numbers from the book, so you can
         see it give the same answers (about $1.05 a name and $143 a policy).
       </P>
@@ -191,16 +191,16 @@ function HouseRules() {
   return (
     <>
       <P>
-        The most useful ten minutes in the whole setup. Write your standing instructions once and
-        the assistant follows them in every conversation. Here&apos;s the book&apos;s version to
-        start from. Change it until it sounds like you.
+        Write your standing instructions once and the assistant follows them in every
+        conversation. The book has one version. Here&apos;s another you can copy. Edit it until it
+        sounds like you.
       </P>
       <CopyBlock label="House rules: copy, then fill in the brackets" text={HOUSE_RULES} />
       <P>
-        <strong>Every mistake you fix becomes a rule</strong> (Chapter 6). When it calls Walt
-        &ldquo;Walter,&rdquo; tell it, and if it happens twice, add the fix to the end of your house
-        rules: <em>&ldquo;Use the name exactly as it appears in my list. Never lengthen a
-        nickname.&rdquo;</em> After a month, the drafts need far less fixing.
+        <strong>Turn corrections into rules</strong> (Chapter 6). If the assistant gets the same
+        thing wrong twice, add a line to your house rules that would have prevented it, such as{" "}
+        <em>&ldquo;Copy names from my list letter for letter.&rdquo;</em> The drafts need less
+        fixing each month.
       </P>
       <H3>Where to put them</H3>
       <P>
@@ -252,10 +252,9 @@ function TodayPage() {
   return (
     <>
       <P>
-        One place where everything that needs you lands: drafts to read, promises due, replies to
-        answer, flags on applications. What matters is that there&apos;s one, and you clear it.
-        When it&apos;s empty, the week is done. Pick whichever of these you&apos;ll actually look at
-        every morning.
+        You want a single spot that collects anything waiting on you, whether that&apos;s a draft,
+        a callback, a reply or a problem with an application. There are three easy ways to build
+        one. Pick the one you&apos;ll really open every morning.
       </P>
       <H3>1. A tab in your spreadsheet</H3>
       <P>
@@ -277,7 +276,7 @@ function TodayPage() {
         more than you sit at a desk. Start each week with a fresh page.
       </P>
       <H3>With the assistant</H3>
-      <P>Have every draft, reminder and flag go to that one place. Add this to your house rules:</P>
+      <P>Tell it to send everything to your Today page. Add this to your house rules:</P>
       <CopyBlock
         label="Add to your house rules"
         text="Whenever you draft something for me, set a reminder, or find a problem, also give me a line for my Today page: the date, the person, what it is, and what I need to do. If you can't add it yourself, list the lines at the end of your answer so I can paste them in."
@@ -286,7 +285,7 @@ function TodayPage() {
         That everything that needed you actually landed there. If you find a promise or a draft
         somewhere else, it isn&apos;t handed off yet.
       </Check>
-      <NoTech>the index cards sorted by day, and you look at them every morning.</NoTech>
+      <NoTech>sort the index cards by date and go through that day&apos;s stack first thing.</NoTech>
     </>
   );
 }
@@ -295,63 +294,56 @@ function CallBrief() {
   return (
     <>
       <P>
-        <strong>Read before you dial. Write before you forget.</strong> That&apos;s the whole
-        system (Chapter 6).
+        Two short notes around every call: one you read beforehand, one you make right after
+        (Chapter 6).
       </P>
-      <H3>The call brief: one page, one minute, before you dial</H3>
+      <H3>The call brief</H3>
       <CopyBlock
         label="Ask for this"
-        text={`Make a call brief for [name] from their row, their lead form and my notes. Who they are and how far away; what they asked for and when; anything they've said since, word for word; what probably matters to them; one sentence on where to start; anything to avoid; and any promise I've already made.`}
+        text={`I'm about to call [name]. Using their row, the form they filled out and my notes, give me one page: name, town and drive time; the request and its date; direct quotes from any replies; your best guess at what they care about most; a suggested opening line; topics to stay away from; and anything I still owe them.`}
       />
-      <P>Here is the one Jess printed for Hank, from Chapter 6:</P>
+      <P>A finished one looks something like this (a made-up client, not one from the book):</P>
       <div className="my-5 rounded-xl border border-zinc-300 bg-white p-5 text-sm leading-relaxed text-zinc-800 shadow-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200">
         <p>
-          <strong>Dolores Kincaid</strong> · Spencerville (35 min) · offer video · from the December
-          list
+          <strong>Ray Example</strong> · 50 minutes away · suggest video · October order
         </p>
         <p className="mt-2">
-          <strong>Asked:</strong> final expense info, form filled out in August. Coverage amount on
-          form: &ldquo;not sure.&rdquo;
+          <strong>Request:</strong> life coverage, form dated June. Left the amount blank.
         </p>
         <p className="mt-2">
-          <strong>Replied to email 2 (Jan 5):</strong>{" "}
-          <em>
-            &ldquo;My husband passed in the spring and I&apos;m trying to get everything in order. I
-            don&apos;t really know what we had. Afternoons are best.&rdquo;
-          </em>
+          <strong>His reply last week:</strong>{" "}
+          <em>&ldquo;Still interested. I drive nights, so mornings are bad.&rdquo;</em>
         </p>
         <p className="mt-2">
-          <strong>What probably matters:</strong> recently widowed; handling the money alone, maybe
-          for the first time; may not know what her husband left or didn&apos;t. She asked for
-          afternoons.
+          <strong>Likely cares about:</strong> a call that fits his shifts, and a clear price.
         </p>
         <p className="mt-2">
-          <strong>Start with:</strong> how she&apos;s doing, not the policy.
+          <strong>Opening line:</strong> ask how the night driving is going.
         </p>
         <p className="mt-2">
-          <strong>Don&apos;t:</strong> say &ldquo;you and your husband.&rdquo; Don&apos;t rush.
+          <strong>Stay away from:</strong> calling before noon.
         </p>
         <p className="mt-2">
-          <strong>Open promises:</strong> none yet.
+          <strong>I owe him:</strong> nothing yet.
         </p>
       </div>
       <Check>
-        The facts, and especially the names. If the brief says something you can&apos;t find in
-        your notes, it guessed. Cross it out.
+        Compare it with your own notes, names first. Strike anything you can&apos;t trace back to
+        something the person wrote or said.
       </Check>
 
-      <H3>The after-call note: sixty seconds, right after you hang up</H3>
+      <H3>The after-call note</H3>
       <P>
-        Talk it out loud the way you&apos;d tell your spouse about your day: who it was, what they
-        said, what matters, what you promised. Then:
+        Do it while the call is fresh. Dictate a minute or so into your phone, in whatever order it
+        comes out, and finish with anything you agreed to do. Then:
       </P>
       <CopyBlock
         label="Ask for this"
-        text="Write this up as a note for [name]'s record, and list every promise I made with its date."
+        text="Turn this into a short note for [name]'s file. Below it, list each thing I agreed to do and when."
       />
       <Check>
-        The names, again. Then put each promise on your calendar or your <em>Today</em> page
-        before you do anything else.
+        Read the names once more, then move everything you agreed to do onto your calendar or your{" "}
+        <em>Today</em> page.
       </Check>
 
       <H3>The card</H3>
@@ -359,7 +351,7 @@ function CallBrief() {
         Prefer paper? <A href="/book/call-brief-card">Print the call-brief card</A>: brief on the
         front, after-call note on the back, four to a sheet.
       </P>
-      <NoTech>an index card for each call. Brief on the front, note on the back.</NoTech>
+      <NoTech>use one card per call, with the brief on one side and your note on the other.</NoTech>
     </>
   );
 }
@@ -368,9 +360,9 @@ function LongList() {
   return (
     <>
       <P>
-        <strong>&ldquo;Not yet&rdquo; isn&apos;t &ldquo;no&rdquo;</strong> (Chapter 10). When the
-        two-week series ends with no answer, the name moves to <em>long list</em>, unless they told
-        you to stop. Once a month, each person on it gets something useful. Not a pitch.
+        This is for people who never answered the two-week series and never asked you to stop
+        (Chapter 10). Change their status to <em>long list</em> and send each of them one helpful
+        note a month. Leave the selling out of it.
       </P>
       <H3>Twelve months of topics</H3>
       <P>
@@ -391,27 +383,26 @@ function LongList() {
       </div>
       <CopyBlock
         label="Ask for this, once a month"
-        text={`Draft this month's long-list note for each person with status long list. One short, personal paragraph each, using what my notes say about them. This month's topic: [topic]. Sign it with my name and include an easy way to reply or say no thanks.`}
+        text={`This month's long-list topic is [topic]. For everyone whose status is long list, write a few friendly sentences on it, and mention something from my notes about them if it fits. Sign as me, include my postal address, and end by saying they can write back or ask me to stop.`}
       />
       <Check>
-        Every one, the same as the email series. And when someone replies from the long list, call
-        within a day. That&apos;s the warmest lead you&apos;ll ever get.
+        Read all of them before they go. If one brings a reply, make that call the same day or the
+        next. Few leads are better than someone who waited months and still wrote back.
       </Check>
       <H3>Your monthly numbers</H3>
       <P>
-        Same day each month, update your five numbers and add dials, real conversations, sales on
-        video and hours worked. The <em>Monthly numbers</em> tab in the{" "}
+        Pick a day of the month and bring your five numbers up to date, along with your calls,
+        conversations, video sales and hours. The <em>Monthly numbers</em> tab in the{" "}
         <a href={SPREADSHEET_TEMPLATE.href} download className="font-medium text-blue-700 underline dark:text-blue-400">
           list template
         </a>{" "}
-        has a row for each month. Compare them to last month. The assistant runs them; you decide
-        what they mean.
+        has a row for each month. Then look at what moved since last month, and why.
       </P>
       <CopyBlock
         label="Ask for this, once a month"
         text="Update my monthly numbers from my list: cost per lead, contact rate, contact-to-close rate, average revenue per close and cost per close, plus dials, real conversations, sales on video and hours worked this month. Put them next to last month's, and show your working so I can check it."
       />
-      <NoTech>five handwritten notes or short emails a day, every working day.</NoTech>
+      <NoTech>write a few notes by hand each workday until you&apos;ve reached everyone, then start over.</NoTech>
     </>
   );
 }
@@ -427,35 +418,33 @@ function StartHere() {
   return (
     <>
       <P>
-        This is the <strong>$20 back office</strong> from Chapter 4. Three things, plus two you
-        probably already have:
+        This is the <strong>$20 back office</strong> from Chapter 4. Here&apos;s what goes into it:
       </P>
       <ol className="mb-6 list-decimal space-y-1 pl-6 text-zinc-700 dark:text-zinc-300">
         <li>
-          <strong>A list.</strong> One spreadsheet with every lead you own.{" "}
+          <strong>A list.</strong> All your leads, in one spreadsheet.{" "}
           <A href="#build-the-list">Get the template</A>.
         </li>
         <li>
-          <strong>An email account in your name.</strong> Replies come to you, and you answer them
-          yourself.
+          <strong>Your own email account.</strong> Not a shared inbox: you&apos;re the one who
+          answers.
         </li>
         <li>
-          <strong>An AI assistant that drafts and waits.</strong> It writes; you read and send.
+          <strong>An AI assistant.</strong> It prepares drafts and holds them for you.
         </li>
         <li>
-          <strong>A calendar,</strong> for the promises.
+          <strong>A calendar.</strong> Anything you agree to do goes on it.
         </li>
         <li>
-          <strong>A real postal address,</strong> because every marketing email has to carry one.
+          <strong>A mailing address.</strong> The law requires one in marketing email.
         </li>
       </ol>
 
       <H3>Pay for the business version</H3>
       <P>
-        Your notes will hold private things about people: their health, their money, who handles
-        their affairs. The free version of most assistants is not where that belongs. Use a paid
-        business plan. It may cost more than the cheapest plan. It&apos;s still the cheapest
-        employee you&apos;ll ever have.
+        You&apos;ll be typing in clients&apos; health and money details, and a free account is the
+        wrong place for them. A paid business plan costs more than the cheapest option and is worth
+        it for the privacy terms alone.
       </P>
       <P>
         <strong>The simplest way to pick:</strong> if your business email already runs on Google
@@ -503,8 +492,7 @@ function StartHere() {
 
       <H3>The training setting</H3>
       <P>
-        The book says: if your plan has a setting that keeps your conversations out of its
-        training, turn it on. On the four business plans above, the companies say your
+        The book tells you to keep your conversations from being used for training. On the four business plans above, the companies say your
         conversations aren&apos;t used for training to begin with, as quoted. If you&apos;re on a
         personal plan for now, the setting is here:
       </P>
@@ -523,10 +511,8 @@ function StartHere() {
       <H3>What never goes in</H3>
       <div className="my-5 rounded-xl border-2 border-red-600 p-5 dark:border-red-500">
         <p className="leading-relaxed text-zinc-900 dark:text-white">
-          <strong>Never put these in any assistant, ever:</strong> Social Security numbers, bank
-          account or card numbers, policy numbers, or anything your carriers&apos; rules say to keep
-          out. If you wouldn&apos;t leave it on the counter at the diner, don&apos;t leave it in a
-          tool.
+          <strong>Keep these out of every assistant:</strong> Social Security numbers, bank and
+          card numbers, policy numbers, and whatever else your carriers tell you to protect.
         </p>
       </div>
       <P>
@@ -542,16 +528,15 @@ function Promises() {
   return (
     <>
       <P>
-        <strong>The remembering is the machine&apos;s. The keeping is yours</strong> (Chapter 7).
-        Every promise you make on a call goes into a reminder before you hang up the phone.{" "}
-        <em>I&apos;ll call you Thursday at ten. I&apos;ll mail you the paper list. I&apos;ll check on
-        you after your appointment.</em>
+        Let the assistant remember what you owe people so you can concentrate on doing it (Chapter
+        7). Anything you agree to on a call should be written down with a date before you start the
+        next one.
       </P>
 
       <H3>From the after-call note to the calendar</H3>
       <P>
-        Say each promise out loud in your <A href="#call-brief">after-call note</A>, with a day and
-        a time. Then:
+        Mention each one in your <A href="#call-brief">after-call note</A>, with a day and a time.
+        Then:
       </P>
       <CopyBlock
         label="Ask for this, after the note"
@@ -607,20 +592,21 @@ function Promises() {
       </P>
       <ol className="mb-4 list-decimal space-y-1 pl-6 text-zinc-700 dark:text-zinc-300">
         <li>
-          <strong>Day 1, send what they asked for,</strong> and set the time to go over it.
+          <strong>Day 1:</strong> get them whatever they wanted to see, and agree on when
+          you&apos;ll talk about it.
         </li>
         <li>
-          <strong>Day 3 or 4, the call you promised,</strong> at the time you promised. If they
-          don&apos;t pick up, a short message and a short email.
+          <strong>Day 3 or 4:</strong> make that call on time. No answer? Leave a brief voicemail
+          and follow it with an email.
         </li>
         <li>
-          <strong>Day 7, something useful,</strong> tied to what they told you.
+          <strong>Day 7:</strong> share one helpful thing related to their situation.
         </li>
         <li>
-          <strong>Day 10, one more call,</strong> at a different time of day.
+          <strong>Day 10:</strong> try the phone again, morning if you tried afternoon last time.
         </li>
         <li>
-          <strong>Day 14, a friendly last note.</strong>
+          <strong>Day 14:</strong> a kind goodbye that leaves the door open.
         </li>
       </ol>
       <CopyBlock
@@ -634,31 +620,30 @@ function Promises() {
       </P>
       <div className="my-5 rounded-xl border border-zinc-300 bg-zinc-50 p-4 text-zinc-800 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200">
         <p>
-          <strong>The moment someone replies, the series stops</strong> and a real conversation
-          starts. Delete the reminders you don&apos;t need.
+          <strong>If they answer, end the series</strong> and talk to them. Delete the reminders
+          you don&apos;t need.
         </p>
         <p className="mt-2">
-          <strong>The moment someone says stop, in any words, everything stops.</strong> Delete
+          <strong>If they ask you to stop, however they put it, stop.</strong> Delete
           their reminders and mark them <em>do not contact</em> in your list.
         </p>
         <p className="mt-2">
-          When the two weeks are up with no answer, they don&apos;t go in the trash. They go on the{" "}
+          If two weeks pass in silence, move them to the{" "}
           <A href="#long-list">long list</A>.
         </p>
       </div>
       <NoTech>
-        a box of index cards sorted by day, and you look at it every morning. Write the promise on
-        the card for the day it&apos;s due before you hang up.
+        file a card under the date each thing is due, and pull that day&apos;s cards every morning.
       </NoTech>
     </>
   );
 }
 
-const FORWARD_NOTE_TEMPLATE = `Hi [friend's first name],
+const FORWARD_NOTE_TEMPLATE = `Hello [friend's first name],
 
-[Client's first name] asked me to send you a note. I'm [your name], an independent insurance agent in [your town]. I helped [client's first name] with [what you helped with, in a few plain words].
+[Client's first name] thought you might like to have my name. I'm [your name], a life insurance agent in [your town], and [client's first name] and I recently worked on [what you helped with, in a few plain words].
 
-If you'd like to talk about doing the same, just reply here or call me at [your number], whenever it's convenient. No pressure, and no robots. It'll just be me.
+If that would be useful to you too, reply to this email or ring me at [your number]. If not, no need to do anything.
 
 [Your first name]`;
 
@@ -666,92 +651,63 @@ function ReferralMoments() {
   return (
     <>
       <P>
-        <strong>Ask early and often, at the moments when people are pleased</strong> (Chapter 9).
-        Not just after a sale: after any good conversation. When someone thanks you, laughs, tells
-        you that you were the first agent who listened, or mentions someone they&apos;re worried
-        about. That happens far more often than a sale does. Don didn&apos;t buy anything. He still
-        gave Hank his neighbor.
+        Ask for referrals after any call that went well, whether or not it ended in a sale
+        (Chapter 9). Good signs: a thank-you, a laugh, a compliment on how you listened, or a worry
+        about someone else.
       </P>
-      <P>The ask is one sentence, in your own words. Hank&apos;s:</P>
+      <P>One plain question is enough. Put it in your own words. For example:</P>
       <blockquote className="my-4 border-l-4 border-blue-400 pl-4 italic text-zinc-800 dark:text-zinc-200">
-        &ldquo;Is there anyone you know, family or friends, I might be able to help?&rdquo;
+        &ldquo;Who else in your family has been asking about this?&rdquo;
       </blockquote>
 
       <H3>The weekly read</H3>
       <P>Once a week, let the assistant find the moments you missed:</P>
       <CopyBlock
         label="Ask for this, once a week"
-        text="Read this week's after-call notes. List every time someone thanked me, laughed, said I was the first agent who listened, or mentioned a relative or friend they're worried about."
+        text="Go through my after-call notes from the past week. Give me the name of anyone who sounded pleased with the call or brought up a friend or relative who might need help, and quote the part that made you pick them."
       />
       <P>
-        Jess&apos;s version for Hank does a little more. Next to each name, it suggests one line he
-        could say. Add this to the request if you want it:
+        You can also have it suggest a line for each person. Add this to the request if you want
+        it:
       </P>
       <CopyBlock
         label="Optional, add to the weekly read"
         text="Next to each name, suggest one line I could say to ask, in my words. Don't write a script."
       />
       <Check>
-        Then you decide whom to ask, and you ask in your own voice. A referral request that sounds
-        like a form letter is worse than none. The first Friday, Hank&apos;s list had nine names.
-        He hadn&apos;t noticed six of them.
+        That each moment is real. Read the note it came from before you ask, skip the ones that
+        feel wrong, and do the asking yourself.
       </Check>
 
       <H3>The note to forward</H3>
       <P>
-        <strong>Make it easy for them.</strong> Don&apos;t ask for a phone number and then call a
-        stranger. Send your client a short, plain note they can forward: who you are, how you
-        helped, an easy way to reply. Then the friend hears about you from someone they trust, and
-        they reach out when they&apos;re ready. Here&apos;s the one Hank sent Susan to pass to her
-        sister (Chapter 9):
+        Rather than collecting a friend&apos;s phone number, give your client something to pass
+        along (Chapter 9). Keep it to a few lines: your name, what you did for the client, and how to
+        reach you. The friend gets in touch if they want to.
       </P>
-      <div className="my-5 rounded-xl border border-zinc-300 bg-white p-5 leading-relaxed text-zinc-800 shadow-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200">
-        <p>
-          <em>Hi Phyllis,</em>
-        </p>
-        <p className="mt-3">
-          <em>
-            Susan asked me to send you a note. I&apos;m Hank Mercer, an independent insurance agent
-            in Bellridge. I helped Susan with some planning this winter so she could leave her kids
-            a little something.
-          </em>
-        </p>
-        <p className="mt-3">
-          <em>
-            If you&apos;d like to talk about doing the same, just reply here or call me at the
-            number below, whenever it&apos;s convenient. No pressure, and no robots. It&apos;ll just
-            be me.
-          </em>
-        </p>
-        <p className="mt-3">
-          <em>Hank</em>
-        </p>
-      </div>
-      <P>&ldquo;No robots&rdquo; was Hank&apos;s own addition. People like to know.</P>
       <CopyBlock label="The note, to fill in" text={FORWARD_NOTE_TEMPLATE} />
       <CopyBlock
         label="Or ask for a personal one"
-        text="Draft a short, plain note that [client] could forward to [the person they mentioned]: who I am, how I helped, and an easy way to reply."
+        text="[Client] offered to pass my name to [the person they mentioned]. Write a few plain sentences they can forward: my name and town, what I did for [client], and how to reach me."
       />
       <Check>
         Read it, fix it, and send it to your client, not to the friend. Your client decides whether
         to pass it on.
       </Check>
       <P>
-        If you do call a referral yourself, make sure your client said it was okay, dial by hand,
-        and check the Do Not Call registry first.
+        Sometimes you&apos;ll make the call instead. Get your client&apos;s okay, look the number up
+        in the Do Not Call registry, and dial it yourself.
       </P>
 
       <H3>The client-list call, once a month</H3>
       <P>
-        Pull out your oldest clients and call a handful, with one sentence. No pitch. People like
-        being remembered:
+        Call a few of the clients you&apos;ve had longest, just to check in. Something like:
       </P>
       <blockquote className="my-4 border-l-4 border-blue-400 pl-4 italic text-zinc-800 dark:text-zinc-200">
-        &ldquo;I was going through my client list and I saw your name. Wondering if there&apos;s
-        anything you need, or anyone I might be able to help. Family or friends?&rdquo;
+        &ldquo;It&apos;s been a while, so I thought I&apos;d call. How are you doing? Has anything
+        changed that I should know about?&rdquo;
       </blockquote>
-      <P>The assistant can make the list. You make the calls.</P>
+      <P>The assistant can choose the names for you:</P>
       <CopyBlock
         label="Ask for this, once a month"
         text="From my list, pick the [five] clients I wrote a policy for longest ago and haven't talked to in the last six months. Leave out anyone marked do not contact. Give me their names, towns and what my notes say about them, so I can call."
@@ -761,7 +717,7 @@ function ReferralMoments() {
         text={`Put a reminder on my calendar for the first Friday of every month: "Client list calls: next five."`}
       />
       <NoTech>
-        write the note once and keep it in your email drafts to copy. For the client-list call,
+        save one good version of the note and reuse it. For the client-list call,
         start at the front of the card box and work back, a handful each month.
       </NoTech>
     </>
