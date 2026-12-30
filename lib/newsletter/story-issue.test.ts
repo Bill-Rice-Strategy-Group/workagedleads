@@ -53,7 +53,7 @@ describe("story issues", () => {
 
   test("the story link is tagged, both answers open an email, and the gate has no complaints", () => {
     const html = buildNewsletterHtml(content, SITE, ready.weekLabel, ready);
-    assert.match(html, /href="https:\/\/billricestrategy\.com\/stories\/mailbox-full\?[^"]*utm_content=2027-02-22-wal-story-mailbox-full"/);
+    assert.match(html, /href="https:\/\/billricestrategy\.com\/stories\/mailbox-full\?[^"]*utm_content=2027-01-04-wal-story-mailbox-full"/);
     assert.equal(html.match(/href="mailto:/g)?.length, 2);
     const gate = checkIssueHtml(html);
     assert.deepEqual([gate.ok, gate.warnings], [true, []]);

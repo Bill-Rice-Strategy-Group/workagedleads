@@ -12,8 +12,9 @@
  * - `approved` stays false until Bill OKs the exact copy below. While it is
  *   false the week runs as a normal issue and Sunday's preview says so.
  * - The link goes to billricestrategy.com/stories/<slug>, which is a 404 until
- *   that site's own entry (src/lib/stories.ts) is approved and has its video.
- *   Approve there first. That page opens at midnight ET on the story's date.
+ *   that site's own entry (src/lib/stories.ts) is approved and deployed.
+ *   Approve there first. That page opens at midnight ET on the entry's `date`,
+ *   which has to be this issue's Tuesday or earlier.
  *
  * This repo is public. Keep the story's full text out of it.
  */
@@ -45,19 +46,19 @@ export interface StoryIssue {
 
 export const STORY_ISSUES: StoryIssue[] = [
   {
-    weekLabel: "2027-02-22",
-    approved: false,
+    weekLabel: "2027-01-04",
+    approved: true,
     slug: "mailbox-full",
     title: "Mailbox Full",
-    poster: null,
-    posterAlt: "Mailbox Full, a short story by Bill Rice",
+    poster: "https://billricestrategy.com/stories/mailbox-full/poster.jpg",
+    posterAlt: "30 messages, 0 checked. Mailbox Full, a short story by Bill Rice",
     summary: "Hank says nobody calls him back. His daughter calls his office line to see what happens.",
     subject: "He left nine messages. Nobody called back.",
     previewText: "A short story about a life insurance agent and a small red light.",
     opening:
       "Hank Mercer sells life insurance in a small town in Ohio. He has left nine messages this week, and at supper on Friday he says that nobody returns a phone call anymore. His daughter puts down her fork, takes out her phone and calls his office line.",
     beforeCard: [
-      "That's how my new short story starts. It takes about six minutes, and you can read it or watch it. If you've read <em>Nobody Answers</em>, you already know Hank and Jess.",
+      "That's how my new short story starts. It takes about five minutes to read. If you've read <em>Nobody Answers</em>, you already know Hank and Jess.",
     ],
     afterCard: [
       "Before you work another list, call your own number from somebody else's phone and leave a message. Then find out who hears it, and how long it takes.",
@@ -112,7 +113,7 @@ export function storyCardHtml(story: StoryIssue, href: string): string {
                   <td style="padding: 18px 20px 20px;">
                     <p style="margin: 0 0 6px 0; color: #111827; font-size: 19px; font-weight: 700; line-height: 1.35;">${story.title}</p>
                     <p style="margin: 0 0 14px 0; color: #374151; font-size: 15px; line-height: 1.55;">${story.summary}</p>
-                    <a href="${href}" style="display: inline-block; background-color: #1e40af; color: #ffffff; padding: 11px 20px; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 15px; white-space: nowrap;">Read or watch the story &rarr;</a>
+                    <a href="${href}" style="display: inline-block; background-color: #1e40af; color: #ffffff; padding: 11px 20px; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 15px; white-space: nowrap;">Read the story &rarr;</a>
                   </td>
                 </tr>
               </table>
