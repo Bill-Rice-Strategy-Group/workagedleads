@@ -11,23 +11,33 @@ describe("bookForIssue", () => {
     assert.equal(bookForIssue("2027-01-18").title, "Sales Team of One");
   });
 
-  test("on sale: seven consecutive issues never repeat a blurb, then the cycle restarts", () => {
-    const keys = Array.from({ length: 7 }, (_, w) => bookForIssue(label(w), true).key);
-    assert.equal(new Set(keys).size, 7);
-    assert.equal(bookForIssue(label(7), true).key, keys[0]);
-    assert.equal(bookForIssue("2027-01-11", true).title, "Nobody Reads");
+  test("on sale: eight consecutive issues never repeat a blurb, then the cycle restarts", () => {
+    const keys = Array.from({ length: 8 }, (_, w) => bookForIssue(label(w), true, true).key);
+    assert.equal(new Set(keys).size, 8);
+    assert.equal(bookForIssue(label(8), true, true).key, keys[0]);
+    assert.equal(bookForIssue("2027-01-11", true, true).title, "Broke at a Million");
+    assert.equal(bookForIssue("2027-01-25", true, true).title, "Nobody Reads");
   });
 
-  test("not on sale: Nobody Reads never appears, and no two issues in a row match", () => {
-    const picks = Array.from({ length: 21 }, (_, w) => bookForIssue(label(w), false));
-    assert.ok(picks.every((b) => b.title !== "Nobody Reads"));
+  test("Amazon is late: Nobody Reads takes Broke at a Million's slot", () => {
+    assert.equal(bookForIssue("2027-01-11", true, false).title, "Nobody Reads");
+  });
+
+  test("not on sale: neither book appears, and no two issues in a row match", () => {
+    const picks = Array.from({ length: 24 }, (_, w) => bookForIssue(label(w), false, false));
+    assert.ok(picks.every((b) => b.title !== "Nobody Reads" && b.title !== "Broke at a Million"));
     picks.slice(1).forEach((b, i) => assert.notEqual(b.key, picks[i].key));
   });
 
-  test("every stand-in names a real blurb that has none of its own", () => {
-    for (const b of BOOK_ROTATION.filter((x) => x.standIn)) {
-      const s = BOOK_ROTATION.find((x) => x.key === b.standIn);
-      assert.ok(s && !s.standIn, b.key);
+  test("every chain of stand-ins ends at a blurb that has none", () => {
+    for (const b of BOOK_ROTATION) {
+      let x = b;
+      for (let i = 0; x.standIn; i++) {
+        assert.ok(i < BOOK_ROTATION.length, b.key);
+        const next = BOOK_ROTATION.find((y) => y.key === x.standIn);
+        assert.ok(next, b.key);
+        x = next;
+      }
     }
   });
 
