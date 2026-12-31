@@ -6,7 +6,7 @@ const label = (week: number) =>
   new Date(Date.parse("2026-12-28") + week * 7 * 86_400_000).toISOString().slice(0, 10);
 
 describe("bookForIssue", () => {
-  test("opens with Nobody Answers and gives Sales Team of One the issue after its Jan 14 letter", () => {
+  test("opens with Nobody Answers and gives Sales Team of One the Jan 19 issue", () => {
     assert.equal(bookForIssue("2026-12-28").key, "na-74-dials");
     assert.equal(bookForIssue("2027-01-18").title, "Sales Team of One");
   });
