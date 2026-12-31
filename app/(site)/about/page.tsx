@@ -233,16 +233,21 @@ export default function AboutPage() {
                 Verified Vector
               </a>
               , my AI-first agency — no employees, just AI agents and me, with
-              every deliverable produced in code. In 2025 I published{" "}
-              <a
-                href="https://www.leadbuyerplaybook.com/"
-                target="_blank"
-                rel="noopener noreferrer"
+              every deliverable produced in code. I also write books:{" "}
+              <Link
+                href="/book"
                 className="text-blue-600 underline hover:text-blue-700 dark:text-blue-400"
               >
-                The Lead Buyer&apos;s Playbook
-              </a>
-              , the enterprise guide to buying and converting leads profitably.
+                Nobody Answers
+              </Link>{" "}
+              and{" "}
+              <Link
+                href="/book/sales-team-of-one"
+                className="text-blue-600 underline hover:text-blue-700 dark:text-blue-400"
+              >
+                Sales Team of One
+              </Link>{" "}
+              in 2026, and The Lead Buyer&apos;s Playbook in 2025.
             </p>
 
             <h3 className="pt-2 text-xl font-semibold text-zinc-900 dark:text-white">
@@ -512,8 +517,8 @@ export default function AboutPage() {
               My Approach to Training
             </h2>
             <p>
-              My intelligence background shaped how I think about sales. In
-              counterespionage, you don&apos;t have the luxury of guessing.
+              My counterespionage background shaped how I think about sales. As
+              a case officer, you don&apos;t have the luxury of guessing.
               You analyze the data, identify patterns, build a thesis, test it,
               and refine. That&apos;s exactly how I approach lead conversion.
             </p>

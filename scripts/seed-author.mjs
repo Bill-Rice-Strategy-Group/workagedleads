@@ -16,7 +16,7 @@ async function seed() {
     _type: "author",
     name: "Bill Rice",
     slug: { _type: "slug", current: "bill-rice" },
-    bio: "Bill Rice has 20+ years of experience building lead conversion systems across insurance, mortgage, solar, and home improvement. He started his career in Air Force intelligence operations before spending decades designing consumer-direct banking and lending platforms. As founder of Kaleidico and marketing director for Aged Lead Store, Bill has personally worked millions of leads and developed the training systems that help sales professionals convert aged leads at scale.",
+    bio: "Bill Rice has 20+ years of experience building lead conversion systems across insurance, mortgage, solar, and home improvement. He was an AFOSI Special Agent and counterespionage case officer before spending decades designing consumer-direct banking and lending platforms. As founder of Kaleidico and marketing director for Aged Lead Store, Bill has personally worked millions of leads and developed the training systems that help sales professionals convert aged leads at scale.",
     role: "Founder & Lead Conversion Expert",
   });
   console.log("✓ Author: Bill Rice");
