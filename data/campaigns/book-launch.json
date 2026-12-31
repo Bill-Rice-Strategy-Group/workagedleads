@@ -13,8 +13,8 @@
     }
   ],
   "pendingSchedule": {
-    "sendAt": "2027-01-14T13:00:00Z",
-    "scheduleOnOrAfter": "2026-12-16",
-    "why": "Resend refuses scheduled_at more than 30 days out; a reminder fires 2026-12-16 to run scripts/book-launch-schedule.ts --apply"
+    "sendAt": "2027-01-28T13:00:00Z",
+    "scheduleOnOrAfter": "2026-12-30",
+    "why": "Moved 2026-12-31 from 2027-01-14 to clear the Broke at a Million launch. Not scheduled yet. Before running scripts/book-launch-schedule.ts --apply, check Resend for a broadcast dated 2027-01-14 and delete it"
   }
 }

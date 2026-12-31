@@ -16,7 +16,7 @@ import { SITE_URL } from "@/lib/site-url";
  * 1. Nobody Answers prints workagedleads.com/book, and a QR code to it, as the
  *    home of its back-office guide. Readers holding the book land here.
  * 2. The Nobody Answers launch email (2026-12-17) and the Sales Team of One
- *    launch email (moved to 2027-01-14) both link /book
+ *    launch email (moved to 2027-01-28) both link /book
  *    with campaign UTMs.
  *
  * Each book has its own page under it. Never delete or repurpose /book; if

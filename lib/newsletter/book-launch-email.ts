@@ -19,7 +19,9 @@ import { bookCoverBlockHtml } from "./book-cover-block";
  * broadcast in the Resend dashboard. scripts/book-launch-schedule.ts --apply
  * refuses while `BOOK_LAUNCH_APPROVED_AT` is null.
  *
- * DATE: Thu 2027-01-14, 8am Eastern. Moved from 2026-12-17 (Bill, 2026-12-09):
+ * DATE: Thu 2027-01-28, 8am Eastern. Moved from 2027-01-14 on 2026-12-31, so it
+ * doesn't land two days after the Broke at a Million issue (Tue 2027-01-12).
+ * Earlier it moved from 2026-12-17 to 2027-01-14 (Bill, 2026-12-09):
  * Nobody Answers launched 12-10 and takes the 12-17 slot, and two book emails
  * to one list in a week is too many. Original reasoning for 12-17 follows:
  * it cleared FINISH2026 (ended
@@ -48,7 +50,7 @@ export const BOOK_LAUNCH_CAMPAIGN = "book-sales-team-of-one";
 export const BOOK_LAUNCH_APPROVED_AT: string | null = "2026-11-27";
 
 export const BOOK_LAUNCH_EMAIL = {
-  label: "2027-01-14",
+  label: "2027-01-28",
   subject: "I wrote a book about selling on your own",
   /** Alternates for Bill to choose from; not used in code. */
   subjectAlternates: [
