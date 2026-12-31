@@ -517,8 +517,8 @@ export default function AboutPage() {
               My Approach to Training
             </h2>
             <p>
-              My intelligence background shaped how I think about sales. In
-              counterespionage, you don&apos;t have the luxury of guessing.
+              My counterespionage background shaped how I think about sales. As
+              a case officer, you don&apos;t have the luxury of guessing.
               You analyze the data, identify patterns, build a thesis, test it,
               and refine. That&apos;s exactly how I approach lead conversion.
             </p>
