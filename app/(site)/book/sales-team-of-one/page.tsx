@@ -88,7 +88,7 @@ const FAQ = [
   },
   {
     q: "Who wrote it?",
-    a: "Bill Rice, who writes the guides and playbooks on Work Aged Leads. He has spent 30+ years in lead generation and sales, and also wrote The Lead Buyer's Playbook.",
+    a: "Bill Rice, who writes the guides and playbooks on Work Aged Leads. He has spent 30+ years in lead generation and sales, and also wrote Nobody Answers.",
   },
 ];
 
@@ -301,8 +301,8 @@ export default function BookPage() {
             in 2005, ran Velocity Lending as owner and operator, and now runs Bill
             Rice Strategy Group and Verified Vector, an AI-first agency with no
             employees. He
-            writes the guides and playbooks on Work Aged Leads and is the author
-            of The Lead Buyer&apos;s Playbook.{" "}
+            writes the guides and playbooks on Work Aged Leads and is also
+            the author of Nobody Answers.{" "}
             <Link
               href="/about/bill-rice"
               className="font-medium text-blue-600 underline hover:text-blue-700 dark:text-blue-400"

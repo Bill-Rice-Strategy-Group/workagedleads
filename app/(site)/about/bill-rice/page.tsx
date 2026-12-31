@@ -8,7 +8,7 @@ const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://workagedleads.com";
 export const metadata: Metadata = {
   title: "Bill Rice – Founder & Lead Conversion Expert",
   description:
-    "Bill Rice has 30+ years building lead conversion systems across insurance, mortgage, and solar. Founder of Kaleidico (CRO), Bill Rice Strategy Group, and Verified Vector. Marketing director for Aged Lead Store. Author of The Lead Buyer's Playbook.",
+    "Bill Rice has 30+ years building lead conversion systems across insurance, mortgage, and solar. Founder of Kaleidico (CRO), Bill Rice Strategy Group, and Verified Vector. Marketing director for Aged Lead Store. Author of Nobody Answers and Sales Team of One.",
   alternates: { canonical: `${baseUrl}/about/bill-rice` },
 };
 
@@ -166,22 +166,20 @@ export default function BillRicePage() {
               , his AI-first agency with no employees — just AI agents and
               Bill, delivering strategy, content, presentations, sales, and
               marketing in code. He is the author of{" "}
-              <a
-                href="https://www.leadbuyerplaybook.com/"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/book"
                 className="text-blue-600 underline hover:text-blue-700 dark:text-blue-400"
               >
-                The Lead Buyer&apos;s Playbook
-              </a>
-              {" "}(2025) and{" "}
+                Nobody Answers
+              </Link>
+              {" "}(2026),{" "}
               <Link
                 href="/book/sales-team-of-one"
                 className="text-blue-600 underline hover:text-blue-700 dark:text-blue-400"
               >
                 Sales Team of One
               </Link>
-              {" "}(2026).
+              {" "}(2026) and The Lead Buyer&apos;s Playbook (2025).
             </p>
             <p>
               At Work Aged Leads, Bill writes the guides, playbooks, and
